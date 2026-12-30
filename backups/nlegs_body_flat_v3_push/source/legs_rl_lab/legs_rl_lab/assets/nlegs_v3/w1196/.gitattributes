@@ -1,0 +1,2 @@
+# The five V3 USD layers are stored directly as Git blobs upstream.
+*.usd -filter -diff -merge -text

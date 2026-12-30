@@ -1,0 +1,3 @@
+# Preserve the upstream robot assets as self-contained Git blobs.
+*.png -filter -diff -merge -text
+*.stl -filter -diff -merge -text
