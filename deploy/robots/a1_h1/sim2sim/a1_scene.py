@@ -27,6 +27,9 @@ PINGPONG_TTRL = LGY_ROOT / "Pingpong_TTRL"
 A1_ASSET_ROOT = PINGPONG_TTRL / "legged_lab/assets/a1/X1_URDF_V1_3"
 DEFAULT_URDF = A1_ASSET_ROOT / "urdf/X1_URDF_V1_3.urdf"
 DEFAULT_MESHDIR = A1_ASSET_ROOT / "meshes"
+BACKHAND_V7_ASSET_ROOT = PINGPONG_TTRL / "legged_lab/assets/a1/X1_URDF_V2"
+BACKHAND_V7_URDF = BACKHAND_V7_ASSET_ROOT / "urdf/X1_URDF_V2.urdf"
+BACKHAND_V7_MESHDIR = BACKHAND_V7_ASSET_ROOT / "meshes"
 DEFAULT_SCENE_XML = Path(__file__).resolve().parent / "scene/a1_tt_scene.xml"
 
 # Current default is the backhand-v1 training frame.  Historical forehand
@@ -115,6 +118,17 @@ DEFAULT_QPOS = {
     "wxl_3_1": 0.0,
     "wxl_4_2": 0.0,
     "wxl_4_1": 0.0,
+}
+
+BACKHAND_V7_QPOS = {
+    **DEFAULT_QPOS,
+    "r1": 1.369,
+    "r2": -0.651,
+    "r3": 1.656,
+    "r4": -1.767,
+    "r5": 0.145,
+    "r6": 0.684,
+    "r7": -2.153,
 }
 
 
@@ -527,11 +541,17 @@ def load_scene(
     scene_xml: Path | str | None = DEFAULT_SCENE_XML,
     *,
     legacy_sj_height: bool = False,
+    urdf_path: Path | str = DEFAULT_URDF,
+    meshdir: Path | str = DEFAULT_MESHDIR,
+    default_qpos: dict[str, float] | None = None,
 ) -> tuple[mujoco.MjModel, mujoco.MjData, Path]:
     if scene_xml is None:
         suffix = "_legacy_sj" if legacy_sj_height else ""
+        asset_tag = Path(urdf_path).stem.lower()
         xml_path = build_scene_xml(
-            out_path=Path(tempfile.gettempdir()) / f"a1_h1_tt_scene{suffix}.xml",
+            urdf_path=urdf_path,
+            meshdir=meshdir,
+            out_path=Path(tempfile.gettempdir()) / f"a1_h1_tt_scene_{asset_tag}{suffix}.xml",
             legacy_sj_height=legacy_sj_height,
         )
     else:
@@ -542,7 +562,7 @@ def load_scene(
     model.opt.timestep = PHYSICS_DT
     _stabilize_robot_dofs(model)
     data = mujoco.MjData(model)
-    reset_robot_qpos(model, data)
+    reset_robot_qpos(model, data, default_qpos=default_qpos)
     mujoco.mj_forward(model, data)
     return model, data, xml_path
 
@@ -589,8 +609,13 @@ def body_id(model: mujoco.MjModel, body_name: str) -> int:
     return int(bid)
 
 
-def reset_robot_qpos(model: mujoco.MjModel, data: mujoco.MjData) -> None:
-    for name, value in DEFAULT_QPOS.items():
+def reset_robot_qpos(
+    model: mujoco.MjModel,
+    data: mujoco.MjData,
+    default_qpos: dict[str, float] | None = None,
+) -> None:
+    qpos = DEFAULT_QPOS if default_qpos is None else default_qpos
+    for name, value in qpos.items():
         jid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, name)
         if jid >= 0:
             data.qpos[model.jnt_qposadr[jid]] = value

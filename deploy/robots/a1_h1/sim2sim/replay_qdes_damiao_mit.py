@@ -103,14 +103,32 @@ def _replay_damiao_mit(
     return q_out
 
 
-def _replay_direct_response(q_des_seq: np.ndarray, io: A1PolicyIO) -> np.ndarray:
+def _replay_direct_response(
+    q_des_seq: np.ndarray,
+    io: A1PolicyIO,
+    *,
+    real_response_model: bool = False,
+) -> np.ndarray:
     """Direct-response mode: q = q_des (clipped to soft joint limits).
 
     This is the zero-latency ideal-tracking baseline. RMSE between this and
     damiao_mit gives the torque-chain tracking error on the same input sequence.
     """
     q_min, q_max = io.q_min, io.q_max
-    return np.clip(q_des_seq, q_min, q_max)
+    if not real_response_model:
+        return np.clip(q_des_seq, q_min, q_max)
+
+    # Match run_a1_tt_sim2sim.py's training-aligned direct_response path:
+    # advance the fitted closed-loop response at every 2 ms physics step, then
+    # write that response directly as q.  Do not add the MIT torque chain here.
+    response = FittedSecondOrderActionResponse(PHYSICS_DT, io.right_q())
+    q_out = np.empty_like(q_des_seq, dtype=np.float64)
+    for tick, q_des in enumerate(q_des_seq):
+        for _ in range(DECIMATION):
+            io.set_motor_q_des(response.step(q_des, PHYSICS_DT))
+            io.apply_direct_response(PHYSICS_DT)
+        q_out[tick] = io.right_q()
+    return q_out
 
 
 def replay(
@@ -120,6 +138,7 @@ def replay(
     *,
     real_response_model: bool = False,
     initial_from_trace: bool = False,
+    initial_from_first_qdes: bool = False,
 ) -> None:
     model, data, xml_path = load_scene(build_scene_xml())
     reset_robot_qpos(model, data)
@@ -128,7 +147,11 @@ def replay(
     print(f"[replay_qdes] scene: {xml_path}", flush=True)
 
     q_des_seq = _load_q_des(isaac_trace)
+    if initial_from_trace and initial_from_first_qdes:
+        raise ValueError("choose only one initial-state source")
     initial_q = _load_initial_q(isaac_trace) if initial_from_trace else None
+    if initial_from_first_qdes:
+        initial_q = q_des_seq[0].copy()
     if initial_q is not None:
         io.set_right_state(initial_q, np.zeros(7, dtype=np.float64), reset_targets=True)
         print(f"[replay_qdes] initial q from trace: {np.round(initial_q, 4).tolist()}", flush=True)
@@ -148,7 +171,11 @@ def replay(
             real_response_model=real_response_model,
         )
     elif mode == "direct_response":
-        q_out = _replay_direct_response(q_des_seq, io)
+        q_out = _replay_direct_response(
+            q_des_seq,
+            io,
+            real_response_model=real_response_model,
+        )
     else:
         raise ValueError(f"Unknown mode: {mode!r}")
 
@@ -178,17 +205,32 @@ def parse_args() -> argparse.Namespace:
         "--mode",
         choices=["damiao_mit", "direct_response"],
         default="damiao_mit",
-        help="Actuator model: damiao_mit runs the full torque chain; direct_response passes q_des as q directly.",
+        help=(
+            "Actuator model: damiao_mit runs the full torque chain; direct_response "
+            "writes q_des directly unless --real-response-model is enabled."
+        ),
     )
     ap.add_argument(
         "--real-response-model",
         action="store_true",
-        help="Apply the frozen fitted second-order motor-target response before damiao_mit.",
+        help=(
+            "Apply the frozen fitted second-order motor-target response before the "
+            "selected executor. With direct_response this matches the normal sim2sim path; "
+            "with damiao_mit it is an intentionally conservative double-dynamics stress test."
+        ),
     )
     ap.add_argument(
         "--initial-from-trace",
         action="store_true",
         help="Initialize q from q_1..7 in the first input row when available.",
+    )
+    ap.add_argument(
+        "--initial-from-first-qdes",
+        action="store_true",
+        help=(
+            "Initialize q from the first q_des row. Use this for an FSM replay "
+            "whose TEST starts after FixStand has settled at the replay center."
+        ),
     )
     return ap.parse_args()
 
@@ -201,4 +243,5 @@ if __name__ == "__main__":
         args.mode,
         real_response_model=args.real_response_model,
         initial_from_trace=args.initial_from_trace,
+        initial_from_first_qdes=args.initial_from_first_qdes,
     )

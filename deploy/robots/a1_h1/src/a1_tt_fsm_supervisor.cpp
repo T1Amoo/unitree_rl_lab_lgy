@@ -2,6 +2,7 @@
 #include <array>
 #include <cmath>
 #include <cctype>
+#include <fstream>
 #include <iostream>
 #include <limits>
 #include <optional>
@@ -22,6 +23,13 @@ namespace {
 
 constexpr size_t kNumJoints = 7;
 constexpr double kPi = 3.14159265358979323846;
+constexpr double kReplayHz = 50.0;
+constexpr double kReplayDtS = 1.0 / kReplayHz;
+constexpr double kReplayTimeToleranceS = 1e-6;
+constexpr double kReplayEndpointToleranceRad = 1e-6;
+constexpr double kReplayLimitToleranceRad = 1e-9;
+const std::array<double, kNumJoints> kReplayVelocityLimitRadS = {
+    1.0, 1.2, 1.8, 1.6, 4.0, 3.2, 8.0};
 
 const std::array<double, kNumJoints> kDefaultRightQ = {
     1.450, -0.762, -2.050, 1.445, 0.206, -0.827, 1.043};
@@ -147,6 +155,48 @@ std::string lowerTrim(std::string s) {
     return s;
 }
 
+std::string trim(std::string s) {
+    auto is_space = [](unsigned char c) { return std::isspace(c) != 0; };
+    s.erase(s.begin(), std::find_if_not(s.begin(), s.end(), is_space));
+    s.erase(std::find_if_not(s.rbegin(), s.rend(), is_space).base(), s.end());
+    if (s.size() >= 2 && s.front() == '"' && s.back() == '"') {
+        s = s.substr(1, s.size() - 2);
+    }
+    return s;
+}
+
+std::vector<std::string> splitCsvLine(const std::string& line) {
+    std::vector<std::string> cells;
+    std::string cell;
+    std::istringstream stream(line);
+    while (std::getline(stream, cell, ',')) cells.push_back(trim(cell));
+    if (!line.empty() && line.back() == ',') cells.emplace_back();
+    return cells;
+}
+
+double parseFiniteDouble(const std::string& cell, const std::string& context) {
+    const std::string value = trim(cell);
+    if (value.empty()) {
+        throw std::runtime_error(context + " is empty");
+    }
+    size_t parsed = 0;
+    double result = 0.0;
+    try {
+        result = std::stod(value, &parsed);
+    } catch (const std::exception&) {
+        throw std::runtime_error(context + " is not a number: '" + value + "'");
+    }
+    if (parsed != value.size() || !std::isfinite(result)) {
+        throw std::runtime_error(context + " must be a finite number: '" + value + "'");
+    }
+    return result;
+}
+
+struct ReplaySample {
+    double t_s = 0.0;
+    std::array<double, kNumJoints> q{};
+};
+
 double maxAbsError(
     const std::array<double, kNumJoints>& a,
     const std::array<double, kNumJoints>& b) {
@@ -194,6 +244,7 @@ public:
         test_enabled_ = declare_parameter<bool>("test_enabled", false);
         require_ready_for_test_ = declare_parameter<bool>("require_ready_for_test", true);
         test_signal_type_ = lowerTrim(declare_parameter<std::string>("test_signal_type", "sine"));
+        test_replay_csv_ = declare_parameter<std::string>("test_replay_csv", "");
         test_joint_index_ = declare_parameter<int>("test_joint_index", 1);
         test_freq_hz_ = declare_parameter<double>("test_freq_hz", 0.5);
         test_chirp_start_hz_ = declare_parameter<double>("test_chirp_start_hz", 0.1);
@@ -241,7 +292,7 @@ public:
         default_q_ = clampQ(default_q_, q_min_, q_max_);
         test_joint_index_ = std::clamp(test_joint_index_, 1, static_cast<int>(kNumJoints));
         if (test_signal_type_ != "sine" && test_signal_type_ != "chirp"
-            && test_signal_type_ != "step") {
+            && test_signal_type_ != "step" && test_signal_type_ != "replay") {
             RCLCPP_WARN(
                 get_logger(),
                 "unknown test_signal_type '%s', falling back to sine",
@@ -258,6 +309,7 @@ public:
         test_post_hold_s_ = std::max(test_post_hold_s_, 0.0);
         test_ramp_s_ = std::max(test_ramp_s_, 0.0);
         fixstand_enable_settle_s_ = std::max(fixstand_enable_settle_s_, 0.0);
+        if (test_signal_type_ == "replay") loadReplayCsv();
 
         action_pub_ = create_publisher<std_msgs::msg::Float64MultiArray>(action_topic_, 10);
         right_movej_pub_ = create_publisher<std_msgs::msg::Float64MultiArray>(right_movej_topic_, 10);
@@ -285,7 +337,7 @@ public:
         enterPassive("startup");
         RCLCPP_INFO(
             get_logger(),
-            "a1_tt_fsm_supervisor ready: fixstand=%d play=%d passive=%d damping_topic=%s default_q=%s fixstand_interp=%.3f fixstand_enable_settle=%.3f test_enabled=%s test_joint=%d test_freq=%.3f test_amp=%.3f",
+            "a1_tt_fsm_supervisor ready: fixstand=%d play=%d passive=%d damping_topic=%s default_q=%s fixstand_interp=%.3f fixstand_enable_settle=%.3f test_enabled=%s test_signal=%s test_joint=%d test_freq=%.3f test_amp=%.3f",
             joystick_fixstand_code_,
             joystick_table_tennis_code_,
             joystick_passive_code_,
@@ -294,6 +346,7 @@ public:
             fixstand_interp_s_,
             fixstand_enable_settle_s_,
             test_enabled_ ? "true" : "false",
+            test_signal_type_.c_str(),
             test_joint_index_,
             test_freq_hz_,
             test_amplitude_rad_);
@@ -303,6 +356,207 @@ private:
     double nowSec() const {
         return std::chrono::duration<double>(
             std::chrono::steady_clock::now().time_since_epoch()).count();
+    }
+
+    void loadReplayCsv() {
+        if (!std::isfinite(control_hz_) || std::abs(control_hz_ - kReplayHz) > 1e-9) {
+            throw std::runtime_error(
+                "replay requires control_hz=50.0 exactly; got " +
+                std::to_string(control_hz_));
+        }
+        if (test_replay_csv_.empty()) {
+            throw std::runtime_error(
+                "test_replay_csv must be set when test_signal_type=replay");
+        }
+        for (size_t joint = 0; joint < kNumJoints; ++joint) {
+            if (!std::isfinite(default_q_[joint]) || !std::isfinite(q_min_[joint]) ||
+                !std::isfinite(q_max_[joint]) || q_min_[joint] >= q_max_[joint]) {
+                throw std::runtime_error(
+                    "replay requires finite ordered default_q/q_min/q_max at joint " +
+                    std::to_string(joint + 1));
+            }
+        }
+
+        std::ifstream input(test_replay_csv_);
+        if (!input.is_open()) {
+            throw std::runtime_error("cannot open test_replay_csv: " + test_replay_csv_);
+        }
+
+        std::string line;
+        size_t line_number = 0;
+        std::vector<std::string> header;
+        while (std::getline(input, line)) {
+            ++line_number;
+            if (trim(line).empty()) continue;
+            header = splitCsvLine(line);
+            break;
+        }
+        if (header.empty()) {
+            throw std::runtime_error("test_replay_csv has no header: " + test_replay_csv_);
+        }
+        if (header.front().size() >= 3 &&
+            header.front().compare(0, 3, "\xEF\xBB\xBF") == 0) {
+            header.front().erase(0, 3);
+        }
+
+        std::unordered_map<std::string, size_t> columns;
+        for (size_t i = 0; i < header.size(); ++i) {
+            const std::string name = lowerTrim(header[i]);
+            if (name.empty()) {
+                throw std::runtime_error(
+                    "test_replay_csv has an empty header at column " +
+                    std::to_string(i + 1));
+            }
+            if (!columns.emplace(name, i).second) {
+                throw std::runtime_error(
+                    "test_replay_csv has duplicate header: " + name);
+            }
+        }
+        const auto t_it = columns.find("t");
+        if (t_it == columns.end()) {
+            throw std::runtime_error("test_replay_csv must contain a 't' column");
+        }
+        const size_t t_column = t_it->second;
+
+        std::array<size_t, kNumJoints> q_des_columns{};
+        std::array<size_t, kNumJoints> target_columns{};
+        size_t q_des_found = 0;
+        size_t target_found = 0;
+        for (size_t joint = 0; joint < kNumJoints; ++joint) {
+            const std::string q_des_name = "q_des_" + std::to_string(joint + 1);
+            const std::string target_name = "target_q" + std::to_string(joint + 1);
+            const auto q_des_it = columns.find(q_des_name);
+            if (q_des_it != columns.end()) {
+                q_des_columns[joint] = q_des_it->second;
+                ++q_des_found;
+            }
+            const auto target_it = columns.find(target_name);
+            if (target_it != columns.end()) {
+                target_columns[joint] = target_it->second;
+                ++target_found;
+            }
+        }
+        if (q_des_found != 0 && q_des_found != kNumJoints) {
+            throw std::runtime_error(
+                "test_replay_csv has a partial q_des_1..7 column set");
+        }
+        if (target_found != 0 && target_found != kNumJoints) {
+            throw std::runtime_error(
+                "test_replay_csv has a partial target_q1..7 column set");
+        }
+        if (q_des_found == 0 && target_found == 0) {
+            throw std::runtime_error(
+                "test_replay_csv must contain q_des_1..7 or target_q1..7");
+        }
+        const bool use_q_des = q_des_found == kNumJoints;
+        const bool validate_mirror = q_des_found == kNumJoints && target_found == kNumJoints;
+        const auto& command_columns = use_q_des ? q_des_columns : target_columns;
+
+        replay_samples_.clear();
+        double minimum_limit_margin = std::numeric_limits<double>::infinity();
+        std::array<double, kNumJoints> maximum_step{};
+        while (std::getline(input, line)) {
+            ++line_number;
+            if (trim(line).empty()) continue;
+            const std::vector<std::string> cells = splitCsvLine(line);
+            auto cellAt = [&](size_t column, const std::string& name) -> const std::string& {
+                if (column >= cells.size()) {
+                    throw std::runtime_error(
+                        "test_replay_csv line " + std::to_string(line_number) +
+                        " is missing column " + name);
+                }
+                return cells[column];
+            };
+
+            ReplaySample sample;
+            sample.t_s = parseFiniteDouble(
+                cellAt(t_column, "t"),
+                "test_replay_csv line " + std::to_string(line_number) + " t");
+            const double expected_t = static_cast<double>(replay_samples_.size()) * kReplayDtS;
+            if (std::abs(sample.t_s - expected_t) > kReplayTimeToleranceS) {
+                std::ostringstream error;
+                error << "test_replay_csv line " << line_number
+                      << " violates 50 Hz t_i=i/50: expected " << expected_t
+                      << ", got " << sample.t_s;
+                throw std::runtime_error(error.str());
+            }
+
+            for (size_t joint = 0; joint < kNumJoints; ++joint) {
+                const std::string command_name = use_q_des
+                    ? "q_des_" + std::to_string(joint + 1)
+                    : "target_q" + std::to_string(joint + 1);
+                sample.q[joint] = parseFiniteDouble(
+                    cellAt(command_columns[joint], command_name),
+                    "test_replay_csv line " + std::to_string(line_number) + " " +
+                        command_name);
+
+                if (validate_mirror) {
+                    const double mirrored = parseFiniteDouble(
+                        cellAt(target_columns[joint], "target_q" + std::to_string(joint + 1)),
+                        "test_replay_csv line " + std::to_string(line_number) + " target_q" +
+                            std::to_string(joint + 1));
+                    if (std::abs(mirrored - sample.q[joint]) > kReplayLimitToleranceRad) {
+                        throw std::runtime_error(
+                            "test_replay_csv line " + std::to_string(line_number) +
+                            " has inconsistent q_des/target values at joint " +
+                            std::to_string(joint + 1));
+                    }
+                }
+
+                const double margin = std::min(
+                    sample.q[joint] - q_min_[joint], q_max_[joint] - sample.q[joint]);
+                minimum_limit_margin = std::min(minimum_limit_margin, margin);
+                if (margin + kReplayLimitToleranceRad < 0.20) {
+                    std::ostringstream error;
+                    error << "test_replay_csv line " << line_number << " joint "
+                          << joint + 1 << " hard-limit margin " << margin
+                          << " rad is below 0.20 rad";
+                    throw std::runtime_error(error.str());
+                }
+
+                if (!replay_samples_.empty()) {
+                    const double step = std::abs(
+                        sample.q[joint] - replay_samples_.back().q[joint]);
+                    maximum_step[joint] = std::max(maximum_step[joint], step);
+                    const double allowed_step =
+                        kReplayVelocityLimitRadS[joint] / kReplayHz;
+                    if (step > allowed_step + kReplayLimitToleranceRad) {
+                        std::ostringstream error;
+                        error << "test_replay_csv line " << line_number << " joint "
+                              << joint + 1 << " per-tick delta " << step
+                              << " rad exceeds " << allowed_step << " rad";
+                        throw std::runtime_error(error.str());
+                    }
+                }
+            }
+            replay_samples_.push_back(sample);
+        }
+
+        if (replay_samples_.size() < 2) {
+            throw std::runtime_error(
+                "test_replay_csv must contain at least two 50 Hz samples");
+        }
+        const double first_error = maxAbsError(replay_samples_.front().q, default_q_);
+        const double last_error = maxAbsError(replay_samples_.back().q, default_q_);
+        if (first_error > kReplayEndpointToleranceRad ||
+            last_error > kReplayEndpointToleranceRad) {
+            std::ostringstream error;
+            error << "test_replay_csv first/last sample must equal default_q within "
+                  << kReplayEndpointToleranceRad << " rad; errors=["
+                  << first_error << ", " << last_error << "]";
+            throw std::runtime_error(error.str());
+        }
+
+        RCLCPP_INFO(
+            get_logger(),
+            "validated replay CSV: path=%s samples=%zu rate=50Hz duration=%.3fs columns=%s%s min_limit_margin=%.6f max_step=%s post_tau_absolute_q=true",
+            test_replay_csv_.c_str(),
+            replay_samples_.size(),
+            static_cast<double>(replay_samples_.size()) / kReplayHz,
+            use_q_des ? "q_des_1..7" : "target_q1..7",
+            validate_mirror ? "+mirror_checked" : "",
+            minimum_limit_margin,
+            vecToString(maximum_step, 6).c_str());
     }
 
     bool jointStale() const {
@@ -505,21 +759,29 @@ private:
     }
 
     double testActiveS() const {
+        if (test_signal_type_ == "replay") {
+            return static_cast<double>(replay_samples_.size()) / kReplayHz;
+        }
         if (test_duration_s_ > 0.0) return test_duration_s_;
         return test_freq_hz_ > 1e-9 ? test_cycles_ / test_freq_hz_ : 0.0;
     }
 
     double testTotalS() const {
+        if (test_signal_type_ == "replay") return testActiveS();
         return test_warmup_s_ + testActiveS() + test_post_hold_s_;
     }
 
     std::string testPhase(double elapsed) const {
+        if (test_signal_type_ == "replay") {
+            return replay_index_ < replay_samples_.size() ? "replay" : "done";
+        }
         if (elapsed < test_warmup_s_) return "warmup";
         if (elapsed < test_warmup_s_ + testActiveS()) return test_signal_type_;
         return "post_hold";
     }
 
     double testInstantFreqHz(double t_active, double active_s) const {
+        if (test_signal_type_ == "replay") return 0.0;
         if (test_signal_type_ != "chirp" || active_s <= 1e-9) return test_freq_hz_;
         const double alpha = std::clamp(t_active / active_s, 0.0, 1.0);
         return test_chirp_start_hz_ + (test_chirp_end_hz_ - test_chirp_start_hz_) * alpha;
@@ -538,11 +800,26 @@ private:
         publishDamping(false, force_enable_publish);
         publishServoEnable(true, force_enable_publish);
 
+        if (test_signal_type_ == "replay") {
+            // Replay rows are already post-tau_s absolute q_des.  Advance by
+            // exactly one row per actual timer callback.  A late/missed timer
+            // therefore extends the current ZOH interval instead of skipping
+            // a row and combining two safe deltas into one unsafe command.
+            if (replay_index_ >= replay_samples_.size()) {
+                publishAction(default_q_);
+                enterReady("test_done");
+                return;
+            }
+            publishAction(replay_samples_[replay_index_].q);
+            ++replay_index_;
+            return;
+        }
+
         const double elapsed = test_start_time_.has_value()
             ? nowSec() - test_start_time_.value()
             : testTotalS();
         const double active_s = testActiveS();
-        if (elapsed > testTotalS()) {
+        if (elapsed >= testTotalS()) {
             publishAction(default_q_);
             if (test_done_to_ready_) {
                 enterReady("test_done");
@@ -624,6 +901,7 @@ private:
     }
 
     void enterReady(const std::string& reason) {
+        const bool coming_from_test = state_ == FsmState::Test;
         state_ = FsmState::Ready;
         last_reason_ = reason;
         fixstand_cmd_q_.reset();
@@ -636,13 +914,18 @@ private:
         clearDampingExitGuard();
         publishDamping(false, true);
         publishPolicyEnable(false, true);
-        publishServoEnable(true, true);
+        // TEST already leaves the position servo enabled and explicitly sends
+        // the ready target before entering here.  A forced true at this point
+        // makes the robot bridge cycle all motors again, which is unnecessary
+        // and briefly stalls joint feedback after every replay.
+        publishServoEnable(true, !coming_from_test);
         if (hold_ready_) publishAction(default_q_);
         publishState();
         RCLCPP_INFO(get_logger(), "enter READY: reason=%s", reason.c_str());
     }
 
     void enterTest(const std::string& reason) {
+        const bool coming_from_ready = state_ == FsmState::Ready;
         if (require_ready_for_test_ && state_ != FsmState::Ready) {
             RCLCPP_WARN(
                 get_logger(),
@@ -654,6 +937,25 @@ private:
         if (jointStale()) {
             enterPassive("test_no_joint_state");
             return;
+        }
+        if (test_signal_type_ == "replay") {
+            if (replay_samples_.empty()) {
+                RCLCPP_ERROR(
+                    get_logger(),
+                    "ignore TEST command (%s): replay was not loaded",
+                    reason.c_str());
+                return;
+            }
+            const double ready_error = maxAbsError(q_.value(), default_q_);
+            if (ready_error > ready_tolerance_rad_) {
+                RCLCPP_WARN(
+                    get_logger(),
+                    "ignore TEST command (%s): replay requires measured q near default_q; error=%.6f tolerance=%.6f",
+                    reason.c_str(),
+                    ready_error,
+                    ready_tolerance_rad_);
+                return;
+            }
         }
         if (testActiveS() <= 0.0) {
             RCLCPP_WARN(
@@ -675,12 +977,31 @@ private:
         fixstand_start_time_.reset();
         fixstand_movej_sent_ = false;
         test_start_time_ = nowSec();
+        replay_index_ = 0;
         clearDampingExitGuard();
         publishDamping(false, true);
         publishPolicyEnable(false, true);
-        publishServoEnable(true, true);
-        publishAction(default_q_);
+        // READY already owns an enabled, position-holding servo.  Re-sending a
+        // forced enable here makes the robot-side bridge synchronously cycle
+        // all seven motors, stalling fresh joint feedback for about 0.25 s.
+        // Keep the transition continuous when TEST starts from READY; retain
+        // the forced publish for non-READY entry when that mode is explicitly
+        // allowed by configuration.
+        publishServoEnable(true, !coming_from_ready);
+        publishAction(
+            test_signal_type_ == "replay" ? replay_samples_.front().q : default_q_);
         publishState();
+        if (test_signal_type_ == "replay") {
+            RCLCPP_INFO(
+                get_logger(),
+                "enter TEST replay: reason=%s center=%s csv=%s samples=%zu rate=50Hz duration=%.3fs mode=absolute_7d_zoh post_tau_no_filter auto_ready=true",
+                reason.c_str(),
+                vecToString(default_q_).c_str(),
+                test_replay_csv_.c_str(),
+                replay_samples_.size(),
+                testActiveS());
+            return;
+        }
         RCLCPP_INFO(
             get_logger(),
             "enter TEST: reason=%s joint=%d center=%s signal=%s freq=%.3f chirp=[%.3f, %.3f] amp=%.3f active_s=%.3f cycles=%.3f warmup=%.3f ramp=%.3f post=%.3f action_format=position",
@@ -874,6 +1195,11 @@ private:
                << testInstantFreqHz(std::max(0.0, elapsed - test_warmup_s_), testActiveS())
                << " test_elapsed_s=" << elapsed
                << " test_total_s=" << testTotalS();
+            if (test_signal_type_ == "replay") {
+                os << " test_replay_index=" << replay_index_
+                   << " test_replay_samples=" << replay_samples_.size()
+                   << " test_replay_csv=" << test_replay_csv_;
+            }
         } else if (state_ == FsmState::FixStand) {
             const double now = nowSec();
             const double total_elapsed = fixstand_enter_time_.has_value()
@@ -917,6 +1243,7 @@ private:
     bool test_enabled_ = false;
     bool require_ready_for_test_ = true;
     std::string test_signal_type_ = "sine";
+    std::string test_replay_csv_;
     int test_joint_index_ = 1;
     double test_freq_hz_ = 0.5;
     double test_chirp_start_hz_ = 0.1;
@@ -928,6 +1255,8 @@ private:
     double test_post_hold_s_ = 1.0;
     double test_ramp_s_ = 0.5;
     bool test_done_to_ready_ = true;
+    std::vector<ReplaySample> replay_samples_;
+    size_t replay_index_ = 0;
 
     std::string joystick_topic_;
     std::string command_topic_;

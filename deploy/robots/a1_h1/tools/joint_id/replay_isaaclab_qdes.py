@@ -23,6 +23,15 @@ def build_arg_parser() -> argparse.ArgumentParser:
     ap.add_argument("--joint", type=int, default=1, choices=range(1, 8))
     ap.add_argument("--dt", type=float, default=0.005)
     ap.add_argument(
+        "--command-interpolation",
+        choices=["linear", "zoh"],
+        default="linear",
+        help=(
+            "Command reconstruction between input samples. Use zoh for the real "
+            "50 Hz deployment/replay contract; linear preserves the legacy behavior."
+        ),
+    )
+    ap.add_argument(
         "--max-duration-s",
         type=float,
         default=None,
@@ -166,6 +175,15 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Diagnostic scale applied to PhysX masses and inertias for bodies whose names start with Link_r.",
     )
     ap.add_argument("--legged-lab-root", type=Path, default=Path("Pingpong_TTRL/legged_lab"))
+    ap.add_argument(
+        "--usd-path",
+        type=Path,
+        default=None,
+        help=(
+            "Optional robot USD override. Required when the experiment uses a task-specific "
+            "asset such as the fixed-sj 1.08 m A1 V2 geometry."
+        ),
+    )
     AppLauncher.add_app_launcher_args(ap)
     return ap
 
@@ -238,6 +256,16 @@ def interp_series(times: list[float], series: list[list[float]], t: float) -> li
     return [series[lo][i] * (1.0 - alpha) + series[hi][i] * alpha for i in range(7)]
 
 
+def zoh_series(times: list[float], series: list[list[float]], t: float) -> list[float]:
+    """Return the latest command whose timestamp is not newer than ``t``."""
+    if t <= times[0]:
+        return list(series[0])
+    if t >= times[-1]:
+        return list(series[-1])
+    index = max(0, bisect.bisect_right(times, t) - 1)
+    return list(series[index])
+
+
 def apply_right_arm_body_mass_scale(robot: Articulation, scale: float, joint_ids: list[int]) -> dict:
     if scale <= 0.0:
         raise ValueError(f"--right-arm-body-mass-scale must be positive, got {scale}")
@@ -296,6 +324,10 @@ def main() -> int:
             raise SystemExit(f"no input rows remain after --max-duration-s={args_cli.max_duration_s}")
 
     times = [get_float(row, "t", 0.0) for row in rows]
+    if any(not math.isfinite(value) for value in times):
+        raise SystemExit(f"input contains non-finite timestamps: {input_path}")
+    if any(curr <= prev for prev, curr in zip(times, times[1:])):
+        raise SystemExit(f"input timestamps must be strictly increasing: {input_path}")
     target_q = [[get_float(row, f"target_q{i}", 0.0) for i in range(1, 8)] for row in rows]
     target_dq = [[get_float(row, f"target_dq{i}", 0.0) for i in range(1, 8)] for row in rows]
     if args_cli.initial == "real":
@@ -337,6 +369,11 @@ def main() -> int:
     delay_steps = parse_delay_steps(args_cli.delay_steps)
 
     cfg = copy.deepcopy(A1_TT_CFG).replace(prim_path="/World/Robot")
+    if args_cli.usd_path is not None:
+        usd_path = args_cli.usd_path.expanduser().resolve()
+        if not usd_path.is_file():
+            raise SystemExit(f"missing robot USD override: {usd_path}")
+        cfg.spawn.usd_path = str(usd_path)
     cfg.spawn.articulation_props.fix_root_link = True
     joint_pos = dict(cfg.init_state.joint_pos)
     for i, value in enumerate(initial_q, start=1):
@@ -543,7 +580,10 @@ def main() -> int:
         for sample_index, row in enumerate(rows):
             target_time = times[sample_index]
             while sim_t + 0.5 * dt < target_time:
-                q_cmd = interp_series(times, target_q, sim_t)
+                if args_cli.command_interpolation == "zoh":
+                    q_cmd = zoh_series(times, target_q, sim_t)
+                else:
+                    q_cmd = interp_series(times, target_q, sim_t)
                 q_cmd_t = torch.tensor([q_cmd], dtype=torch.float32, device=robot.device)
                 lock_non_test_joints(q_cmd)
                 robot.set_joint_position_target(q_cmd_t, joint_ids=right_ids)

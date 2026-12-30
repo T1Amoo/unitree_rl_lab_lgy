@@ -43,6 +43,10 @@ def _clock_preflight(context):
         )
         return []
 
+    for name in ("clock_preflight_host", "clock_preflight_user"):
+        if not LaunchConfiguration(name).perform(context).strip():
+            raise RuntimeError(f"Set {name} for camera clock preflight before launch")
+
     package_prefix = Path(get_package_prefix("sim2real_bridge_cpp"))
     checker = package_prefix / "lib/sim2real_bridge_cpp/check_jetson_clock_sync.py"
     command = [
@@ -85,6 +89,15 @@ def generate_launch_description():
     relative_camera_timing_enabled = LaunchConfiguration("relative_camera_timing_enabled")
     relative_camera_transport_delay_s = LaunchConfiguration("relative_camera_transport_delay_s")
     ball_state_topic = LaunchConfiguration("ball_state_topic")
+    default_q = LaunchConfiguration("default_q")
+    robot_table_pos = LaunchConfiguration("robot_table_pos")
+    hit_plane_x = LaunchConfiguration("hit_plane_x")
+    home_y = LaunchConfiguration("home_y")
+    paddle_y_offset = LaunchConfiguration("paddle_y_offset")
+    pred_sentinel = LaunchConfiguration("pred_sentinel")
+    hit_target_y_range = LaunchConfiguration("hit_target_y_range")
+    hit_target_z_range = LaunchConfiguration("hit_target_z_range")
+    gate_y_abs = LaunchConfiguration("gate_y_abs")
     test_enabled = LaunchConfiguration("test_enabled")
     test_signal_type = LaunchConfiguration("test_signal_type")
     test_joint_index = LaunchConfiguration("test_joint_index")
@@ -119,6 +132,23 @@ def generate_launch_description():
             DeclareLaunchArgument("relative_camera_timing_enabled", default_value="true"),
             DeclareLaunchArgument("relative_camera_transport_delay_s", default_value="0.015"),
             DeclareLaunchArgument("ball_state_topic", default_value="/ball/state"),
+            # Geometry/action-zero parameters are explicit so a later policy
+            # cannot accidentally run against the frozen v2 ready pose.
+            DeclareLaunchArgument(
+                "default_q",
+                default_value="[1.450, -0.762, -2.050, 1.445, 0.206, -0.827, 1.043]",
+            ),
+            DeclareLaunchArgument("robot_table_pos", default_value="[-1.8, 0.0, 0.0282]"),
+            DeclareLaunchArgument("hit_plane_x", default_value="-1.243"),
+            DeclareLaunchArgument("home_y", default_value="0.0"),
+            DeclareLaunchArgument("paddle_y_offset", default_value="-0.03"),
+            DeclareLaunchArgument("pred_sentinel", default_value="[-1.243, -0.03, 0.228]"),
+            # Keep the v2 contract as the no-argument default, while allowing
+            # later backhand policies to select their trained predictor window
+            # explicitly at launch time instead of silently clipping it here.
+            DeclareLaunchArgument("hit_target_y_range", default_value="[-0.06, 0.20]"),
+            DeclareLaunchArgument("hit_target_z_range", default_value="[0.84, 1.38]"),
+            DeclareLaunchArgument("gate_y_abs", default_value="0.35"),
             DeclareLaunchArgument("test_enabled", default_value="false"),
             DeclareLaunchArgument("test_signal_type", default_value="sine"),
             DeclareLaunchArgument("test_joint_index", default_value="1"),
@@ -132,8 +162,8 @@ def generate_launch_description():
             DeclareLaunchArgument("test_post_hold_s", default_value="1.0"),
             DeclareLaunchArgument("test_ramp_s", default_value="0.5"),
             DeclareLaunchArgument("clock_preflight_enabled", default_value="true"),
-            DeclareLaunchArgument("clock_preflight_host", default_value="192.168.1.231"),
-            DeclareLaunchArgument("clock_preflight_user", default_value="jetson"),
+            DeclareLaunchArgument("clock_preflight_host", default_value=""),
+            DeclareLaunchArgument("clock_preflight_user", default_value=""),
             DeclareLaunchArgument("clock_preflight_samples", default_value="7"),
             DeclareLaunchArgument("clock_preflight_max_offset_ms", default_value="10.0"),
             DeclareLaunchArgument("clock_preflight_max_rtt_ms", default_value="40.0"),
@@ -238,7 +268,7 @@ def generate_launch_description():
                         "joystick_passive_code": 21,
                         "require_ready_for_tt": True,
                         "hold_ready": True,
-                        "default_q": [1.450, -0.762, -2.050, 1.445, 0.206, -0.827, 1.043],
+                        "default_q": ParameterValue(default_q),
                         "fixstand_timeout_s": 60.0,
                         "fixstand_interp_s": 2.0,
                         "fixstand_enable_settle_s": ParameterValue(fixstand_enable_settle_s, value_type=float),
@@ -292,18 +322,18 @@ def generate_launch_description():
                         "ball_coast_table_bounce_enabled": True,
                         "ball_coast_table_z": 0.78,
                         "ball_coast_table_restitution": 0.95,
-                        "default_q": [1.450, -0.762, -2.050, 1.445, 0.206, -0.827, 1.043],
-                        "robot_table_pos": [-1.8, 0.0, 0.0282],
-                        "hit_plane_x": -1.243,
-                        "home_y": 0.0,
-                        "paddle_y_offset": -0.03,
-                        "pred_sentinel": [-1.243, -0.03, 0.228],
-                        "hit_target_y_range": [-0.06, 0.20],
-                        "hit_target_z_range": [0.84, 1.38],
+                        "default_q": ParameterValue(default_q),
+                        "robot_table_pos": ParameterValue(robot_table_pos),
+                        "hit_plane_x": ParameterValue(hit_plane_x, value_type=float),
+                        "home_y": ParameterValue(home_y, value_type=float),
+                        "paddle_y_offset": ParameterValue(paddle_y_offset, value_type=float),
+                        "pred_sentinel": ParameterValue(pred_sentinel),
+                        "hit_target_y_range": ParameterValue(hit_target_y_range),
+                        "hit_target_z_range": ParameterValue(hit_target_z_range),
                         "zero_action_when_ball_invalid": True,
                         "gate_confirm_frames": 1,
                         "gate_coast_frames": 5,
-                        "gate_y_abs": 0.35,
+                        "gate_y_abs": ParameterValue(gate_y_abs, value_type=float),
                         "gate_min_approach_vx": -0.50,
                         "servo_filter_enabled": True,
                         "servo_tau_s": [0.10, 0.10, 0.08, 0.10, 0.05, 0.05, 0.10],

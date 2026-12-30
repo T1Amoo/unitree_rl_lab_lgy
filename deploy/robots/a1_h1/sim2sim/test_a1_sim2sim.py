@@ -6,6 +6,9 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from a1_scene import (
+    BACKHAND_V7_MESHDIR,
+    BACKHAND_V7_QPOS,
+    BACKHAND_V7_URDF,
     CONTACT_MARGIN,
     PADDLE_BALL_SOLREF,
     PHYSICS_DT,
@@ -42,9 +45,15 @@ from serve import (
     V6_HIT_Y,
     V6_HIT_Z,
     V6_PHYSICAL_BOUNCE_X,
+    V7_HIT_ABS_VX,
+    V7_HIT_PLANE_X,
+    V7_HIT_Y,
+    V7_HIT_Z,
+    V7_SERVE_LAUNCH,
     Serve,
     first_flight_metrics,
     v6_contract_metrics,
+    v7_contract_metrics,
 )
 
 
@@ -108,6 +117,34 @@ def test_policy_obs_and_action_shape():
     policy = OnnxPolicy(DEFAULT_POLICY)
     action = policy(obs)
     assert action.shape == (7,)
+
+
+def test_v7_scene_and_policy_io_use_v2_ready_contract():
+    model, data, xml_path = load_scene(
+        None,
+        urdf_path=BACKHAND_V7_URDF,
+        meshdir=BACKHAND_V7_MESHDIR,
+        default_qpos=BACKHAND_V7_QPOS,
+    )
+    ready_q = np.array([BACKHAND_V7_QPOS[f"r{i}"] for i in range(1, 8)], dtype=np.float64)
+    io = A1PolicyIO(
+        model,
+        data,
+        use_predictor=False,
+        default_qpos=BACKHAND_V7_QPOS,
+        default_right_q=ready_q,
+        hit_plane_x=V7_HIT_PLANE_X,
+    )
+    assert "x1_urdf_v2" in xml_path.name
+    np.testing.assert_allclose(io.right_q(), ready_q, atol=1e-9)
+    np.testing.assert_allclose(io.update_action(np.zeros(7)), ready_q, atol=1e-9)
+    invalid_obs = io.observe(
+        np.array([-1.6, 0.0, 0.5]),
+        np.array([1.0, 0.0, 0.0]),
+        valid_ball=False,
+    )
+    assert np.isclose(invalid_obs[-39 + 27], V7_HIT_PLANE_X)
+    assert np.isclose(invalid_obs[-39 + 33], V7_HIT_PLANE_X)
 
 
 def test_mit_pd_torque_is_clipped_to_motor_limits():
@@ -218,6 +255,25 @@ def test_v6_generalized_profile_preserves_contract_and_stratified_coverage():
         assert abs(actual / sample_count - target) < 0.03
 
 
+def test_trained_v7_serve_matches_current_ramp_contract():
+    serve = Serve(
+        rng=np.random.default_rng(20260811),
+        profile="trained_v7",
+        curriculum=0.42,
+    )
+    for _ in range(512):
+        pos, vel = serve.sample()
+        np.testing.assert_allclose(pos, V7_SERVE_LAUNCH)
+        metrics = v7_contract_metrics(vel)
+        assert metrics is not None
+        assert metrics["net_z"] >= NET_CENTER_CLEARANCE_Z
+        assert V6_PHYSICAL_BOUNCE_X[0] <= metrics["bounce_x"] <= V6_PHYSICAL_BOUNCE_X[1]
+        assert V7_HIT_Y[0] <= metrics["hit_y"] <= V7_HIT_Y[1]
+        assert V7_HIT_Z[0] <= metrics["hit_z"] <= V7_HIT_Z[1]
+        assert V7_HIT_ABS_VX[0] <= abs(metrics["hit_vx"]) <= V7_HIT_ABS_VX[1]
+        assert serve.last_stratum == "natural_v7_c0.420"
+
+
 def test_generalized_serve_clears_net_and_bounces_on_robot_side():
     serve = Serve(rng=np.random.default_rng(7), profile="generalized")
     for _ in range(256):
@@ -253,13 +309,34 @@ def test_invalid_ball_observation_uses_home_sentinel():
 
 def test_short_headless_rollout_without_policy():
     args = parse_args([])
-    assert args.serve_profile == "v6_generalized"
+    assert args.robot_profile == "v6"
+    assert args.serve_profile is None
     args.headless_steps = 5
     args.no_policy = True
     stats = run(args)
     assert stats["control_steps"] == 5
     assert stats["steps"] == 50
     assert stats["max_abs_tau"] <= 28.0 + 1e-6
+
+
+def test_short_v7_headless_rollout_without_policy():
+    args = parse_args(
+        [
+            "--robot-profile",
+            "v7",
+            "--serve-profile",
+            "trained_v7",
+            "--serve-curriculum",
+            "0.42",
+        ]
+    )
+    args.headless_steps = 5
+    args.no_policy = True
+    stats = run(args)
+    assert stats["robot_profile"] == "v7"
+    assert stats["serve_profile"] == "trained_v7"
+    assert np.isclose(stats["hit_plane_x"], V7_HIT_PLANE_X)
+    assert stats["control_steps"] == 5
 
 
 def test_damiao_clip_effort_torque_speed_envelope():

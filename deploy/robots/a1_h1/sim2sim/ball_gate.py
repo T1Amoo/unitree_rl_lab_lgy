@@ -24,6 +24,7 @@ class BallGateConfig:
     bounce_vz_down: float = 0.30
     bounce_vz_up: float = 0.05
     bounce_near_table: float = 0.15
+    hit_plane_x: float = HIT_PLANE_X
     confirm_frames: int = 1
     coast_frames: int = 1
 
@@ -103,7 +104,7 @@ class BallValidityGate:
             return False, "speed"
         if abs(float(pos[1])) > cfg.y_abs or pos[2] > cfg.z_max or pos[0] > cfg.x_max:
             return False, "out_volume"
-        if pos[0] < HIT_PLANE_X - cfg.behind_margin:
+        if pos[0] < cfg.hit_plane_x - cfg.behind_margin:
             return False, "behind_hit_plane"
         if vel[0] > cfg.vx_away:
             return False, "moving_away"

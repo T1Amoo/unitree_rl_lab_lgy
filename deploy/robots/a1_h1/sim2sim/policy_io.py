@@ -162,9 +162,18 @@ class OnnxBallPredictor:
 class FittedSecondOrderActionResponse:
     """Seven-joint closed-loop response fitted from A1 real-arm logs."""
 
-    def __init__(self, dt: float, initial_joint_pos: np.ndarray):
+    def __init__(
+        self,
+        dt: float,
+        initial_joint_pos: np.ndarray,
+        u_mean: np.ndarray | None = None,
+    ):
         self.dt = float(dt)
-        self.u_mean = REAL_RESPONSE_U_MEAN.copy()
+        self.u_mean = (
+            REAL_RESPONSE_U_MEAN.copy()
+            if u_mean is None
+            else np.asarray(u_mean, dtype=np.float64).reshape(7).copy()
+        )
         self.fn_hz = REAL_RESPONSE_FN_HZ.copy()
         self.zeta = REAL_RESPONSE_ZETA.copy()
         self.delay_s = REAL_RESPONSE_DELAY_S.copy()
@@ -222,24 +231,43 @@ class A1PolicyIO:
         data: mujoco.MjData,
         predictor_path: Path | str = DEFAULT_PREDICTOR,
         use_predictor: bool = True,
+        default_qpos: dict[str, float] | None = None,
+        default_right_q: np.ndarray | None = None,
+        hit_plane_x: float = HIT_PLANE_X,
+        pred_sentinel: np.ndarray | None = None,
     ):
         self.model = model
         self.data = data
+        self.default_qpos = dict(DEFAULT_QPOS if default_qpos is None else default_qpos)
+        self.default_right_q = (
+            DEFAULT_RIGHT_Q.copy()
+            if default_right_q is None
+            else np.asarray(default_right_q, dtype=np.float64).reshape(7).copy()
+        )
+        self.hit_plane_x = float(hit_plane_x)
+        self.pred_sentinel = (
+            np.array(
+                [self.hit_plane_x, HOME_Y + PADDLE_Y_OFFSET, HIT_BODY_HEIGHT + 0.2],
+                dtype=np.float32,
+            )
+            if pred_sentinel is None
+            else np.asarray(pred_sentinel, dtype=np.float32).reshape(3).copy()
+        )
         self.qpos_addr = np.array([joint_qpos_addr(model, j) for j in RIGHT_ARM_JOINTS], dtype=np.int32)
         self.dof_addr = np.array([joint_dof_addr(model, j) for j in RIGHT_ARM_JOINTS], dtype=np.int32)
         self.q_min, self.q_max = self._soft_joint_ranges()
         self.hold_joints = [
-            name for name in DEFAULT_QPOS
+            name for name in self.default_qpos
             if name not in RIGHT_ARM_JOINTS and mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, name) >= 0
         ]
         self.hold_qpos_addr = np.array([joint_qpos_addr(model, j) for j in self.hold_joints], dtype=np.int32)
         self.hold_dof_addr = np.array([joint_dof_addr(model, j) for j in self.hold_joints], dtype=np.int32)
-        self.hold_q = np.array([DEFAULT_QPOS[j] for j in self.hold_joints], dtype=np.float64)
+        self.hold_q = np.array([self.default_qpos[j] for j in self.hold_joints], dtype=np.float64)
         self.last_action = np.zeros(7, dtype=np.float32)
-        self.raw_q_des = DEFAULT_RIGHT_Q.copy()
-        self.q_des = DEFAULT_RIGHT_Q.copy()
-        self.motor_q_des = DEFAULT_RIGHT_Q.copy()
-        self.lowpass_q = DEFAULT_RIGHT_Q.copy()   # v10 action-target low-pass state
+        self.raw_q_des = self.default_right_q.copy()
+        self.q_des = self.default_right_q.copy()
+        self.motor_q_des = self.default_right_q.copy()
+        self.lowpass_q = self.default_right_q.copy()   # v10 action-target low-pass state
         self.predictor = (
             OnnxBallPredictor(predictor_path)
             if use_predictor and Path(predictor_path).exists()
@@ -249,7 +277,7 @@ class A1PolicyIO:
         self.servo_q = self.right_q()
         self.damiao_cmd = self.right_q()
         self.servo_dq = np.zeros(len(RIGHT_ARM_JOINTS), dtype=np.float64)
-        self.last_ball_pred = PRED_SENTINEL.copy()
+        self.last_ball_pred = self.pred_sentinel.copy()
         frame = self.compute_frame(np.zeros(3), np.zeros(3), valid_ball=False)
         for _ in range(HISTORY):
             self.history.append(frame)
@@ -297,21 +325,21 @@ class A1PolicyIO:
 
     def analytic_prediction(self, ball_pos: np.ndarray, ball_vel: np.ndarray, valid_ball: bool) -> np.ndarray:
         if not valid_ball or not np.isfinite(ball_pos).all() or ball_vel[0] >= -0.05:
-            return PRED_SENTINEL.copy()
-        t = (HIT_PLANE_X - ball_pos[0]) / ball_vel[0]
+            return self.pred_sentinel.copy()
+        t = (self.hit_plane_x - ball_pos[0]) / ball_vel[0]
         if t <= 0.0 or t > 2.0:
-            return PRED_SENTINEL.copy()
+            return self.pred_sentinel.copy()
         pred = ball_pos + ball_vel * t
         pred[2] += -0.5 * 9.81 * t * t
         if pred[2] < 0.2 or pred[2] > 2.0:
-            return PRED_SENTINEL.copy()
+            return self.pred_sentinel.copy()
         return pred.astype(np.float32)
 
     def plausible_prediction(self, pred: np.ndarray) -> bool:
         y_center = HOME_Y + PADDLE_Y_OFFSET
         return bool(
             np.isfinite(pred).all()
-            and HIT_PLANE_X - 0.50 < pred[0] < HIT_PLANE_X + 0.30
+            and self.hit_plane_x - 0.50 < pred[0] < self.hit_plane_x + 0.30
             and abs(float(pred[1] - y_center)) < 0.45
             and 0.85 < pred[2] < 1.55
         )
@@ -321,20 +349,20 @@ class A1PolicyIO:
             pred = self.predictor(ball_pos, valid_ball)
             if pred is not None and self.plausible_prediction(pred):
                 pred = pred.copy()
-                pred[0] = np.clip(pred[0], HIT_PLANE_X, HIT_PLANE_X)
+                pred[0] = np.clip(pred[0], self.hit_plane_x, self.hit_plane_x)
                 return pred.astype(np.float32)
-            return PRED_SENTINEL.copy()
+            return self.pred_sentinel.copy()
         return self.analytic_prediction(ball_pos, ball_vel, valid_ball)
 
     def compute_frame(self, ball_pos: np.ndarray, ball_vel: np.ndarray, valid_ball: bool = True) -> np.ndarray:
         q = self.right_q()
         dq = self.right_dq()
-        joint_pos_rel = q - DEFAULT_RIGHT_Q
+        joint_pos_rel = q - self.default_right_q
         robot_pos = ROBOT_TABLE_POS.astype(np.float32)
         ball_pred = self.predict_ball(ball_pos, ball_vel, valid_ball)
         self.last_ball_pred = ball_pred.copy()
         if not valid_ball:
-            ball_obs = PRED_SENTINEL.copy()
+            ball_obs = self.pred_sentinel.copy()
         else:
             ball_obs = ball_pos.astype(np.float32)
         perception = np.concatenate([ball_obs, robot_pos]).astype(np.float32)
@@ -393,7 +421,7 @@ class A1PolicyIO:
         raw_action = np.asarray(raw_action, dtype=np.float32).reshape(7)
         self.last_action = raw_action
         clipped = np.clip(raw_action, -CLIP_ACTIONS, CLIP_ACTIONS).astype(np.float64)
-        q_des = clipped * ACTION_SCALE + DEFAULT_RIGHT_Q
+        q_des = clipped * ACTION_SCALE + self.default_right_q
         self.raw_q_des = np.clip(q_des, self.q_min, self.q_max)
         if lowpass:
             # training-matched first-order low-pass (replaces bang-bang max_delta clamp)

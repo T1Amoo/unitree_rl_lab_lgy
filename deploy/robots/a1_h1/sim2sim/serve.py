@@ -56,6 +56,27 @@ V6_TABLE_RESTITUTION = 0.95
 V6_TABLE_DYNAMIC_FRICTION = 0.10
 V6_MAX_ATTEMPTS = 256
 
+# Backhand-v7 keeps the v6 arrival distribution relative to the ready paddle,
+# but uses the independent 1.08 m V2 asset and translated strike contract.
+# These values mirror Pingpong_TTRL/legged_lab/physics/a1_backhand_v7_contract.py.
+V7_SERVE_LAUNCH = np.array([1.55, 0.092799832929, 1.33], dtype=np.float64)
+V7_HIT_PLANE_X = -1.335682538695
+V7_EASY_BOUNCE_X = (-0.80, -0.45)
+V7_EASY_BOUNCE_VZ = (1.10, 2.10)
+V7_EASY_Y_CENTER = 0.142799832929
+V7_EASY_Y_HALF = 0.050
+V7_HARD_BOUNCE_X = (-1.03, -0.83)
+V7_HARD_BOUNCE_VZ = (0.85, 1.95)
+V7_HARD_Y_CENTER = 0.112799832929
+V7_HARD_Y_HALF = 0.180
+V7_TAIL_CANDIDATE_WEIGHT_HARD = 0.36
+V7_TAIL_BOUNCE_X_HARD = (-0.83, -0.16)
+V7_TAIL_BOUNCE_VZ_HARD = (2.65, 3.45)
+V7_HIT_Y = (-0.127200167071, 0.352799832929)
+V7_HIT_Z = (1.027599246986, 1.467599246986)
+V7_HIT_ABS_VX = V6_HIT_ABS_VX
+V7_MAX_ATTEMPTS = 256
+
 # Coverage-oriented viewer profile.  Each stratum is still a subset of the v6
 # training contract, but selecting the stratum before rejection prevents rare
 # low/slow/high arrivals from disappearing behind the dominant medium cluster.
@@ -159,14 +180,18 @@ def _rk4_x(state: np.ndarray, dx: float) -> np.ndarray:
     return state + (dx / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
 
 
-def v6_contract_metrics(velocity: np.ndarray) -> dict[str, float] | None:
-    """Propagate one launch through the v6 net/bounce/hit-plane contract."""
-
+def _contract_metrics(
+    velocity: np.ndarray,
+    *,
+    launch: np.ndarray,
+    hit_plane_x: float,
+) -> dict[str, float] | None:
     velocity = np.asarray(velocity, dtype=np.float64).reshape(3)
+    launch = np.asarray(launch, dtype=np.float64).reshape(3)
     state = np.array(
         [
-            SERVE_LAUNCH[1],
-            SERVE_LAUNCH[2],
+            launch[1],
+            launch[2],
             velocity[0],
             velocity[1],
             velocity[2],
@@ -174,7 +199,7 @@ def v6_contract_metrics(velocity: np.ndarray) -> dict[str, float] | None:
         ],
         dtype=np.float64,
     )
-    x = float(SERVE_LAUNCH[0])
+    x = float(launch[0])
     dx_net = (0.0 - x) / 8.0
     for _ in range(8):
         state = _rk4_x(state, dx_net)
@@ -183,7 +208,7 @@ def v6_contract_metrics(velocity: np.ndarray) -> dict[str, float] | None:
 
     bounced = False
     bounce_x = float("nan")
-    dx_hit = (HIT_PLANE_X - 0.0) / 16.0
+    dx_hit = (float(hit_plane_x) - 0.0) / 16.0
     for _ in range(16):
         previous = state.copy()
         following = _rk4_x(previous, dx_hit)
@@ -233,6 +258,26 @@ def v6_contract_metrics(velocity: np.ndarray) -> dict[str, float] | None:
     }
 
 
+def v6_contract_metrics(velocity: np.ndarray) -> dict[str, float] | None:
+    """Propagate one launch through the v6 net/bounce/hit-plane contract."""
+
+    return _contract_metrics(
+        velocity,
+        launch=SERVE_LAUNCH,
+        hit_plane_x=HIT_PLANE_X,
+    )
+
+
+def v7_contract_metrics(velocity: np.ndarray) -> dict[str, float] | None:
+    """Propagate one launch through the v7 translated strike contract."""
+
+    return _contract_metrics(
+        velocity,
+        launch=V7_SERVE_LAUNCH,
+        hit_plane_x=V7_HIT_PLANE_X,
+    )
+
+
 def _inside(value: float, bounds: tuple[float, float]) -> bool:
     return bounds[0] <= value <= bounds[1]
 
@@ -245,6 +290,17 @@ def _v6_contract_accepts(metrics: dict[str, float] | None) -> bool:
         and _inside(metrics["hit_y"], V6_HIT_Y)
         and _inside(metrics["hit_z"], V6_HIT_Z)
         and _inside(abs(metrics["hit_vx"]), V6_HIT_ABS_VX)
+    )
+
+
+def _v7_contract_accepts(metrics: dict[str, float] | None) -> bool:
+    return bool(
+        metrics is not None
+        and metrics["net_z"] >= NET_CENTER_CLEARANCE_Z
+        and _inside(metrics["bounce_x"], V6_PHYSICAL_BOUNCE_X)
+        and _inside(metrics["hit_y"], V7_HIT_Y)
+        and _inside(metrics["hit_z"], V7_HIT_Z)
+        and _inside(abs(metrics["hit_vx"]), V7_HIT_ABS_VX)
     )
 
 
@@ -293,17 +349,24 @@ class Serve:
         rng: np.random.Generator | None = None,
         interval_steps: int = 250,
         profile: str = "v6_generalized",
+        curriculum: float | None = None,
     ):
         self.rng = rng if rng is not None else np.random.default_rng()
         self.interval_steps = int(interval_steps)
         if profile not in {
             "trained_v1",
             "trained_v6",
+            "trained_v7",
             "v6_generalized",
             "generalized",
         }:
             raise ValueError(f"unsupported serve profile: {profile}")
         self.profile = profile
+        self.curriculum = (
+            None
+            if curriculum is None
+            else float(np.clip(float(curriculum), 0.0, 1.0))
+        )
         self.last_stratum = ""
         self.last_attempts = 0
 
@@ -311,6 +374,8 @@ class Serve:
         return control_step > 0 and control_step % self.interval_steps == 0
 
     def sample(self) -> tuple[np.ndarray, np.ndarray]:
+        if self.profile == "trained_v7":
+            return self._sample_trained_v7()
         if self.profile == "v6_generalized":
             return self._sample_v6_generalized()
         if self.profile == "trained_v6":
@@ -334,18 +399,69 @@ class Serve:
         vz_range: tuple[float, float],
         y_center: float,
         y_half: float,
+        launch: np.ndarray = SERVE_LAUNCH,
     ) -> np.ndarray:
+        launch = np.asarray(launch, dtype=np.float64).reshape(3)
         x_b = float(self.rng.uniform(*x_range))
         y_b = y_center + float(self.rng.uniform(-y_half, y_half))
         vz = float(self.rng.uniform(*vz_range))
-        t_b = (vz + np.sqrt(vz * vz + 2.0 * G * (SERVE_LAUNCH[2] - Z_BOUNCE))) / G
+        t_b = (vz + np.sqrt(vz * vz + 2.0 * G * (launch[2] - Z_BOUNCE))) / G
         return np.array(
             [
-                (x_b - SERVE_LAUNCH[0]) / t_b,
-                (y_b - SERVE_LAUNCH[1]) / t_b,
+                (x_b - launch[0]) / t_b,
+                (y_b - launch[1]) / t_b,
                 vz,
             ],
             dtype=np.float64,
+        )
+
+    def _sample_trained_v7(self) -> tuple[np.ndarray, np.ndarray]:
+        for attempt in range(1, V7_MAX_ATTEMPTS + 1):
+            curriculum = (
+                float(self.rng.uniform(0.0, 1.0))
+                if self.curriculum is None
+                else self.curriculum
+            )
+            x_range = _lerp_pair(
+                V7_EASY_BOUNCE_X,
+                V7_HARD_BOUNCE_X,
+                curriculum,
+            )
+            vz_range = _lerp_pair(
+                V7_EASY_BOUNCE_VZ,
+                V7_HARD_BOUNCE_VZ,
+                curriculum,
+            )
+            if self.rng.random() < curriculum * V7_TAIL_CANDIDATE_WEIGHT_HARD:
+                x_range = _lerp_pair(
+                    V7_EASY_BOUNCE_X,
+                    V7_TAIL_BOUNCE_X_HARD,
+                    curriculum,
+                )
+                vz_range = _lerp_pair(
+                    V7_EASY_BOUNCE_VZ,
+                    V7_TAIL_BOUNCE_VZ_HARD,
+                    curriculum,
+                )
+            y_center = V7_EASY_Y_CENTER + curriculum * (
+                V7_HARD_Y_CENTER - V7_EASY_Y_CENTER
+            )
+            y_half = V7_EASY_Y_HALF + curriculum * (
+                V7_HARD_Y_HALF - V7_EASY_Y_HALF
+            )
+            velocity = self._sample_bounce_box(
+                x_range,
+                vz_range,
+                y_center,
+                y_half,
+                launch=V7_SERVE_LAUNCH,
+            )
+            if _v7_contract_accepts(v7_contract_metrics(velocity)):
+                self.last_stratum = f"natural_v7_c{curriculum:.3f}"
+                self.last_attempts = attempt
+                return V7_SERVE_LAUNCH.copy(), velocity
+        raise RuntimeError(
+            f"failed to sample a valid trained_v7 serve after {V7_MAX_ATTEMPTS} attempts"
         )
 
     def _sample_trained_v6(self) -> tuple[np.ndarray, np.ndarray]:

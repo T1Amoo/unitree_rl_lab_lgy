@@ -1,43 +1,43 @@
 <mujoco model="a1_tt_scene">
-  <compiler angle="radian" meshdir="/media/woan/84a38787-1d4e-4ba7-892e-d1d90a009a8c/lgy/Pingpong_TTRL/legged_lab/assets/a1/X1_URDF_V1_3/meshes" />
+  <compiler angle="radian" meshdir="../../../../../../Pingpong_TTRL/legged_lab/assets/a1/X1_URDF_V1_3/meshes" />
   <option timestep="0.002" iterations="50" solver="Newton" gravity="0 0 -9.81" integrator="implicitfast" />
   <visual>
     <headlight ambient="0.28 0.30 0.32" diffuse="0.75 0.75 0.72" specular="0.18 0.18 0.18" />
     <rgba haze="0.12 0.16 0.20 1" />
   </visual>
   <asset>
-    <mesh name="base_link_part1" content_type="model/stl" file="base_link_part1.STL" />
-    <mesh name="base_link_part2" content_type="model/stl" file="base_link_part2.STL" />
-    <mesh name="Link_lun_r" content_type="model/stl" file="Link_lun_r.STL" />
-    <mesh name="Link_lun_l" content_type="model/stl" file="Link_lun_l.STL" />
-    <mesh name="Link_wxl_1_2" content_type="model/stl" file="Link_wxl_1_2.STL" />
-    <mesh name="Link_wxl_1_1" content_type="model/stl" file="Link_wxl_1_1.STL" />
-    <mesh name="Link_wxl_2_2" content_type="model/stl" file="Link_wxl_2_2.STL" />
-    <mesh name="Link_wxl_2_1" content_type="model/stl" file="Link_wxl_2_1.STL" />
-    <mesh name="Link_wxl_3_2" content_type="model/stl" file="Link_wxl_3_2.STL" />
-    <mesh name="Link_wxl_3_1" content_type="model/stl" file="Link_wxl_3_1.STL" />
-    <mesh name="Link_wxl_4_2" content_type="model/stl" file="Link_wxl_4_2.STL" />
-    <mesh name="Link_wxl_4_1" content_type="model/stl" file="Link_wxl_4_1.STL" />
-    <mesh name="Link_t01" content_type="model/stl" file="Link_t01.STL" />
-    <mesh name="Link_t02" content_type="model/stl" file="Link_t02.STL" />
-    <mesh name="Link_sj" content_type="model/stl" file="Link_sj.STL" />
-    <mesh name="Link_r0" content_type="model/stl" file="Link_r0.STL" />
-    <mesh name="Link_r1" content_type="model/stl" file="Link_r1.STL" />
-    <mesh name="Link_r2" content_type="model/stl" file="Link_r2.STL" />
-    <mesh name="Link_r3" content_type="model/stl" file="Link_r3.STL" />
-    <mesh name="Link_r4" content_type="model/stl" file="Link_r4.STL" />
-    <mesh name="Link_r5" content_type="model/stl" file="Link_r5.STL" />
-    <mesh name="Link_r6" content_type="model/stl" file="Link_r6.STL" />
-    <mesh name="Link_r7" content_type="model/stl" file="Link_r7.STL" />
-    <mesh name="Link_l0" content_type="model/stl" file="Link_l0.STL" />
-    <mesh name="Link_l1" content_type="model/stl" file="Link_l1.STL" />
-    <mesh name="Link_l2" content_type="model/stl" file="Link_l2.STL" />
-    <mesh name="Link_l3" content_type="model/stl" file="Link_l3.STL" />
-    <mesh name="Link_l4" content_type="model/stl" file="Link_l4.STL" />
-    <mesh name="Link_l5" content_type="model/stl" file="Link_l5.STL" />
-    <mesh name="Link_l6" content_type="model/stl" file="Link_l6.STL" />
-    <mesh name="Link_l7" content_type="model/stl" file="Link_l7.STL" />
-    <mesh name="x1_paddle" content_type="model/stl" file="x1_paddle.STL" scale="0.001 0.001 0.001" />
+    <mesh name="base_link_part1" file="base_link_part1.STL" />
+    <mesh name="base_link_part2" file="base_link_part2.STL" />
+    <mesh name="Link_lun_r" file="Link_lun_r.STL" />
+    <mesh name="Link_lun_l" file="Link_lun_l.STL" />
+    <mesh name="Link_wxl_1_2" file="Link_wxl_1_2.STL" />
+    <mesh name="Link_wxl_1_1" file="Link_wxl_1_1.STL" />
+    <mesh name="Link_wxl_2_2" file="Link_wxl_2_2.STL" />
+    <mesh name="Link_wxl_2_1" file="Link_wxl_2_1.STL" />
+    <mesh name="Link_wxl_3_2" file="Link_wxl_3_2.STL" />
+    <mesh name="Link_wxl_3_1" file="Link_wxl_3_1.STL" />
+    <mesh name="Link_wxl_4_2" file="Link_wxl_4_2.STL" />
+    <mesh name="Link_wxl_4_1" file="Link_wxl_4_1.STL" />
+    <mesh name="Link_t01" file="Link_t01.STL" />
+    <mesh name="Link_t02" file="Link_t02.STL" />
+    <mesh name="Link_sj" file="Link_sj.STL" />
+    <mesh name="Link_r0" file="Link_r0.STL" />
+    <mesh name="Link_r1" file="Link_r1.STL" />
+    <mesh name="Link_r2" file="Link_r2.STL" />
+    <mesh name="Link_r3" file="Link_r3.STL" />
+    <mesh name="Link_r4" file="Link_r4.STL" />
+    <mesh name="Link_r5" file="Link_r5.STL" />
+    <mesh name="Link_r6" file="Link_r6.STL" />
+    <mesh name="Link_r7" file="Link_r7.STL" />
+    <mesh name="Link_l0" file="Link_l0.STL" />
+    <mesh name="Link_l1" file="Link_l1.STL" />
+    <mesh name="Link_l2" file="Link_l2.STL" />
+    <mesh name="Link_l3" file="Link_l3.STL" />
+    <mesh name="Link_l4" file="Link_l4.STL" />
+    <mesh name="Link_l5" file="Link_l5.STL" />
+    <mesh name="Link_l6" file="Link_l6.STL" />
+    <mesh name="Link_l7" file="Link_l7.STL" />
+    <mesh name="x1_paddle" file="x1_paddle.STL" scale="0.001 0.001 0.001" />
     <texture name="skybox" type="skybox" builtin="gradient" rgb1="0.55 0.70 0.90" rgb2="0.035 0.045 0.060" width="512" height="512" />
     <texture name="floor_checker" type="2d" builtin="checker" rgb1="0.30 0.34 0.32" rgb2="0.21 0.24 0.23" width="512" height="512" />
     <material name="floor_grid" texture="floor_checker" texrepeat="10 10" reflectance="0.08" />

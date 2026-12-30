@@ -18,7 +18,21 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
-from a1_scene import BALL_RADIUS, PHYSICS_DT, ball_addresses, body_id, load_scene, set_ball_state
+from a1_scene import (
+    BACKHAND_V7_MESHDIR,
+    BACKHAND_V7_QPOS,
+    BACKHAND_V7_URDF,
+    BALL_RADIUS,
+    DEFAULT_MESHDIR,
+    DEFAULT_QPOS,
+    DEFAULT_URDF,
+    PHYSICS_DT,
+    RIGHT_ARM_JOINTS,
+    ball_addresses,
+    body_id,
+    load_scene,
+    set_ball_state,
+)
 from ball_gate import BallGateConfig, BallGateOutput, BallValidityGate
 from policy_io import (
     A1PolicyIO,
@@ -35,7 +49,7 @@ from policy_io import (
     VEL_LIMIT,
     OnnxPolicy,
 )
-from serve import Serve
+from serve import Serve, V7_HIT_PLANE_X
 
 
 DECIMATION = 10
@@ -208,11 +222,15 @@ def _maybe_manual_hit(io: A1PolicyIO, ball_pos: np.ndarray, ball_vel: np.ndarray
     return True
 
 
-def _dead_ball(ball_pos: np.ndarray, ball_vel: np.ndarray) -> bool:
+def _dead_ball(
+    ball_pos: np.ndarray,
+    ball_vel: np.ndarray,
+    hit_plane_x: float = HIT_PLANE_X,
+) -> bool:
     return bool(
         not np.isfinite(ball_pos).all()
         or ball_pos[2] < 0.08
-        or ball_pos[0] < HIT_PLANE_X - 0.20
+        or ball_pos[0] < hit_plane_x - 0.20
         or ball_pos[0] > 1.65
         or abs(float(ball_pos[1])) > 1.2
     )
@@ -221,12 +239,43 @@ def _dead_ball(ball_pos: np.ndarray, ball_vel: np.ndarray) -> bool:
 def run(args: argparse.Namespace) -> dict:
     if args.dynamic_pd and args.actuator_mode == "isaac_approx":
         args.actuator_mode = "torque_chain"
+    if args.robot_profile == "v7":
+        if args.legacy_sj_height:
+            raise ValueError("--legacy-sj-height is incompatible with --robot-profile v7")
+        urdf_path = BACKHAND_V7_URDF
+        meshdir = BACKHAND_V7_MESHDIR
+        default_qpos = BACKHAND_V7_QPOS
+        hit_plane_x = V7_HIT_PLANE_X
+        serve_profile = args.serve_profile or "trained_v7"
+    else:
+        urdf_path = DEFAULT_URDF
+        meshdir = DEFAULT_MESHDIR
+        default_qpos = DEFAULT_QPOS
+        hit_plane_x = HIT_PLANE_X
+        serve_profile = args.serve_profile or "v6_generalized"
+    default_right_q = np.array(
+        [default_qpos[name] for name in RIGHT_ARM_JOINTS],
+        dtype=np.float64,
+    )
     # Build a temporary MJCF from the current URDF on every run.  Loading the
     # checked-in generated XML can silently preserve stale fixed-joint geometry
     # after a URDF calibration update (notably the r1 centerline height).
-    model, data, xml_path = load_scene(None, legacy_sj_height=args.legacy_sj_height)
+    model, data, xml_path = load_scene(
+        None,
+        legacy_sj_height=args.legacy_sj_height,
+        urdf_path=urdf_path,
+        meshdir=meshdir,
+        default_qpos=default_qpos,
+    )
     predictor_path = Path(args.policy).with_name("predictor.onnx")
-    io = A1PolicyIO(model, data, predictor_path=predictor_path)
+    io = A1PolicyIO(
+        model,
+        data,
+        predictor_path=predictor_path,
+        default_qpos=default_qpos,
+        default_right_q=default_right_q,
+        hit_plane_x=hit_plane_x,
+    )
     initial_state_time_s = float("nan")
     if args.initial_state_csv is not None:
         q0, dq0, initial_state_time_s = _load_initial_joint_state(
@@ -249,7 +298,11 @@ def run(args: argparse.Namespace) -> dict:
     else:
         max_delta_per_tick = np.asarray(args.max_delta_per_tick, dtype=np.float64).reshape(7)
     response_model = (
-        FittedSecondOrderActionResponse(PHYSICS_DT, io.right_q())
+        FittedSecondOrderActionResponse(
+            PHYSICS_DT,
+            io.right_q(),
+            u_mean=default_right_q,
+        )
         if args.real_response_model
         else None
     )
@@ -261,7 +314,12 @@ def run(args: argparse.Namespace) -> dict:
         print(f"[a1_sim2sim] predictor: none ({predictor_path} not found)")
     policy = None if args.no_policy else OnnxPolicy(args.policy)
     rng = np.random.default_rng(args.seed) if args.seed is not None else None
-    serve = Serve(rng=rng, interval_steps=args.serve_interval, profile=args.serve_profile)
+    serve = Serve(
+        rng=rng,
+        interval_steps=args.serve_interval,
+        profile=serve_profile,
+        curriculum=args.serve_curriculum,
+    )
     trajectory = BallTrajectoryReplay(args.ball_trajectory_csv) if args.ball_trajectory_csv is not None else None
     trajectory_interval = (
         max(float(args.trajectory_loop_interval), trajectory.duration)
@@ -272,6 +330,7 @@ def run(args: argparse.Namespace) -> dict:
         BallGateConfig(
             confirm_frames=args.gate_confirm_frames,
             coast_frames=args.gate_coast_frames,
+            hit_plane_x=hit_plane_x,
         )
     )
     ball_qadr, ball_vadr = ball_addresses(model)
@@ -315,6 +374,9 @@ def run(args: argparse.Namespace) -> dict:
         "last_hit_ball_x": float("nan"),
         "last_hit_paddle_x": float("nan"),
         "last_hit_contact_x": float("nan"),
+        "robot_profile": args.robot_profile,
+        "serve_profile": serve_profile,
+        "hit_plane_x": float(hit_plane_x),
     }
     trace_rows: list[dict[str, float | str]] = []
     trace_file = None
@@ -532,7 +594,7 @@ def run(args: argparse.Namespace) -> dict:
                 row[f"action_{i}"] = float(value)
             for i, value in enumerate(io.right_q(), 1):
                 row[f"q_{i}"] = float(value)
-                row[f"q_rel_{i}"] = float(value - DEFAULT_RIGHT_Q[i - 1])
+                row[f"q_rel_{i}"] = float(value - default_right_q[i - 1])
             for i, value in enumerate(io.raw_q_des, 1):
                 row[f"raw_q_des_{i}"] = float(value)
             for i, value in enumerate(io.q_des, 1):
@@ -635,7 +697,11 @@ def run(args: argparse.Namespace) -> dict:
             stats["last_hit_ball_x"] = float(data.xpos[ball_bid][0])
             stats["last_hit_paddle_x"] = float(io.paddle_touch_point()[0])
             stats["last_hit_contact_x"] = float(contact_pos[0])
-        if trajectory is None and ball_active and _dead_ball(data.xpos[ball_bid], data.qvel[ball_vadr : ball_vadr + 3]):
+        if trajectory is None and ball_active and _dead_ball(
+            data.xpos[ball_bid],
+            data.qvel[ball_vadr : ball_vadr + 3],
+            hit_plane_x,
+        ):
             if static_ball is not None:
                 set_static_ball()
             else:
@@ -676,6 +742,12 @@ def run(args: argparse.Namespace) -> dict:
     import mujoco.viewer as mj_viewer
 
     print("[a1_sim2sim] viewer running. Ctrl-C or close the window to stop.")
+    print(
+        "[a1_sim2sim] profile "
+        f"robot={args.robot_profile} serve={serve_profile} "
+        f"curriculum={args.serve_curriculum} hit_plane_x={hit_plane_x:.9f} "
+        f"ready_q={np.round(default_right_q, 3).tolist()}"
+    )
     print(f"[a1_sim2sim] actuator_mode={args.actuator_mode}")
     print(f"[a1_sim2sim] real_response_model={args.real_response_model} max_delta_per_tick={np.round(max_delta_per_tick, 3).tolist()}")
     if trajectory is not None:
@@ -723,6 +795,15 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap = argparse.ArgumentParser()
     ap.add_argument("--policy", type=Path, default=DEFAULT_POLICY)
     ap.add_argument(
+        "--robot-profile",
+        choices=["v6", "v7"],
+        default="v6",
+        help=(
+            "Robot/observation geometry. v7 selects the 1.08 m V2 URDF, v7 "
+            "ready pose and translated hit plane; v6 preserves historical defaults."
+        ),
+    )
+    ap.add_argument(
         "--legacy-sj-height",
         action="store_true",
         help="MuJoCo-only: raise SJ/arm roots by 0.1142 m to match the pre-calibration v1 policy geometry.",
@@ -731,13 +812,20 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--serve-interval", type=int, default=250, help="Serve period in 50Hz control steps.")
     ap.add_argument(
         "--serve-profile",
-        choices=["trained_v1", "trained_v6", "v6_generalized", "generalized"],
-        default="v6_generalized",
+        choices=["trained_v1", "trained_v6", "trained_v7", "v6_generalized", "generalized"],
+        default=None,
         help=(
-            "Serve range (default: seven coverage-balanced strata inside the v6 "
-            "net/bounce/hit-plane contract; trained_v6 preserves the natural "
-            "training mixture, trained_v1 is historical, and generalized is "
-            "the legacy extreme probe)."
+            "Serve range. Defaults to trained_v7 for --robot-profile v7 and "
+            "v6_generalized for v6."
+        ),
+    )
+    ap.add_argument(
+        "--serve-curriculum",
+        type=float,
+        default=None,
+        help=(
+            "Fixed 0..1 curriculum value for trained_v7. If omitted, each "
+            "serve samples the full curriculum support."
         ),
     )
     ap.add_argument("--no-serve", action="store_true", help="Keep the ball parked and never start serves.")

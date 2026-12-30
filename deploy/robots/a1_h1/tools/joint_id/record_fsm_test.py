@@ -9,6 +9,8 @@ finishes or the timeout is reached.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import math
 import signal
 import subprocess
@@ -90,6 +92,8 @@ def check_wired_route(robot_ip: str, expected_dev: str) -> None:
 
 
 def phase_for_t(t: float, args: argparse.Namespace) -> str:
+    if args.signal_type == "replay":
+        return "replay"
     active_s = args.duration_s if args.duration_s > 0.0 else args.cycles / args.freq
     if t < args.warmup_s:
         return "warmup"
@@ -110,7 +114,7 @@ def freq_for_t(t: float, args: argparse.Namespace) -> float:
 def build_arg_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--joint", type=int, required=True, choices=range(1, 8))
-    ap.add_argument("--signal-type", choices=["sine", "chirp", "step"], default="sine")
+    ap.add_argument("--signal-type", choices=["sine", "chirp", "step", "replay"], default="sine")
     ap.add_argument("--freq", type=float, default=0.5)
     ap.add_argument("--chirp-start-hz", type=float, default=0.1)
     ap.add_argument("--chirp-end-hz", type=float, default=3.0)
@@ -126,10 +130,20 @@ def build_arg_parser() -> argparse.ArgumentParser:
     ap.add_argument("--param-tag", default="")
     ap.add_argument("--real-kp", default="")
     ap.add_argument("--real-kd", default="")
+    ap.add_argument(
+        "--replay-manifest",
+        type=Path,
+        default=None,
+        help="Required for replay; immutable source trajectory metadata and duration.",
+    )
+    ap.add_argument("--center-q", default="", help="Seven-value replay work-point center.")
+    ap.add_argument("--source-event-id", type=int, default=None)
+    ap.add_argument("--replay-scale", type=float, default=None)
     ap.add_argument("--wait-timeout-s", type=float, default=120.0)
     ap.add_argument("--stop-grace-s", type=float, default=0.3)
     ap.add_argument("--spin-drain", type=int, default=16, help="Callbacks to drain at each logging tick.")
-    ap.add_argument("--check-route-ip", default="10.1.1.220")
+    # Require the intended wired route instead of assuming a specific robot address.
+    ap.add_argument("--check-route-ip", required=True, help="Robot IP on the wired network")
     ap.add_argument("--expected-route-dev", default="enp8s0")
     ap.add_argument("--joint-topic", default="/right_joint_states")
     ap.add_argument("--action-topic", default="/model_action")
@@ -145,10 +159,73 @@ def main() -> int:
         raise SystemExit("--chirp-start-hz and --chirp-end-hz must be positive")
     if args.rate_hz <= 0.0:
         raise SystemExit("--rate-hz must be positive")
+    replay_metadata: dict = {}
+    replay_manifest_sha256 = ""
+    if args.signal_type == "replay":
+        if args.replay_manifest is None:
+            raise SystemExit("--replay-manifest is required for --signal-type replay")
+        if not args.replay_manifest.is_file():
+            raise SystemExit(f"missing replay manifest: {args.replay_manifest}")
+        manifest_bytes = args.replay_manifest.read_bytes()
+        replay_manifest_sha256 = hashlib.sha256(manifest_bytes).hexdigest()
+        replay_metadata = json.loads(manifest_bytes.decode("utf-8"))
+        if replay_metadata.get("trajectory_semantics") != "post_tau_s_q_des_position_only_50hz_zoh":
+            raise SystemExit(
+                "replay manifest trajectory_semantics must be "
+                "post_tau_s_q_des_position_only_50hz_zoh"
+            )
+        manifest_rate_hz = float(replay_metadata.get("rate_hz", args.rate_hz))
+        if not math.isclose(manifest_rate_hz, args.rate_hz, rel_tol=0.0, abs_tol=1.0e-9):
+            raise SystemExit(
+                f"replay rate mismatch: manifest={manifest_rate_hz}, recorder={args.rate_hz}"
+            )
+        sample_count = int(replay_metadata.get("sample_count", 0))
+        manifest_duration_s = float(replay_metadata.get("duration_s", 0.0))
+        if manifest_duration_s <= 0.0 and sample_count > 0:
+            manifest_duration_s = sample_count / manifest_rate_hz
+        if manifest_duration_s <= 0.0:
+            raise SystemExit("replay manifest must define positive duration_s or sample_count")
+        args.duration_s = manifest_duration_s
+        args.warmup_s = 0.0
+        args.post_hold_s = 0.0
+        manifest_event_id = int(replay_metadata["source_event_id"])
+        if args.source_event_id is not None and args.source_event_id != manifest_event_id:
+            raise SystemExit(
+                f"source event mismatch: manifest={manifest_event_id}, "
+                f"recorder={args.source_event_id}"
+            )
+        args.source_event_id = manifest_event_id
+        manifest_scale = float(replay_metadata["replay_scale"])
+        if args.replay_scale is not None and not math.isclose(
+            args.replay_scale, manifest_scale, rel_tol=0.0, abs_tol=1.0e-12
+        ):
+            raise SystemExit(
+                f"replay scale mismatch: manifest={manifest_scale}, recorder={args.replay_scale}"
+            )
+        args.replay_scale = manifest_scale
+        manifest_center = [float(x) for x in replay_metadata["center_q"]]
+        if len(manifest_center) != 7 or not all(math.isfinite(x) for x in manifest_center):
+            raise SystemExit("replay manifest center_q must contain seven finite values")
+        if args.center_q:
+            requested_center = parse_list7(args.center_q)
+            if max(abs(a - b) for a, b in zip(requested_center, manifest_center)) > 1.0e-9:
+                raise SystemExit(
+                    f"replay center mismatch: manifest={manifest_center}, "
+                    f"recorder={requested_center}"
+                )
+        args.center_q = " ".join(str(x) for x in manifest_center)
     active_s = args.duration_s if args.duration_s > 0.0 else args.cycles / args.freq
     total_s = args.warmup_s + active_s + args.post_hold_s
     if total_s <= 0.0:
         raise SystemExit("test duration must be positive")
+
+    output_manifest = args.output.with_suffix(".manifest.json")
+    existing_outputs = [path for path in (args.output, output_manifest) if path.exists()]
+    if existing_outputs:
+        raise SystemExit(
+            "refusing to overwrite existing recorder artifacts; use a new retry ID: "
+            + ", ".join(str(path) for path in existing_outputs)
+        )
 
     check_wired_route(args.check_route_ip, args.expected_route_dev)
 
@@ -169,7 +246,7 @@ def main() -> int:
     writer, handle = open_csv_writer(args.output, fields)
     try:
         write_trial_manifest(
-            args.output.with_suffix(".manifest.json"),
+            output_manifest,
             TrialSpec(
                 joint_index=args.joint,
                 joint_name=JOINT_NAMES[joint_zero],
@@ -181,7 +258,7 @@ def main() -> int:
                 post_hold_s=args.post_hold_s,
                 ramp_s=args.ramp_s,
                 action_format="position",
-                center=[],
+                center=parse_list7(args.center_q, default=[]) if args.center_q else [],
             ),
             {
                 "run_id": run_id,
@@ -198,6 +275,12 @@ def main() -> int:
                 "action_topic": args.action_topic,
                 "joint_topic": args.joint_topic,
                 "fsm_state_topic": args.fsm_state_topic,
+                "replay_manifest": str(args.replay_manifest) if args.replay_manifest else "",
+                "replay_manifest_sha256": replay_manifest_sha256,
+                "replay_source_metadata": replay_metadata,
+                "center_q": parse_list7(args.center_q, default=[]) if args.center_q else [],
+                "source_event_id": args.source_event_id,
+                "replay_scale": args.replay_scale,
             },
         )
 
