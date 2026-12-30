@@ -1,0 +1,26 @@
+{
+  "task": "Unitree-W1196-Velocity-V5-PACE-DC",
+  "initialization": "random",
+  "loaded_checkpoint": null,
+  "optimizer_state_entries_at_start": 0,
+  "initial_iteration": 0,
+  "seed": 42,
+  "num_envs": 4096,
+  "target_iterations": 50000,
+  "parameters_sha256": "3cc9067f6c200ccb91f431f85ac75d03cedbaeabacc87f12d54e1ec45260eec0",
+  "v2_v4_rewards_commands_events_observations_actions_curriculum_unchanged": true,
+  "v2_v4_ppo_unchanged": true,
+  "encoder_zero_bias": false,
+  "pd_and_numeric_effort_velocity_limits_unchanged": true,
+  "actuator_class": "pace_sim2real.utils.pace_actuator.PaceDCMotor",
+  "is_implicit_model": false,
+  "official_actuator_sha256": "94fd3b6bc0f325c5c3ccb506a8803d6b1e739693225ea75f9d53543fdba29678",
+  "changed": [
+    "official DC motor torque-speed envelope",
+    "explicit PD",
+    "parameters refitted with official model"
+  ],
+  "command_delay_and_dc_envelope_verified": true,
+  "reset_pose_seeding_verified": true,
+  "diagnostic_only": false
+}

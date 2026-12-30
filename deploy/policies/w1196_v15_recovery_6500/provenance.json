@@ -1,0 +1,35 @@
+{
+  "experiment_version": "v15",
+  "reward_revision": "recovery_landing_and_stance_width",
+  "recovery_reward_weights": {
+    "recovery_landing": 0.5,
+    "recovered_stance_width": 0.6
+  },
+  "reward_source_sha256": {
+    "configuration.py": "24765eb53269a1dd132455f8b30da5d44758e2b9ff6b71ed42b2fc2b6d9ce5f5",
+    "recovery_step.py": "e3c2a7f2264649705fee3b698f519a0eed2f3a29750eaaa83439cc34f11edaf7",
+    "recovery_stance.py": "0d32720db3fab330acf4d7b6e6910ea02e4cb72b5b1a9d47cdda8bef5b40234f"
+  },
+  "task": "Unitree-W1196-Standing-V15-PACE-DC",
+  "initialization": "V8 76600 actor only; new critic, optimizer, std and iteration count",
+  "source": "logs/rsl_rl/w1196_v8_flat_stand_pose/2026-11-20_from75000_4096_seed42/model_76600.pt",
+  "source_sha256": "32be3fe803e03b3fcc122df5eaeafd57870c345afd84c61d5fd9fa7a71027588",
+  "pace_sha256": "adb5e3d0201f4e6772d0a78377dd432f7c07e0de44098dc882d082c57c4971e1",
+  "handoff_bank": "reports/w1196_v15_handoff_20261127/bank.npz",
+  "handoff_bank_sha256": "b65a23be31df2d29bad4ac8269e34e6229caaffed432d6f31f0149c0e4572652",
+  "handoff_fraction": 0.2,
+  "quiet_cohort_fraction": 0.2,
+  "num_envs": 2048,
+  "initial_handoffs": 384,
+  "seed": 42,
+  "save_interval": 100,
+  "last_planned_iteration": 200000,
+  "initial_std": 0.04,
+  "std_bounds": [
+    0.025,
+    0.15
+  ],
+  "actor_input_dimension": 705,
+  "actor_action_dimension": 12,
+  "real_robot_experiment": false
+}

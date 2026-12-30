@@ -1,0 +1,40 @@
+{
+  "contract": {
+    "joints": [
+      "joint_L5",
+      "joint_R5"
+    ],
+    "range_rad": [
+      -0.05,
+      0.05
+    ],
+    "distribution": "uniform",
+    "independent_per_joint": true,
+    "resample": "episode_reset",
+    "observation": "q_physical_plus_bias",
+    "target": "q_encoder_minus_bias",
+    "critic": "physical_unbiased",
+    "pace_internal_encoder_bias": 0.0,
+    "hardware_adds_bias": false
+  },
+  "observed_ranges_rad": {
+    "joint_L5": [
+      -0.04998534545302391,
+      0.04999201372265816
+    ],
+    "joint_R5": [
+      -0.04999861493706703,
+      0.04997485876083374
+    ]
+  },
+  "only_L5_R5": true,
+  "independent_joint_samples": true,
+  "actor_observation_plus_bias": true,
+  "physical_target_minus_bias": true,
+  "no_repeated_substep_subtraction": true,
+  "critic_unbiased": true,
+  "partial_reset_isolation": true,
+  "resampled_on_reset": true,
+  "combined_bias_command_delay_dc_verified": true,
+  "pace_internal_bias_zero": true
+}

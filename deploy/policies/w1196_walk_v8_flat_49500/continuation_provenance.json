@@ -1,0 +1,17 @@
+{
+  "source_checkpoint": "logs/rsl_rl/w1196_v8_pace_dc/2026-11-09_21-58-25_v8_dyno_refit_symmetry_seed42/model_20000.pt",
+  "source_checkpoint_sha256": "82509df4053018a333c6c9090a029735fc662f250edd92d449a5bc6cf4c0235f",
+  "source_iteration": 20000,
+  "actor_critic_and_noise_restored_exactly": true,
+  "adam_state_restored_exactly": true,
+  "restored_learning_rate": 3.3750000000000014e-05,
+  "first_continuation_iteration": 20001,
+  "num_envs": 2048,
+  "flat_only": true,
+  "target_global_iterations": 100000,
+  "save_interval": 100,
+  "environment_episodes_restarted": true,
+  "global_step_counter": 480024,
+  "terrain_only_change": true,
+  "rewards_commands_randomization_actuators_symmetry_unchanged": true
+}

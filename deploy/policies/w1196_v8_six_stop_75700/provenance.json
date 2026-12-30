@@ -1,0 +1,207 @@
+{
+  "task": "Unitree-W1196-Velocity-V8-PACE-DC",
+  "experiment_version": "v8",
+  "initialization": "checkpoint_resume",
+  "loaded_checkpoint": "logs/rsl_rl/w1196_v8_flat_local/2026-11-10_17-16-48_from20000_2048_seed42/model_75000.pt",
+  "optimizer_state_entries_at_start": 17,
+  "initial_iteration": 75001,
+  "seed": 42,
+  "num_envs": 4096,
+  "target_iterations": 200001,
+  "parameters_sha256": "f11997013e1637b77ccf5d082be33fcea7ae5b92cf3004d08353c577ebe08419",
+  "v2_v4_rewards_commands_curriculum_terminations_gait_unchanged": false,
+  "other_events_actions_observations_unchanged_except_paired_encoder_bias": false,
+  "v2_v4_ppo_unchanged": false,
+  "encoder_zero_bias": true,
+  "pace_internal_encoder_bias": false,
+  "randomization_profile": "colleague",
+  "symmetry": {
+    "mode": "full",
+    "data_augmentation": true,
+    "mirror_loss": true,
+    "mirror_loss_coeff": 1.0,
+    "environment_rewards_changed": true
+  },
+  "pd_and_numeric_effort_velocity_limits_unchanged": true,
+  "actuator_class": "pace_sim2real.utils.pace_actuator.PaceDCMotor",
+  "is_implicit_model": false,
+  "official_actuator_sha256": "94fd3b6bc0f325c5c3ccb506a8803d6b1e739693225ea75f9d53543fdba29678",
+  "changed": [
+    "20% sampled zero commands",
+    "0.4 s stop blend for phase and standing objectives",
+    "exact nominal pose and quiet loaded double support during stops",
+    "fixed PPO learning rate 1.5e-5",
+    "straight-only net heading cost over two cycles",
+    "six-direction starts/stops and directional braking cost",
+    "transition balance cost and delayed standing posture after command release"
+  ],
+  "command_delay_randomization": {
+    "mode": "fitted_plus_extra",
+    "extra_delay_steps": [
+      0,
+      4
+    ],
+    "distribution": "discrete_uniform",
+    "shared_across_joints": false,
+    "resample": "episode_reset",
+    "physics_dt": 0.005,
+    "hardware_adds_delay": false,
+    "independent_groups": true,
+    "groups": {
+      "legs": [
+        "joint_L1",
+        "joint_L2",
+        "joint_L3",
+        "joint_L4",
+        "joint_L5",
+        "joint_R1",
+        "joint_R2",
+        "joint_R3",
+        "joint_R4",
+        "joint_R5"
+      ],
+      "ankle_roll": [
+        "joint_L6",
+        "joint_R6"
+      ]
+    }
+  },
+  "encoder_zero_bias_randomization": {
+    "joints": [
+      "joint_L5",
+      "joint_R5"
+    ],
+    "range_rad": [
+      -0.05,
+      0.05
+    ],
+    "distribution": "uniform",
+    "independent_per_joint": true,
+    "resample": "episode_reset",
+    "observation": "q_physical_plus_bias",
+    "target": "q_encoder_minus_bias",
+    "critic": "physical_unbiased",
+    "pace_internal_encoder_bias": 0.0,
+    "hardware_adds_bias": false
+  },
+  "reference_experiment": "V8 flat 75000",
+  "parameter_validation_chain": {
+    "parameters_sha256": "f11997013e1637b77ccf5d082be33fcea7ae5b92cf3004d08353c577ebe08419",
+    "validation_sha256": "4cadd8741e710c4fd72d4a5de35910cf480f1f38cc020ade272bba1b1412ba17",
+    "selection_sha256": "d2ecbb379bbd0d1c2501c3a8f8e60c450fdeddc2c6d13001f78c575df06bc3c6",
+    "refitted_joints": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "L6",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "r1_selection": {
+      "rule": "Lowest frequency CV error on fitting records; prefer bound 3 within a 2 percent tie",
+      "cv3_deg": 2.7591904762119057,
+      "cv6_deg": 3.166430093211078,
+      "weighted_cv_sha256": "9a964045239b0813b8ba84400207fdf5e8a52272a1c7e20fa789ada489167279",
+      "latest_two_2hz_share": 0.7,
+      "low_motion_window_multiplier": 4.0,
+      "second_repeat_retained_prefix_seconds": 16.5,
+      "all_other_valid_fitting_records_retained": true
+    },
+    "holdout_used_for_parameter_selection": false,
+    "walking_hardware_acceptance": false,
+    "limitations": [
+      "Fixed-base fitting cannot identify arbitrary support forces or body motion.",
+      "Low-motion windows are relatively quieter; they are not fully fixed-base measurements.",
+      "Dyno supports the plateau anchor; high-speed falloff and ratio efficiency remain assumptions.",
+      "Identification validation does not establish real walking acceptance."
+    ],
+    "loaded_checkpoint": null
+  },
+  "command_delay_and_dc_envelope_verified": true,
+  "reset_pose_seeding_verified": true,
+  "diagnostic_only": false,
+  "continuation": {
+    "source_checkpoint": "logs/rsl_rl/w1196_v8_flat_local/2026-11-10_17-16-48_from20000_2048_seed42/model_75000.pt",
+    "source_checkpoint_sha256": "aa11970fd9021cfa61475ddcbb52eb48b1bc55ec6103e7c68dcae6fb9ca16325",
+    "source_iteration": 75000,
+    "actor_critic_and_noise_restored_exactly": true,
+    "adam_state_restored_exactly": true,
+    "restored_learning_rate": 1.5000000000000004e-05,
+    "finetune_fixed_lr": 1.5e-05,
+    "first_continuation_iteration": 75001,
+    "num_envs": 4096,
+    "flat_only": true,
+    "target_global_iterations": 200001,
+    "save_interval": 100,
+    "environment_episodes_restarted": true,
+    "global_step_counter": 1800024,
+    "terrain_only_change": false,
+    "rewards_commands_randomization_actuators_symmetry_unchanged": false
+  },
+  "experiment_variant": "flat_six_stop",
+  "six_stop": {
+    "command_threshold": 0.01,
+    "stop_transition_time": 0.4,
+    "phase_rewards": [
+      "gait",
+      "feet_clearance"
+    ],
+    "command_norm": "L2(vx, vy, yaw_rate)",
+    "period_s": 0.6,
+    "standing_pose_weight": -1.0,
+    "standing_pose_metric": "sum of absolute physical joint offsets from default, all 12 in radians",
+    "net_yaw_weight": 0.0,
+    "standing_sample_fraction": 0.2,
+    "quiet_loaded_weight": 0.35,
+    "minimum_foot_full_credit_n": 20.0,
+    "joint_speed_rms_rad_s": 0.25,
+    "schedule": "fixed",
+    "learning_rate": 1.5e-05,
+    "track_xy_weight": 1.0,
+    "track_yaw_weight": 1.0,
+    "scripted_fraction": 0.3,
+    "native_fraction": 0.7,
+    "short_given_script": 0.5,
+    "brake_hold_s": [
+      2.2,
+      2.7
+    ],
+    "stand_blend_after_brake_s": [
+      0.8,
+      1.2
+    ],
+    "net_straight_heading_weight": -0.1,
+    "heading_window_s": 1.2,
+    "heading_scale_deg": 4.0,
+    "heading_cost_cap": 1.0,
+    "transition_balance_weight": -0.25,
+    "launch_window_s": 1.2,
+    "brake_window_s": 2.0,
+    "phase_start": "free running",
+    "start_tilt_deg": 10.0,
+    "brake_tilt_deg": 5.0,
+    "script_directions": [
+      "forward",
+      "reverse",
+      "left",
+      "right",
+      "yaw_left",
+      "yaw_right"
+    ],
+    "direction_probability_given_script": 0.16666666666666666,
+    "directional_braking_weight": -0.3,
+    "full_speed_given_direction": 0.5,
+    "lower_random_speed_fraction": 0.33,
+    "stop_reward_axes": [
+      "pitch",
+      "roll",
+      "yaw rate"
+    ]
+  }
+}

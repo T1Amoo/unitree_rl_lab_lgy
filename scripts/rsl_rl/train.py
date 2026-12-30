@@ -190,6 +190,10 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
         # load previously trained model
         runner.load(resume_path)
 
+    if args_cli.task == "Unitree-W1196-Velocity-V14-PACE-DC":
+        from unitree_rl_lab.tasks.locomotion.robots.w1196_v14.exploration import bound_exploration
+        bound_exploration(runner.alg, agent_cfg.exploration_std_bounds)
+
     # dump the configuration into log-directory
     dump_yaml(os.path.join(log_dir, "params", "env.yaml"), env_cfg)
     dump_yaml(os.path.join(log_dir, "params", "agent.yaml"), agent_cfg)

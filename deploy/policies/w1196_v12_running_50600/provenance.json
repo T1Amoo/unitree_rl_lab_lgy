@@ -1,0 +1,373 @@
+{
+  "task": "Unitree-W1196-Velocity-V12-PACE-DC",
+  "experiment_version": "v12",
+  "initialization": "random",
+  "loaded_checkpoint": null,
+  "optimizer_state_entries_at_start": 0,
+  "initial_iteration": 0,
+  "seed": 42,
+  "num_envs": 2048,
+  "target_iterations": 200001,
+  "parameters_sha256": "f11997013e1637b77ccf5d082be33fcea7ae5b92cf3004d08353c577ebe08419",
+  "v2_v4_rewards_commands_curriculum_terminations_gait_unchanged": false,
+  "other_events_actions_observations_unchanged_except_paired_encoder_bias": false,
+  "v2_v4_ppo_unchanged": true,
+  "encoder_zero_bias": true,
+  "pace_internal_encoder_bias": false,
+  "randomization_profile": "colleague",
+  "symmetry": {
+    "mode": "full",
+    "data_augmentation": true,
+    "mirror_loss": true,
+    "mirror_loss_coeff": 1.0,
+    "environment_rewards_changed": true
+  },
+  "pd_and_numeric_effort_velocity_limits_unchanged": true,
+  "actuator_class": "pace_sim2real.utils.pace_actuator.PaceDCMotor",
+  "is_implicit_model": false,
+  "official_actuator_sha256": "94fd3b6bc0f325c5c3ccb506a8803d6b1e739693225ea75f9d53543fdba29678",
+  "changed": [
+    "signed and near-height sole margin in all commands",
+    "0.50 to 0.58 s integrated forward gait clock",
+    "fast-swing lowest collision point clearance",
+    "steady fast forward pitch allowance, 0 to +6 deg"
+  ],
+  "command_delay_randomization": {
+    "mode": "fitted_plus_extra",
+    "extra_delay_steps": [
+      0,
+      4
+    ],
+    "distribution": "discrete_uniform",
+    "shared_across_joints": false,
+    "resample": "episode_reset",
+    "physics_dt": 0.005,
+    "hardware_adds_delay": false,
+    "independent_groups": true,
+    "groups": {
+      "legs": [
+        "joint_L1",
+        "joint_L2",
+        "joint_L3",
+        "joint_L4",
+        "joint_L5",
+        "joint_R1",
+        "joint_R2",
+        "joint_R3",
+        "joint_R4",
+        "joint_R5"
+      ],
+      "ankle_roll": [
+        "joint_L6",
+        "joint_R6"
+      ]
+    }
+  },
+  "encoder_zero_bias_randomization": {
+    "joints": [
+      "joint_L5",
+      "joint_R5"
+    ],
+    "range_rad": [
+      -0.05,
+      0.05
+    ],
+    "distribution": "uniform",
+    "independent_per_joint": true,
+    "resample": "episode_reset",
+    "observation": "q_physical_plus_bias",
+    "target": "q_encoder_minus_bias",
+    "critic": "physical_unbiased",
+    "pace_internal_encoder_bias": 0.0,
+    "hardware_adds_bias": false
+  },
+  "reference_experiment": "V10 forward transitions",
+  "parameter_validation_chain": {
+    "parameters_sha256": "f11997013e1637b77ccf5d082be33fcea7ae5b92cf3004d08353c577ebe08419",
+    "validation_sha256": "4cadd8741e710c4fd72d4a5de35910cf480f1f38cc020ade272bba1b1412ba17",
+    "selection_sha256": "d2ecbb379bbd0d1c2501c3a8f8e60c450fdeddc2c6d13001f78c575df06bc3c6",
+    "refitted_joints": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "L6",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "r1_selection": {
+      "rule": "Lowest frequency CV error on fitting records; prefer bound 3 within a 2 percent tie",
+      "cv3_deg": 2.7591904762119057,
+      "cv6_deg": 3.166430093211078,
+      "weighted_cv_sha256": "9a964045239b0813b8ba84400207fdf5e8a52272a1c7e20fa789ada489167279",
+      "latest_two_2hz_share": 0.7,
+      "low_motion_window_multiplier": 4.0,
+      "second_repeat_retained_prefix_seconds": 16.5,
+      "all_other_valid_fitting_records_retained": true
+    },
+    "holdout_used_for_parameter_selection": false,
+    "walking_hardware_acceptance": false,
+    "limitations": [
+      "Fixed-base fitting cannot identify arbitrary support forces or body motion.",
+      "Low-motion windows are relatively quieter; they are not fully fixed-base measurements.",
+      "Dyno supports the plateau anchor; high-speed falloff and ratio efficiency remain assumptions.",
+      "Identification validation does not establish real walking acceptance."
+    ],
+    "loaded_checkpoint": null
+  },
+  "command_delay_and_dc_envelope_verified": true,
+  "reset_pose_seeding_verified": true,
+  "diagnostic_only": false,
+  "experiment_variant": "flat_running_sole_clearance_scratch",
+  "rewards_terminations_unchanged": false,
+  "terminations_unchanged": true,
+  "yaw_friction_contract": {
+    "revision": "heading_cycle_friction_v1",
+    "yaw_enabled": true,
+    "friction_enabled": true,
+    "yaw_quantity": "heading derivative of horizontal projected body forward axis",
+    "net_yaw_window_cycles": 2,
+    "net_yaw_window_seconds": [
+      1.0,
+      1.16
+    ],
+    "net_yaw_weight": -0.2,
+    "net_yaw_scale_degrees_per_cycle": 1.0,
+    "net_yaw_cost_cap": 4.0,
+    "no_yaw_command_threshold_rad_s": 0.001,
+    "commanded_turn_integral_subtracted": true,
+    "partial_reset_and_command_transition_windows_excluded": true,
+    "friction_multiplier": [
+      0.8,
+      1.2
+    ],
+    "distribution": "uniform",
+    "sampling": "per joint per environment at episode reset",
+    "nominal": "each joint own PACE fitted static/dynamic/viscous values",
+    "dry_pair": "static and dynamic share multiplier",
+    "viscous_independent": true,
+    "within_episode_fixed": true,
+    "zero_nominal_stays_zero": true,
+    "range_is_measured_confidence_interval": false,
+    "unchanged": [
+      "nominal PACE values",
+      "armature",
+      "PD",
+      "torque-speed curve",
+      "command delay design",
+      "encoder bias design",
+      "contact friction design",
+      "actor observation/action interface",
+      "gait",
+      "command ranges"
+    ],
+    "sim2sim_default": "fitted nominal; random friction only for explicit robustness evaluation"
+  },
+  "previous_running_rewards_otherwise_unchanged": false,
+  "reward_weights_commands_gait_unchanged": false,
+  "reward_weights_gait_unchanged": false,
+  "v12_contract": {
+    "forward_max": 0.6,
+    "forward_range": [
+      -0.3,
+      0.6
+    ],
+    "from_scratch": true,
+    "fixed_command_range_from_first_iteration": true,
+    "speed_curriculum": false,
+    "full_gait_period_s": 0.58,
+    "same_leg_cycle_hz": 1.7241379310344829,
+    "alternating_steps_per_second": 3.4482758620689657,
+    "stance_ratio": 0.4,
+    "stance_seconds": 0.232,
+    "swing_seconds": 0.348,
+    "ideal_step_length_at_target_m": 0.174,
+    "command_slew_limits": [
+      0.5,
+      0.5,
+      1.5
+    ],
+    "cycle_statistics_steps": [
+      25,
+      29
+    ],
+    "policy_hz": 50,
+    "rewards_actuators_randomization_symmetry_unchanged": false,
+    "zero_command_behavior": "V8 phase-driven stepping retained",
+    "quality_gate_stops_training": false,
+    "version": "v12",
+    "variant": "flat_running_sole_clearance",
+    "foot_separation_revision": "near_height_sole_edge_all_commands",
+    "foot_separation": {
+      "min_signed_width_m": 0.18,
+      "min_projected_gap_m": 0.025,
+      "width_weight": -1.0,
+      "gap_weight": -1.0,
+      "crossed_order_extra_cost": true,
+      "command_gating": false,
+      "phase_gating": false,
+      "upper_width_penalty": false,
+      "constraint_type": "soft rewards; no hard collision guarantee",
+      "full_margin_height_delta_m": 0.02,
+      "base_margin_height_delta_m": 0.05,
+      "near_equal_height_margin_m": 0.1,
+      "gap_error_scale_m": 0.025
+    },
+    "actuators_randomization_symmetry_observations_terminations_unchanged": false,
+    "flight_phase": true,
+    "high_speed_flight_fraction": 0.2,
+    "each_flight_interval_seconds": 0.058,
+    "duty_rule": "0.55 at <=0.3 m/s; interpolate to 0.40 at >=0.5 m/s",
+    "periodic_reward": "smooth swing force and stance foot velocity; soft contact schedule",
+    "periodic_reward_reference": "https://arxiv.org/abs/2011.01387",
+    "reference_adaptation": "sigmoid circular phase windows, not exact Von Mises distribution",
+    "velocity_frame": "yaw-only horizontal, true projected-forward heading rate",
+    "base_height_soft_band_m": [
+      0.43,
+      0.56
+    ],
+    "initial_policy_std": 0.3,
+    "initialization": "random",
+    "training_stop_policy": "run to configured iteration limit; metrics do not pause",
+    "posture_revision": "phase_knee_cycle_symmetry_v1",
+    "knee_bands_rad": {
+      "stance": [
+        0.25,
+        0.75
+      ],
+      "mid_swing": [
+        0.7,
+        1.2
+      ]
+    },
+    "knee_weight": -0.6,
+    "cycle_symmetry_weight": -0.6,
+    "cycle_symmetry": "full-cycle hip/knee/ankle pitch means; straight-command gated; command transitions and partial cycles excluded",
+    "cycle_symmetry_tolerance_rad": 0.04,
+    "orientation_weight": -0.3,
+    "posture_constraints": "soft; no direct target offsets or deployment corrections",
+    "profile_probabilities": {
+      "full_stop": 0.2,
+      "full_partial_stop": 0.1,
+      "low_mid_stop": 0.15,
+      "zero": 0.07857142857142858,
+      "backward_stop": 0.07857142857142858,
+      "left": 0.07857142857142858,
+      "right": 0.07857142857142858,
+      "turn_left": 0.07857142857142858,
+      "turn_right": 0.07857142857142858,
+      "mixed": 0.07857142857142858
+    },
+    "partial_speed_mps": [
+      0.1,
+      0.3
+    ],
+    "phase_metrics": [
+      "prepare",
+      "accelerate",
+      "cruise",
+      "reduce",
+      "low_hold",
+      "brake",
+      "recover",
+      "other"
+    ],
+    "zero_before_launch_s": [
+      1.5,
+      3.0
+    ],
+    "peak_hold_s": [
+      2.5,
+      5.0
+    ],
+    "recovery_s": [
+      2.0,
+      3.0
+    ],
+    "forward_full_target_mps": 0.6,
+    "landing_samples_per_step": 4,
+    "contact_axis": "world vertical for contact schedule; vector norm for swing cost",
+    "stance_impulse": "measured per foot on completed >5 N vertical contact intervals; Ns",
+    "straight_toe_tolerances_deg": {
+      "relative": 6.0,
+      "mean": 4.0
+    },
+    "steady_pitch": "0 to +6 deg straight fast cruise; original acceleration reference when braking",
+    "root_acceleration": "phase diagnostics only; no six-axis acceleration penalty in this comparison",
+    "gait_clock": {
+      "base_period_s": 0.5,
+      "fast_forward_period_s": 0.58,
+      "forward_range_mps": [
+        0.3,
+        0.6
+      ],
+      "side_fade_mps": [
+        0.1,
+        0.3
+      ],
+      "yaw_fade_radps": [
+        0.2,
+        0.6
+      ]
+    },
+    "sole_clearance_target_m": 0.035,
+    "sole_geometry": "six USD collision capsules per foot",
+    "high_speed_target_step_m": 0.174,
+    "symmetry_window_steps": [
+      25,
+      29
+    ],
+    "net_yaw_window_s": [
+      1.0,
+      1.16
+    ],
+    "yaw_friction_revision": {
+      "revision": "heading_cycle_friction_v1",
+      "yaw_enabled": true,
+      "friction_enabled": true,
+      "yaw_quantity": "heading derivative of horizontal projected body forward axis",
+      "net_yaw_window_cycles": 2,
+      "net_yaw_window_seconds": [
+        1.0,
+        1.16
+      ],
+      "net_yaw_weight": -0.2,
+      "net_yaw_scale_degrees_per_cycle": 1.0,
+      "net_yaw_cost_cap": 4.0,
+      "no_yaw_command_threshold_rad_s": 0.001,
+      "commanded_turn_integral_subtracted": true,
+      "partial_reset_and_command_transition_windows_excluded": true,
+      "friction_multiplier": [
+        0.8,
+        1.2
+      ],
+      "distribution": "uniform",
+      "sampling": "per joint per environment at episode reset",
+      "nominal": "each joint own PACE fitted static/dynamic/viscous values",
+      "dry_pair": "static and dynamic share multiplier",
+      "viscous_independent": true,
+      "within_episode_fixed": true,
+      "zero_nominal_stays_zero": true,
+      "range_is_measured_confidence_interval": false,
+      "unchanged": [
+        "nominal PACE values",
+        "armature",
+        "PD",
+        "torque-speed curve",
+        "command delay design",
+        "encoder bias design",
+        "contact friction design",
+        "actor observation/action interface",
+        "gait",
+        "command ranges"
+      ],
+      "sim2sim_default": "fitted nominal; random friction only for explicit robustness evaluation"
+    },
+    "nominal_actuator_parameters_unchanged": true
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "experiment_version": "humoslope",
+  "humoslope_stage": 1,
+  "mode": "train",
+  "revision": "v2",
+  "revision_detail": "20261113_flat_posture_slip",
+  "seed": 42,
+  "num_envs": 4096,
+  "parameters_sha256": "f11997013e1637b77ccf5d082be33fcea7ae5b92cf3004d08353c577ebe08419",
+  "swing_fit_sha256": null,
+  "transfer": {
+    "checkpoint": "logs/rsl_rl/w1196_v8_flat_local/2026-11-10_17-16-48_from20000_2048_seed42/model_49500.pt",
+    "sha256": "854a5a78b40612b45f91630849c2bec9fc077e5d2bcb0c69958d89e874434f28",
+    "source_iteration": 49500,
+    "copied_keys": [
+      "actor.0.bias",
+      "actor.0.weight",
+      "actor.2.bias",
+      "actor.2.weight",
+      "actor.4.bias",
+      "actor.4.weight",
+      "actor.6.bias",
+      "actor.6.weight",
+      "std"
+    ],
+    "critic_unchanged": true,
+    "optimizer_reset": true,
+    "stage_iteration": 0,
+    "source_learning_rate": 1.0000000000000003e-05,
+    "initial_learning_rate": 1.0000000000000003e-05
+  },
+  "training_resume": null,
+  "actor_dimensions": 705,
+  "critic_dimensions": 1665,
+  "actor_source_experiment": "v8",
+  "actor_source_stage": null,
+  "actor_updated_in_this_run": true,
+  "actor_observations_unchanged_from_v8": true,
+  "official_pace_dc": true,
+  "deployment_entry": "deploy/start_real.sh; choose policy through common.yaml",
+  "formula_source": "https://arxiv.org/html/2607.07830v1",
+  "implementation_reference_commit": "09eddbe7b2b45c1219d58bf3b3a19f7f67bae8ad",
+  "engineering_extensions": [
+    "motion-direction gating",
+    "progress-gated priors",
+    "flat-spawn tracks",
+    "retain V8 phase/history and symmetry",
+    "15 degree initial scope",
+    "friction floor 0.4"
+  ],
+  "not_a_paper_g1_replication": true
+}

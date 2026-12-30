@@ -1,0 +1,216 @@
+{
+  "model_type": "official_pace_dc_v0.2.0",
+  "dt": 0.005,
+  "delay_mode": "command",
+  "encoder_zero_bias": false,
+  "official_actuator_sha256": "94fd3b6bc0f325c5c3ccb506a8803d6b1e739693225ea75f9d53543fdba29678",
+  "fixed_pd": true,
+  "effort_velocity_limits": "Caps and speed endpoints unchanged; dyno-constrained plateau with assumed high-speed falloff",
+  "torque_speed_envelope": {
+    "format": "w1196_v8_dyno_candidate_v1",
+    "groups": {
+      "large": {
+        "effort_limit": 26.0,
+        "velocity_limit": 6.0,
+        "saturation_effort": 40.77625351993631,
+        "constant_torque_to_rad_s": 2.1742439156719358,
+        "previous_saturation_effort": 26.0
+      },
+      "small": {
+        "effort_limit": 5.8,
+        "velocity_limit": 29.0,
+        "saturation_effort": 9.060728273797757,
+        "constant_torque_to_rad_s": 10.436370795225292,
+        "previous_saturation_effort": 5.8
+      }
+    },
+    "source_analysis_sha256": "779ad095e5763b82cdb103e2db02f477135a7e539e97efee6c5483c0a3756e39",
+    "source_points": [
+      {
+        "sequence": 106.0,
+        "bus_voltage_V": 47.88,
+        "bus_current_A": 3.229,
+        "bus_input_W": 155.1,
+        "rpm": 101.2,
+        "torque_Nm": 6.071,
+        "output_W": 64.31,
+        "efficiency_pct": 41.5,
+        "omega_rad_s": 10.59763921810957,
+        "VI_W": 154.60452,
+        "torque_omega_W": 64.3382676931432,
+        "file": "11111.xls",
+        "excel_row": 113,
+        "quality_flags": "",
+        "powered_comparison_candidate": true,
+        "current_small_model_positive_torque_cap_Nm": 3.680472156378086
+      },
+      {
+        "sequence": 104.0,
+        "bus_voltage_V": 47.88,
+        "bus_current_A": 3.131,
+        "bus_input_W": 150.6,
+        "rpm": 99.66,
+        "torque_Nm": 5.797,
+        "output_W": 60.5,
+        "efficiency_pct": 40.2,
+        "omega_rad_s": 10.436370795225292,
+        "VI_W": 149.91228,
+        "torque_omega_W": 60.49964149992101,
+        "file": "22222.xls",
+        "excel_row": 111,
+        "quality_flags": "",
+        "powered_comparison_candidate": true,
+        "current_small_model_positive_torque_cap_Nm": 3.712725840954942
+      },
+      {
+        "sequence": 104.0,
+        "bus_voltage_V": 47.88,
+        "bus_current_A": 3.132,
+        "bus_input_W": 150.7,
+        "rpm": 99.66,
+        "torque_Nm": 5.779,
+        "output_W": 60.3,
+        "efficiency_pct": 40.0,
+        "omega_rad_s": 10.436370795225292,
+        "VI_W": 149.96016,
+        "torque_omega_W": 60.31178682560696,
+        "file": "33333.xls",
+        "excel_row": 111,
+        "quality_flags": "",
+        "powered_comparison_candidate": true,
+        "current_small_model_positive_torque_cap_Nm": 3.712725840954942
+      }
+    ],
+    "reduction_ratio": 4.8,
+    "gearbox_efficiency_ratio_assumed": 1.0,
+    "full_envelope_measured": false,
+    "high_speed_falloff": "linear to unchanged 6/29 rad/s endpoints; unmeasured assumption",
+    "reverse_quadrant": "official DCMotor mirrored four-quadrant assumption; reverse dyno not measured",
+    "pd_unchanged": true,
+    "effort_caps_unchanged": true,
+    "speed_endpoints_unchanged": true,
+    "interpretation": "saturation_effort is the extrapolated DC line intercept, not the allowed peak output torque",
+    "selection_uses_robot_holdout": false
+  },
+  "torque_speed_envelope_sha256": "dbaa720d23c09a9b3f141270e56fd3443b91ecef0fcafea3a833d54b3fcfe4df",
+  "previous_parameters_sha256": "f11997013e1637b77ccf5d082be33fcea7ae5b92cf3004d08353c577ebe08419",
+  "refitted_joints": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+  ],
+  "source_manifests": {
+    "reports/w1196_v8_20261109/all12_dataset/manifest.json": "bfe954c3685bef7377e1af05158206c44916bc91b60eac368b8159cffe15d2a9",
+    "reports/w1196_v8_20261109/r1_weighted_dataset_visc3/manifest.json": "50f9ede924791891c540e0a53c2f924551a1749ce95098df25c4b8deac9ecf70",
+    "deploy/policies/w1196_walk_v8_flat_49500/pace_parameters.json": "f11997013e1637b77ccf5d082be33fcea7ae5b92cf3004d08353c577ebe08419",
+    "tools/w1196_v14/paired_fit.py": "7b21a323c695f6fe4181a47250bbaf89041201e843c779623974bbbbf1b396df"
+  },
+  "holdout_used_for_parameter_selection": false,
+  "joints": {
+    "L1": {
+      "armature": 1.0002634416795082e-05,
+      "viscous_friction": 3.0,
+      "static_dynamic_friction": 1.9999999962782606,
+      "command_delay_steps": 0,
+      "command_delay_seconds": 0.0,
+      "encoder_bias": 0.0
+    },
+    "R1": {
+      "armature": 1.0002634416795082e-05,
+      "viscous_friction": 3.0,
+      "static_dynamic_friction": 1.9999999962782606,
+      "command_delay_steps": 0,
+      "command_delay_seconds": 0.0,
+      "encoder_bias": 0.0
+    },
+    "L2": {
+      "armature": 0.12086244854331017,
+      "viscous_friction": 2.9999959468841553,
+      "static_dynamic_friction": 0.9690193235874176,
+      "command_delay_steps": 0,
+      "command_delay_seconds": 0.0,
+      "encoder_bias": 0.0
+    },
+    "R2": {
+      "armature": 0.12086244854331017,
+      "viscous_friction": 2.9999959468841553,
+      "static_dynamic_friction": 0.9690193235874176,
+      "command_delay_steps": 0,
+      "command_delay_seconds": 0.0,
+      "encoder_bias": 0.0
+    },
+    "L3": {
+      "armature": 0.07764096771283399,
+      "viscous_friction": 1.0450617418821082,
+      "static_dynamic_friction": 0.5015376006219775,
+      "command_delay_steps": 1,
+      "command_delay_seconds": 0.005,
+      "encoder_bias": 0.0
+    },
+    "R3": {
+      "armature": 0.07764096771283399,
+      "viscous_friction": 1.0450617418821082,
+      "static_dynamic_friction": 0.5015376006219775,
+      "command_delay_steps": 1,
+      "command_delay_seconds": 0.005,
+      "encoder_bias": 0.0
+    },
+    "L4": {
+      "armature": 0.02422105503960827,
+      "viscous_friction": 0.3631405947821737,
+      "static_dynamic_friction": 0.27845027456319477,
+      "command_delay_steps": 2,
+      "command_delay_seconds": 0.01,
+      "encoder_bias": 0.0
+    },
+    "R4": {
+      "armature": 0.02422105503960827,
+      "viscous_friction": 0.3631405947821737,
+      "static_dynamic_friction": 0.27845027456319477,
+      "command_delay_steps": 2,
+      "command_delay_seconds": 0.01,
+      "encoder_bias": 0.0
+    },
+    "L5": {
+      "armature": 0.09873439507572586,
+      "viscous_friction": 2.082024392832666,
+      "static_dynamic_friction": 0.45685175811958034,
+      "command_delay_steps": 0,
+      "command_delay_seconds": 0.0,
+      "encoder_bias": 0.0
+    },
+    "R5": {
+      "armature": 0.09873439507572586,
+      "viscous_friction": 2.082024392832666,
+      "static_dynamic_friction": 0.45685175811958034,
+      "command_delay_steps": 0,
+      "command_delay_seconds": 0.0,
+      "encoder_bias": 0.0
+    },
+    "L6": {
+      "armature": 0.008939007113635045,
+      "viscous_friction": 0.24964865705333456,
+      "static_dynamic_friction": 0.14517355515854496,
+      "command_delay_steps": 1,
+      "command_delay_seconds": 0.005,
+      "encoder_bias": 0.0
+    },
+    "R6": {
+      "armature": 0.008939007113635045,
+      "viscous_friction": 0.24964865705333456,
+      "static_dynamic_friction": 0.14517355515854496,
+      "command_delay_steps": 1,
+      "command_delay_seconds": 0.005,
+      "encoder_bias": 0.0
+    }
+  }
+}

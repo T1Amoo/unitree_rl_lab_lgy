@@ -1,0 +1,3 @@
+PENDING: no W1196 policy trained with the current actuator contract is available.
+Do not substitute an old robot policy or relabel the walking actor.
+Required: params/deploy.yaml, params/agent.yaml, exported/policy.onnx, reference motion and matching model for reference_motion_tracking.

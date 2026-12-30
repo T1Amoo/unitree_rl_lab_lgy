@@ -1,0 +1,21 @@
+{
+  "samples": 300,
+  "iteration": 20000,
+  "real_joint_names": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+  ],
+  "max_action_error": 9.5367431640625e-07,
+  "source_recording": "reports/w1196_v8_12800/real_analysis_20261110/v8_12800_20261110_100308/policy_csv/20261110_100345_881529.csv",
+  "checkpoint_sha256": "82509df4053018a333c6c9090a029735fc662f250edd92d449a5bc6cf4c0235f"
+}

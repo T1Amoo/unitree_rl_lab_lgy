@@ -1,0 +1,22 @@
+{
+  "iteration": 91600,
+  "checkpoint": "logs/rsl_rl/nlegs_body_rough/2026-11-03_11-24-26_w1196/model_91600.pt",
+  "checkpoint_sha256": "c60b5b05b6348fbb840c5d58fcb0a11734c17f3648f1363caf0b4567f2ddf3ad",
+  "checkpoint_included": false,
+  "baseline_id": 2,
+  "observation_dim": 705,
+  "robot_model": "w1196",
+  "files": {
+    "exported/policy.onnx": "37849b434fbbf0900f08a4ad4d65457a243cbddb7d8112b5bbbaa3b564676796",
+    "exported/policy.pt": "c022054427f2f37122305e2f1ad12571b977a77ebe0423d7f87cc7115510a515",
+    "params/agent.yaml": "a0bcb2e7c9734056d269abf20072fc5776aa59083ad5fd89e194fd97427dd4ae",
+    "params/body_env_cfg.py": "05da248632720b50bda702f7577f13635a8b5ee3b5589bf7afe96506bfe0be92",
+    "params/deploy.yaml": "2123555bd791dc629fcc3e62372a7e8c3cf67f3c632f1f866ec1f37d87dd120e",
+    "params/env.yaml": "d937527aa7ce15e2146f1a6b6d44c3a6d3cf6f60982ce86545eea20d37c7bb39",
+    "params/original_deploy.yaml": "55aa47e5d0b8e3b9ef829c090d135c8057e40fb1cb5eb73e67691b06e7e3f56e",
+    "params/policy_snapshot.json": "5424c60b98c1961b8be5c004485068d8059612348289679e2848ebb4d001459b",
+    "provenance.json": "15ffa5e7dfa5c04011c43bb6c8cf23308cd037f06ccfbaea91113ed9d6547410",
+    "validation/policy_parity.json": "0fb8737e4473014422adf836b1d5606f2f173295a9f09eaac2cb42a015d973b6",
+    "validation/policy_parity.npz": "596837ea383c6211aef1a961c5b6ec3f64420eb9c1a76c6b6e98043b654b5042"
+  }
+}

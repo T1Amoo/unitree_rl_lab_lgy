@@ -1,0 +1,23 @@
+{
+  "task": "Unitree-W1196-Velocity-V4-PACE",
+  "initialization": "random",
+  "loaded_checkpoint": null,
+  "optimizer_state_entries_at_start": 0,
+  "initial_iteration": 0,
+  "seed": 42,
+  "num_envs": 4096,
+  "target_iterations": 50000,
+  "parameters_sha256": "04c56f1d558b5ed76b89464d28dabeb9266d5463028e9cce5fc09790de027792",
+  "v2_rewards_commands_events_observations_actions_curriculum_unchanged": true,
+  "v2_ppo_unchanged": true,
+  "encoder_zero_bias": false,
+  "pd_and_effort_velocity_limits_unchanged": true,
+  "changed": [
+    "armature",
+    "viscous_friction",
+    "static_dynamic_friction",
+    "per_joint_command_delay"
+  ],
+  "actual_physics_drive_targets_delay_verified": true,
+  "diagnostic_only": false
+}

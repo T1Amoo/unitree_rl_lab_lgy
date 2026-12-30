@@ -1,0 +1,26 @@
+{
+  "checkpoint": "logs/rsl_rl/w1196_v8_pace_dc/2026-11-09_21-58-25_v8_dyno_refit_symmetry_seed42/model_46800.pt",
+  "checkpoint_sha256": "9d36f05b4d18316664e645c1ba58c35849cdb9c8d3dcd574909579d0568994d7",
+  "iteration": 46800,
+  "observation_dim": 705,
+  "robot_model": "w1196",
+  "validation": "TorchScript and ONNX match checkpoint actor; no hardware acceptance",
+  "files": {
+    "delay_randomization_verified.json": "665e16bf55efadad87b0d5ad8f1928997d23891c2168d267b801620638c9a78b",
+    "pace_replay_validation.json": "4cadd8741e710c4fd72d4a5de35910cf480f1f38cc020ade272bba1b1412ba17",
+    "alignment_verified.json": "26e5e3d803994442ff9b5ca7b83a7177b3abdb70390dc87044c064d55b8f93c0",
+    "pace_parameters.json": "f11997013e1637b77ccf5d082be33fcea7ae5b92cf3004d08353c577ebe08419",
+    "provenance.json": "1ac2f91ecc0a280e21e53de443f3cbdcf2177d80aec873ce1a26e22cedde9032",
+    "parameter_validation_chain.json": "7b73de5fc72b3aba7bf36d692ae3dfe9b4a1ef637fe546c03ab2e9179af1135e",
+    "torque_speed_envelope_verified.json": "8f16b91efa11a54ddb3afaf15a3daa05a5a2ea7c3b3abe1fafe8ab4acbd2a4ca",
+    "zero_bias_verified.json": "520c1f8ec62785e4aa8aac33939b95c8f7a5ee285275df29df8c11db3af520fc",
+    "pace_selection.json": "d2ecbb379bbd0d1c2501c3a8f8e60c450fdeddc2c6d13001f78c575df06bc3c6",
+    "params/env.yaml": "8254d1011071bcd3dc3d7a039530f5ec93974250c43b97a0c767dc6f99ef6623",
+    "params/agent.yaml": "f4e6815a31e69e25c7d640a96a7bc3d92045fe4cc5f6c608bd3bf33d97dcb1b1",
+    "params/deploy.yaml": "92a89c3a26cad9b6843418084322c4620c9dc86d6f86ce7481aad3233d54dc9f",
+    "exported/policy.pt": "7a38a4543756d94e6d1e65efad100bcba56aa60801d2543239d7da1d5f06d0ef",
+    "exported/policy.onnx": "027b42da80da808d06741bd1a33c88725b6ccba825faac709b434ece3afaf4c7",
+    "validation/policy_parity.json": "4a7a5503b892119c01b9ec63f7d8667356ecdcb750b412b8064229c0e043d0c0",
+    "validation/policy_parity.npz": "48907dac57e888264b71b846f797d892470ad09a34db056a1cc41e8f4df32157"
+  }
+}

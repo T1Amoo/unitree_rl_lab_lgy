@@ -1,0 +1,848 @@
+format_version: 2
+joint_names:
+- joint_R1
+- joint_R2
+- joint_R3
+- joint_R4
+- joint_R5
+- joint_R6
+- joint_L1
+- joint_L2
+- joint_L3
+- joint_L4
+- joint_L5
+- joint_L6
+joint_ids_map:
+- 0
+- 6
+- 1
+- 7
+- 2
+- 8
+- 3
+- 9
+- 4
+- 10
+- 5
+- 11
+physics_dt: 0.005
+step_dt: 0.02
+policy_action_clip: 5.0
+base_init_state:
+  pos:
+  - 0.0
+  - 0.0
+  - 0.555
+  rot:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+stiffness:
+- 300.0
+- 300.0
+- 300.0
+- 300.0
+- 300.0
+- 50.0
+- 300.0
+- 300.0
+- 300.0
+- 300.0
+- 300.0
+- 50.0
+damping:
+- 5.0
+- 5.0
+- 5.0
+- 5.0
+- 5.0
+- 1.0
+- 5.0
+- 5.0
+- 5.0
+- 5.0
+- 5.0
+- 1.0
+default_joint_pos:
+- -0.1
+- -0.1
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.2
+- 0.2
+- -0.1
+- -0.1
+- 0.0
+- 0.0
+armature:
+- 8.536954555893317e-05
+- 0.156133770942688
+- 0.07170260697603226
+- 0.04051651060581207
+- 0.09871594607830048
+- 0.009229651652276516
+- 3.2380812626797706e-05
+- 0.10209112614393234
+- 0.06285260617733002
+- 0.024204077199101448
+- 0.07010018825531006
+- 0.008796367794275284
+effort:
+- 26.0
+- 26.0
+- 26.0
+- 26.0
+- 26.0
+- 5.8
+- 26.0
+- 26.0
+- 26.0
+- 26.0
+- 26.0
+- 5.8
+friction:
+- 1.9979443550109863
+- 0.44686418771743774
+- 0.46649396419525146
+- 0.7318719625473022
+- 0.46762678027153015
+- 0.1836492121219635
+- 1.4288800954818726
+- 1.4911744594573975
+- 0.4282907247543335
+- 0.3404873311519623
+- 0.4315016269683838
+- 0.0975019708275795
+dynamic_friction:
+- 1.9979443550109863
+- 0.44686418771743774
+- 0.46649396419525146
+- 0.7318719625473022
+- 0.46762678027153015
+- 0.1836492121219635
+- 1.4288800954818726
+- 1.4911744594573975
+- 0.4282907247543335
+- 0.3404873311519623
+- 0.4315016269683838
+- 0.0975019708275795
+viscous_friction:
+- 2.999199151992798
+- 2.9999942779541016
+- 0.6807265281677246
+- 0.7441365718841553
+- 2.0896687507629395
+- 0.2652909755706787
+- 2.998851776123047
+- 2.999997615814209
+- 0.37191423773765564
+- 0.6531363725662231
+- 0.6675374507904053
+- 0.24819406867027283
+actuators:
+  L1:
+    joint_ids:
+    - 6
+    torque_model: dc_motor
+    effort_limit:
+    - 26.0
+    effort_limit_sim:
+    - 26.0
+    velocity_limit:
+    - 6.0
+    velocity_limit_sim:
+    - 6.0
+    saturation_effort: 40.77625351993631
+    delay:
+    - 0
+    - 4
+  L2:
+    joint_ids:
+    - 7
+    torque_model: dc_motor
+    effort_limit:
+    - 26.0
+    effort_limit_sim:
+    - 26.0
+    velocity_limit:
+    - 6.0
+    velocity_limit_sim:
+    - 6.0
+    saturation_effort: 40.77625351993631
+    delay:
+    - 0
+    - 4
+  L3:
+    joint_ids:
+    - 8
+    torque_model: dc_motor
+    effort_limit:
+    - 26.0
+    effort_limit_sim:
+    - 26.0
+    velocity_limit:
+    - 6.0
+    velocity_limit_sim:
+    - 6.0
+    saturation_effort: 40.77625351993631
+    delay:
+    - 2
+    - 6
+  L4:
+    joint_ids:
+    - 9
+    torque_model: dc_motor
+    effort_limit:
+    - 26.0
+    effort_limit_sim:
+    - 26.0
+    velocity_limit:
+    - 6.0
+    velocity_limit_sim:
+    - 6.0
+    saturation_effort: 40.77625351993631
+    delay:
+    - 2
+    - 6
+  L5:
+    joint_ids:
+    - 10
+    torque_model: dc_motor
+    effort_limit:
+    - 26.0
+    effort_limit_sim:
+    - 26.0
+    velocity_limit:
+    - 6.0
+    velocity_limit_sim:
+    - 6.0
+    saturation_effort: 40.77625351993631
+    delay:
+    - 1
+    - 5
+  L6:
+    joint_ids:
+    - 11
+    torque_model: dc_motor
+    effort_limit:
+    - 5.8
+    effort_limit_sim:
+    - 5.8
+    velocity_limit:
+    - 29.0
+    velocity_limit_sim:
+    - 29.0
+    saturation_effort: 9.060728273797757
+    delay:
+    - 1
+    - 5
+  R1:
+    joint_ids:
+    - 0
+    torque_model: dc_motor
+    effort_limit:
+    - 26.0
+    effort_limit_sim:
+    - 26.0
+    velocity_limit:
+    - 6.0
+    velocity_limit_sim:
+    - 6.0
+    saturation_effort: 40.77625351993631
+    delay:
+    - 0
+    - 4
+  R2:
+    joint_ids:
+    - 1
+    torque_model: dc_motor
+    effort_limit:
+    - 26.0
+    effort_limit_sim:
+    - 26.0
+    velocity_limit:
+    - 6.0
+    velocity_limit_sim:
+    - 6.0
+    saturation_effort: 40.77625351993631
+    delay:
+    - 0
+    - 4
+  R3:
+    joint_ids:
+    - 2
+    torque_model: dc_motor
+    effort_limit:
+    - 26.0
+    effort_limit_sim:
+    - 26.0
+    velocity_limit:
+    - 6.0
+    velocity_limit_sim:
+    - 6.0
+    saturation_effort: 40.77625351993631
+    delay:
+    - 1
+    - 5
+  R4:
+    joint_ids:
+    - 3
+    torque_model: dc_motor
+    effort_limit:
+    - 26.0
+    effort_limit_sim:
+    - 26.0
+    velocity_limit:
+    - 6.0
+    velocity_limit_sim:
+    - 6.0
+    saturation_effort: 40.77625351993631
+    delay:
+    - 1
+    - 5
+  R5:
+    joint_ids:
+    - 4
+    torque_model: dc_motor
+    effort_limit:
+    - 26.0
+    effort_limit_sim:
+    - 26.0
+    velocity_limit:
+    - 6.0
+    velocity_limit_sim:
+    - 6.0
+    saturation_effort: 40.77625351993631
+    delay:
+    - 0
+    - 4
+  R6:
+    joint_ids:
+    - 5
+    torque_model: dc_motor
+    effort_limit:
+    - 5.8
+    effort_limit_sim:
+    - 5.8
+    velocity_limit:
+    - 29.0
+    velocity_limit_sim:
+    - 29.0
+    saturation_effort: 9.060728273797757
+    delay:
+    - 1
+    - 5
+gait_period: 0.5
+commands:
+  base_velocity:
+    ranges:
+      lin_vel_x:
+      - -0.3
+      - 0.6
+      lin_vel_y:
+      - -0.3
+      - 0.3
+      ang_vel_z:
+      - -1.0
+      - 1.0
+      heading: null
+actions:
+  JointPositionAction:
+    clip: null
+    joint_names:
+    - .*
+    scale:
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    offset:
+    - -0.1
+    - -0.1
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.2
+    - 0.2
+    - -0.1
+    - -0.1
+    - 0.0
+    - 0.0
+    joint_ids: null
+height_scanner:
+  offset:
+  - 0.0
+  - 0.0
+  - 20.0
+  ray_alignment: yaw
+  resolution: 0.1
+  size:
+  - 1.6
+  - 1.0
+  ordering: xy
+observations:
+  base_ang_vel:
+    params: {}
+    clip: null
+    scale:
+    - 0.2
+    - 0.2
+    - 0.2
+    history_length: 15
+  projected_gravity:
+    params: {}
+    clip: null
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+    history_length: 15
+  velocity_commands:
+    params:
+      command_name: base_velocity
+    clip: null
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+    history_length: 15
+  joint_pos_rel:
+    params: {}
+    clip: null
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    history_length: 15
+  joint_vel_rel:
+    params: {}
+    clip: null
+    scale:
+    - 0.05
+    - 0.05
+    - 0.05
+    - 0.05
+    - 0.05
+    - 0.05
+    - 0.05
+    - 0.05
+    - 0.05
+    - 0.05
+    - 0.05
+    - 0.05
+    history_length: 15
+  last_action:
+    params: {}
+    clip: null
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    history_length: 15
+  gait_phase:
+    params: {}
+    clip: null
+    scale:
+    - 1.0
+    - 1.0
+    history_length: 15
+command_delay_steps:
+  joint_R1: 0
+  joint_R2: 0
+  joint_R3: 1
+  joint_R4: 1
+  joint_R5: 0
+  joint_R6: 1
+  joint_L1: 0
+  joint_L2: 0
+  joint_L3: 2
+  joint_L4: 2
+  joint_L5: 1
+  joint_L6: 1
+pace_parameters_sha256: f11997013e1637b77ccf5d082be33fcea7ae5b92cf3004d08353c577ebe08419
+pace_model: official_pace_dc_v0.2.0
+command_delay_randomization:
+  mode: fitted_plus_extra
+  extra_delay_steps:
+  - 0
+  - 4
+  distribution: discrete_uniform
+  shared_across_joints: false
+  resample: episode_reset
+  physics_dt: 0.005
+  hardware_adds_delay: false
+  independent_groups: true
+  groups:
+    legs:
+    - joint_L1
+    - joint_L2
+    - joint_L3
+    - joint_L4
+    - joint_L5
+    - joint_R1
+    - joint_R2
+    - joint_R3
+    - joint_R4
+    - joint_R5
+    ankle_roll:
+    - joint_L6
+    - joint_R6
+encoder_zero_bias_randomization:
+  joints:
+  - joint_L5
+  - joint_R5
+  range_rad:
+  - -0.05
+  - 0.05
+  distribution: uniform
+  independent_per_joint: true
+  resample: episode_reset
+  observation: q_physical_plus_bias
+  target: q_encoder_minus_bias
+  critic: physical_unbiased
+  pace_internal_encoder_bias: 0.0
+  hardware_adds_bias: false
+encoder_zero_bias: false
+sim2sim_delay_default: fitted_nominal_without_extra
+sim2sim_zero_bias_default: zero
+yaw_friction_training: &id003
+  revision: heading_cycle_friction_v1
+  yaw_enabled: true
+  friction_enabled: true
+  yaw_quantity: heading derivative of horizontal projected body forward axis
+  net_yaw_window_cycles: 2
+  net_yaw_window_seconds: &id002
+  - 1.0
+  - 1.0
+  net_yaw_weight: -0.2
+  net_yaw_scale_degrees_per_cycle: 1.0
+  net_yaw_cost_cap: 4.0
+  no_yaw_command_threshold_rad_s: 0.001
+  commanded_turn_integral_subtracted: true
+  partial_reset_and_command_transition_windows_excluded: true
+  friction_multiplier:
+  - 0.8
+  - 1.2
+  distribution: uniform
+  sampling: per joint per environment at episode reset
+  nominal: each joint own PACE fitted static/dynamic/viscous values
+  dry_pair: static and dynamic share multiplier
+  viscous_independent: true
+  within_episode_fixed: true
+  zero_nominal_stays_zero: true
+  range_is_measured_confidence_interval: false
+  unchanged:
+  - nominal PACE values
+  - armature
+  - PD
+  - torque-speed curve
+  - command delay design
+  - encoder bias design
+  - contact friction design
+  - actor observation/action interface
+  - gait
+  - command ranges
+  sim2sim_default: fitted nominal; random friction only for explicit robustness evaluation
+torque_speed_envelope:
+  format: w1196_v8_dyno_candidate_v1
+  groups:
+    large:
+      effort_limit: 26.0
+      velocity_limit: 6.0
+      saturation_effort: 40.77625351993631
+      constant_torque_to_rad_s: 2.1742439156719358
+      previous_saturation_effort: 26.0
+    small:
+      effort_limit: 5.8
+      velocity_limit: 29.0
+      saturation_effort: 9.060728273797757
+      constant_torque_to_rad_s: 10.436370795225292
+      previous_saturation_effort: 5.8
+  source_analysis_sha256: 779ad095e5763b82cdb103e2db02f477135a7e539e97efee6c5483c0a3756e39
+  source_points:
+  - sequence: 106.0
+    bus_voltage_V: 47.88
+    bus_current_A: 3.229
+    bus_input_W: 155.1
+    rpm: 101.2
+    torque_Nm: 6.071
+    output_W: 64.31
+    efficiency_pct: 41.5
+    omega_rad_s: 10.59763921810957
+    VI_W: 154.60452
+    torque_omega_W: 64.3382676931432
+    file: 11111.xls
+    excel_row: 113
+    quality_flags: ''
+    powered_comparison_candidate: true
+    current_small_model_positive_torque_cap_Nm: 3.680472156378086
+  - sequence: 104.0
+    bus_voltage_V: 47.88
+    bus_current_A: 3.131
+    bus_input_W: 150.6
+    rpm: 99.66
+    torque_Nm: 5.797
+    output_W: 60.5
+    efficiency_pct: 40.2
+    omega_rad_s: 10.436370795225292
+    VI_W: 149.91228
+    torque_omega_W: 60.49964149992101
+    file: 22222.xls
+    excel_row: 111
+    quality_flags: ''
+    powered_comparison_candidate: true
+    current_small_model_positive_torque_cap_Nm: 3.712725840954942
+  - sequence: 104.0
+    bus_voltage_V: 47.88
+    bus_current_A: 3.132
+    bus_input_W: 150.7
+    rpm: 99.66
+    torque_Nm: 5.779
+    output_W: 60.3
+    efficiency_pct: 40.0
+    omega_rad_s: 10.436370795225292
+    VI_W: 149.96016
+    torque_omega_W: 60.31178682560696
+    file: 33333.xls
+    excel_row: 111
+    quality_flags: ''
+    powered_comparison_candidate: true
+    current_small_model_positive_torque_cap_Nm: 3.712725840954942
+  reduction_ratio: 4.8
+  gearbox_efficiency_ratio_assumed: 1.0
+  full_envelope_measured: false
+  high_speed_falloff: linear to unchanged 6/29 rad/s endpoints; unmeasured assumption
+  reverse_quadrant: official DCMotor mirrored four-quadrant assumption; reverse dyno
+    not measured
+  pd_unchanged: true
+  effort_caps_unchanged: true
+  speed_endpoints_unchanged: true
+  interpretation: saturation_effort is the extrapolated DC line intercept, not the
+    allowed peak output torque
+  selection_uses_robot_holdout: false
+delay_mode: command
+v13_contract:
+  forward_max: 0.6
+  forward_range:
+  - -0.3
+  - 0.6
+  from_scratch: false
+  fixed_command_range_from_first_iteration: true
+  speed_curriculum: false
+  full_gait_period_s: 0.5
+  same_leg_cycle_hz: 2.0
+  alternating_steps_per_second: 4.0
+  stance_ratio: 0.4
+  stance_seconds: 0.2
+  swing_seconds: 0.3
+  ideal_step_length_at_target_m: 0.15
+  command_slew_limits: &id004
+  - 0.5
+  - 0.5
+  - 1.5
+  cycle_statistics_steps: &id001
+  - 25
+  - 25
+  policy_hz: 50
+  rewards_actuators_randomization_symmetry_unchanged: false
+  zero_command_behavior: V8 phase-driven stepping retained
+  quality_gate_stops_training: false
+  version: v13
+  variant: flat_running_fixed050_midstance_sole_edge
+  foot_separation_revision: near_height_sole_edge_all_commands
+  foot_separation:
+    min_signed_width_m: 0.18
+    min_projected_gap_m: 0.025
+    width_weight: -1.0
+    gap_weight: -1.0
+    crossed_order_extra_cost: true
+    command_gating: false
+    phase_gating: false
+    upper_width_penalty: false
+    constraint_type: soft rewards; no hard collision guarantee
+    full_margin_height_delta_m: 0.02
+    base_margin_height_delta_m: 0.05
+    near_equal_height_margin_m: 0.1
+    gap_error_scale_m: 0.025
+  actuators_randomization_symmetry_observations_terminations_unchanged: false
+  flight_phase: true
+  high_speed_flight_fraction: 0.2
+  each_flight_interval_seconds: 0.05
+  duty_rule: 0.55 at <=0.3 m/s; interpolate to 0.40 at >=0.5 m/s
+  periodic_reward: smooth swing force and stance foot velocity; soft contact schedule
+  periodic_reward_reference: https://arxiv.org/abs/2011.01387
+  reference_adaptation: sigmoid circular phase windows, not exact Von Mises distribution
+  velocity_frame: yaw-only horizontal, true projected-forward heading rate
+  base_height_soft_band_m:
+  - 0.43
+  - 0.56
+  initial_policy_std: 0.3
+  initialization: checkpoint_resume
+  training_stop_policy: run to configured iteration limit; metrics do not pause
+  posture_revision: phase_knee_cycle_symmetry_v1
+  knee_bands_rad:
+    stance:
+    - 0.25
+    - 0.75
+    mid_swing:
+    - 0.7
+    - 1.2
+  knee_weight: -0.6
+  cycle_symmetry_weight: -0.6
+  cycle_symmetry: full-cycle hip/knee/ankle pitch means; straight-command gated; command
+    transitions and partial cycles excluded
+  cycle_symmetry_tolerance_rad: 0.04
+  orientation_weight: -0.3
+  posture_constraints: soft; no direct target offsets or deployment corrections
+  profile_probabilities:
+    full_stop: 0.2
+    full_partial_stop: 0.1
+    low_mid_stop: 0.15
+    zero: 0.07857142857142858
+    backward_stop: 0.07857142857142858
+    left: 0.07857142857142858
+    right: 0.07857142857142858
+    turn_left: 0.07857142857142858
+    turn_right: 0.07857142857142858
+    mixed: 0.07857142857142858
+  partial_speed_mps:
+  - 0.1
+  - 0.3
+  phase_metrics:
+  - prepare
+  - accelerate
+  - cruise
+  - reduce
+  - low_hold
+  - brake
+  - recover
+  - other
+  zero_before_launch_s:
+  - 1.5
+  - 3.0
+  peak_hold_s:
+  - 2.5
+  - 5.0
+  recovery_s:
+  - 2.0
+  - 3.0
+  forward_full_target_mps: 0.6
+  landing_samples_per_step: 4
+  contact_axis: world vertical for contact schedule; vector norm for swing cost
+  stance_impulse: measured per foot on completed >5 N vertical contact intervals;
+    Ns
+  straight_toe_tolerances_deg:
+    relative: 6.0
+    mean: 4.0
+  steady_pitch: 0 to +6 deg straight fast cruise; original acceleration reference
+    when braking
+  root_acceleration: phase diagnostics only; no six-axis acceleration penalty in this
+    comparison
+  gait_clock: &id005
+    base_period_s: 0.5
+    fast_forward_period_s: 0.5
+    forward_range_mps:
+    - 0.3
+    - 0.6
+    side_fade_mps:
+    - 0.1
+    - 0.3
+    yaw_fade_radps:
+    - 0.2
+    - 0.6
+  sole_geometry: six USD collision capsules per foot
+  high_speed_target_step_m: 0.15
+  symmetry_window_steps: *id001
+  net_yaw_window_s: *id002
+  sole_peak_m_at_0_03_06_mps:
+  - 0.035
+  - 0.045
+  - 0.055
+  continuous_unloaded_s: 0.06
+  unloaded_force_threshold_N: 5.0
+  support_load: straight forward single support; current randomized body weight; saturate
+    each 5 ms
+  swing_weight: 1.0
+  support_load_weight: 0.6
+  forward_recovery:
+    high_speed_mps: 0.45
+    trigger_pitch_deg: 6.0
+    trigger_pitch_rate_rad_s: 0.2
+    recovery_pitch_deg: 8.0
+    recovery_pitch_rate_max_rad_s: 0.15
+    min_speed_fraction: 0.8
+    recovery_window_s: 0.5
+    minimum_loaded_fraction: 0.25
+    load_assessment_after_touchdown_s: 0.04
+    pulse_probability_per_full_forward_episode: 0.25
+    pulse_duration_s: 0.12
+    pulse_torque_Nm:
+    - 12.0
+    - 16.0
+    axis: base local +Y
+    weight: -1.0
+  forward_balance:
+    toe_weight: -0.8
+    toe_tolerance_deg: 6.0
+    toe_scale_deg: 10.0
+    toe_angle_ema_seconds: 0.25
+    placement_weight: -1.2
+    pitch_onset_deg: 4.0
+    pitch_full_deg: 8.0
+    rear_margin_m: 0.0
+    landing_margin_m: 0.02
+    shortage_scale_m: 0.08
+    new_load_window_s: 0.1
+    minimum_prior_air_s: 0.04
+    minimum_load_bodyweight: 0.25
+    minimum_loaded_samples_of_four: 3
+    command_gate: V13 fast straight cruise
+  midstance_sole_edge:
+    weight: -0.3
+    tolerance_m: 0.001
+    excess_scale_m: 0.003
+    min_vertical_bodyweight: 0.2
+    contact_clock: measured since touchdown / planned stance duration
+    stance_fraction:
+    - 0.25
+    - 0.75
+    ramp_fraction: 0.1
+    min_forward_mps: 0.1
+    max_abs_lateral_mps: 0.05
+    max_abs_yaw_rad_s: 0.1
+    terrain: flat
+  yaw_friction_revision: *id003
+  nominal_actuator_parameters_unchanged: true
+command_slew_limits: *id004
+gait_clock: *id005
+robot_model: w1196

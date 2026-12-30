@@ -1,0 +1,18 @@
+{
+  "checkpoint": "logs/rsl_rl/w1196_v8_flat_six_stop/2026-11-26_from75000_4096_seed42/model_75700.pt",
+  "checkpoint_sha256": "14c5a5c027960f772136f4b2f1b6a5ce4ca24fa2df9b076f7cc97bd2a5ea0f7b",
+  "iteration": 75700,
+  "observation_dim": 705,
+  "robot_model": "w1196",
+  "validation": "TorchScript and ONNX match checkpoint actor; no hardware acceptance",
+  "files": {
+    "params/agent.yaml": "c757698fc9f82ffc1946247e7125d9f9b4739e025f1172f47e9b6beb8892b9f9",
+    "params/deploy.yaml": "ab2d65819541b54cffa39d67220bf8729d2ae6cc1c2ad70e30308a0823b68da7",
+    "params/env.yaml": "818092af8e42b0f7f906c3b5133ee92d1fed07978f964218f6127a78278ffb5b",
+    "exported/policy.onnx": "8566865c61f03194c756c4146c74c0279bd954dbaa0b6a66305d48f159d14d71",
+    "exported/policy.pt": "14d5fc4abcc3edb6413be4d873679dd6ffbd6040721236404cdea5e4c162e9be",
+    "pace_parameters.json": "f11997013e1637b77ccf5d082be33fcea7ae5b92cf3004d08353c577ebe08419",
+    "pace_replay_validation.json": "4cadd8741e710c4fd72d4a5de35910cf480f1f38cc020ade272bba1b1412ba17",
+    "provenance.json": "92ebde5c295d27cd4245773df1b39a37ce22e9ff42d0933f0df14e222a068913"
+  }
+}

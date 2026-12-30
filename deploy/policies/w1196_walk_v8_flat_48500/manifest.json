@@ -1,0 +1,27 @@
+{
+  "checkpoint": "logs/rsl_rl/w1196_v8_flat_local/2026-11-10_17-16-48_from20000_2048_seed42/model_48500.pt",
+  "checkpoint_sha256": "a20a82902c4c8a9e2ffea48b001ca0e291eba59582f8d237de1a1388e02bc36a",
+  "iteration": 48500,
+  "observation_dim": 705,
+  "robot_model": "w1196",
+  "validation": "TorchScript and ONNX match checkpoint actor; no hardware acceptance",
+  "files": {
+    "delay_randomization_verified.json": "358770378c1292b5626468f284467daf6e7c359dc2aa8878af96005e247582d7",
+    "pace_replay_validation.json": "4cadd8741e710c4fd72d4a5de35910cf480f1f38cc020ade272bba1b1412ba17",
+    "alignment_verified.json": "26e5e3d803994442ff9b5ca7b83a7177b3abdb70390dc87044c064d55b8f93c0",
+    "pace_parameters.json": "f11997013e1637b77ccf5d082be33fcea7ae5b92cf3004d08353c577ebe08419",
+    "provenance.json": "99d171d10447c0b391d3e94e44a2d182e36dbcc1a4d5eeecb0f25989b49ec9f7",
+    "parameter_validation_chain.json": "7b73de5fc72b3aba7bf36d692ae3dfe9b4a1ef637fe546c03ab2e9179af1135e",
+    "continuation_provenance.json": "2793e3ddd8b2e6cf27c73c8f5d65fa6858d2c859e26cee48259e46827b803dca",
+    "torque_speed_envelope_verified.json": "8f16b91efa11a54ddb3afaf15a3daa05a5a2ea7c3b3abe1fafe8ab4acbd2a4ca",
+    "zero_bias_verified.json": "c6905326c051aab1fc42c3cecc0624014718da847f2a9949c85bde444ca82e1d",
+    "pace_selection.json": "d2ecbb379bbd0d1c2501c3a8f8e60c450fdeddc2c6d13001f78c575df06bc3c6",
+    "params/env.yaml": "a7226a5f7e9dc09cc5b07dd1064d76ba99085ff6e1a27664a8f675e3e9cabdf6",
+    "params/agent.yaml": "6ec3c038dc1abc22cee1c3a00c6f8dfa9b139ea17bc44aafd8477b98a316cd33",
+    "params/deploy.yaml": "92a89c3a26cad9b6843418084322c4620c9dc86d6f86ce7481aad3233d54dc9f",
+    "exported/policy.pt": "9cd365e13c1bf200b105f1852435158bf2ccd3ae5309e1d4dd0e59475c867d79",
+    "exported/policy.onnx": "1598e9c8f01f0b31ff05b85be83665d181aec41060f0d0b52de52ddca44d7fa9",
+    "validation/policy_parity.json": "f2f2710903a36c2027242d8caaafa5cb989eb03d6a755c2b80895b20583e3a92",
+    "validation/policy_parity.npz": "35c9cb9b5a612aced5ae70ce087f59aa6f98f3e19570e2f368240a74bc9f0a54"
+  }
+}

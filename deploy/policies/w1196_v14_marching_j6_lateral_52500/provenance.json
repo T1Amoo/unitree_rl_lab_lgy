@@ -1,0 +1,379 @@
+{
+  "task": "Unitree-W1196-Marching-V14-PACE-DC",
+  "experiment_version": "v14",
+  "initialization": "checkpoint_resume",
+  "loaded_checkpoint": "logs/rsl_rl/w1196_v14_marching/20261129_0808Z_from44500_directional_bias1/model_51000.pt",
+  "optimizer_state_entries_at_start": 17,
+  "initial_iteration": 51001,
+  "seed": 42,
+  "num_envs": 4096,
+  "target_iterations": null,
+  "parameters_sha256": "adb5e3d0201f4e6772d0a78377dd432f7c07e0de44098dc882d082c57c4971e1",
+  "v2_v4_rewards_commands_curriculum_terminations_gait_unchanged": false,
+  "other_events_actions_observations_unchanged_except_paired_encoder_bias": false,
+  "v2_v4_ppo_unchanged": false,
+  "encoder_zero_bias": true,
+  "pace_internal_encoder_bias": false,
+  "randomization_profile": "per_joint",
+  "symmetry": {
+    "mode": "full",
+    "data_augmentation": true,
+    "mirror_loss": true,
+    "mirror_loss_coeff": 1.0,
+    "environment_rewards_changed": true
+  },
+  "pd_and_numeric_effort_velocity_limits_unchanged": true,
+  "actuator_class": "pace_sim2real.utils.pace_actuator.PaceDCMotor",
+  "is_implicit_model": false,
+  "official_actuator_sha256": "94fd3b6bc0f325c5c3ccb506a8803d6b1e739693225ea75f9d53543fdba29678",
+  "changed": [
+    "episode encoder zero bias only on L6/R6",
+    "direction-specific horizontal velocity tracking widths",
+    "swing clearance reward weight 1.0 to 1.15"
+  ],
+  "command_delay_randomization": {
+    "mode": "fitted_plus_extra",
+    "extra_delay_steps": [
+      0,
+      4
+    ],
+    "distribution": "discrete_uniform",
+    "shared_across_joints": false,
+    "resample": "episode_reset",
+    "physics_dt": 0.005,
+    "hardware_adds_delay": false,
+    "independent_groups": true,
+    "groups": {
+      "L1": [
+        "joint_L1"
+      ],
+      "L2": [
+        "joint_L2"
+      ],
+      "L3": [
+        "joint_L3"
+      ],
+      "L4": [
+        "joint_L4"
+      ],
+      "L5": [
+        "joint_L5"
+      ],
+      "L6": [
+        "joint_L6"
+      ],
+      "R1": [
+        "joint_R1"
+      ],
+      "R2": [
+        "joint_R2"
+      ],
+      "R3": [
+        "joint_R3"
+      ],
+      "R4": [
+        "joint_R4"
+      ],
+      "R5": [
+        "joint_R5"
+      ],
+      "R6": [
+        "joint_R6"
+      ]
+    }
+  },
+  "encoder_zero_bias_randomization": {
+    "joints": [
+      "joint_L6",
+      "joint_R6"
+    ],
+    "range_rad": [
+      -0.017453292519943295,
+      0.017453292519943295
+    ],
+    "distribution": "uniform",
+    "independent_per_joint": true,
+    "resample": "episode_reset",
+    "observation": "q_physical_plus_bias",
+    "target": "q_encoder_minus_bias",
+    "critic": "physical_unbiased",
+    "pace_internal_encoder_bias": 0.0,
+    "hardware_adds_bias": false
+  },
+  "reference_experiment": "V14 paired walking 51000",
+  "parameter_validation_chain": {
+    "parameters_sha256": "adb5e3d0201f4e6772d0a78377dd432f7c07e0de44098dc882d082c57c4971e1",
+    "validation_sha256": "de701ba7c0665aaccd6f8c90f7026ec62afdceeb7b8c4afa2cbb736de7b2e10a",
+    "selection_sha256": "c0c9ade9e314fee56cdbe3b36c2d7d77590874a6ced2670e2170569a91b15a52",
+    "refitted_joints": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "L6",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "paired_training": {
+      "1": {
+        "values": {
+          "armature": 1.0002634416795082e-05,
+          "viscous_friction": 3.0,
+          "static_dynamic_friction": 1.9999999962782606,
+          "command_delay_steps": 0,
+          "command_delay_seconds": 0.0,
+          "encoder_bias": 0.0
+        },
+        "fit_records_per_side": {
+          "L": 20,
+          "R": 22
+        },
+        "side_weights": {
+          "L": 0.5,
+          "R": 0.5
+        },
+        "fit_rmse_deg_per_side": {
+          "L": 0.5060677512981564,
+          "R": 1.5106038118054592
+        }
+      },
+      "2": {
+        "values": {
+          "armature": 0.12086244854331017,
+          "viscous_friction": 2.9999959468841553,
+          "static_dynamic_friction": 0.9690193235874176,
+          "command_delay_steps": 0,
+          "command_delay_seconds": 0.0,
+          "encoder_bias": 0.0
+        },
+        "fit_records_per_side": {
+          "L": 20,
+          "R": 14
+        },
+        "side_weights": {
+          "L": 0.5,
+          "R": 0.5
+        },
+        "fit_rmse_deg_per_side": {
+          "L": 0.4242189860523402,
+          "R": 0.38805959787384553
+        }
+      },
+      "3": {
+        "values": {
+          "armature": 0.07764096771283399,
+          "viscous_friction": 1.0450617418821082,
+          "static_dynamic_friction": 0.5015376006219775,
+          "command_delay_steps": 1,
+          "command_delay_seconds": 0.005,
+          "encoder_bias": 0.0
+        },
+        "fit_records_per_side": {
+          "L": 20,
+          "R": 14
+        },
+        "side_weights": {
+          "L": 0.5,
+          "R": 0.5
+        },
+        "fit_rmse_deg_per_side": {
+          "L": 0.13587482911433352,
+          "R": 0.1064599828943162
+        }
+      },
+      "4": {
+        "values": {
+          "armature": 0.02422105503960827,
+          "viscous_friction": 0.3631405947821737,
+          "static_dynamic_friction": 0.27845027456319477,
+          "command_delay_steps": 2,
+          "command_delay_seconds": 0.01,
+          "encoder_bias": 0.0
+        },
+        "fit_records_per_side": {
+          "L": 31,
+          "R": 14
+        },
+        "side_weights": {
+          "L": 0.5,
+          "R": 0.5
+        },
+        "fit_rmse_deg_per_side": {
+          "L": 0.30629182704659397,
+          "R": 0.3291733927116384
+        }
+      },
+      "5": {
+        "values": {
+          "armature": 0.09873439507572586,
+          "viscous_friction": 2.082024392832666,
+          "static_dynamic_friction": 0.45685175811958034,
+          "command_delay_steps": 0,
+          "command_delay_seconds": 0.0,
+          "encoder_bias": 0.0
+        },
+        "fit_records_per_side": {
+          "L": 14,
+          "R": 14
+        },
+        "side_weights": {
+          "L": 0.5,
+          "R": 0.5
+        },
+        "fit_rmse_deg_per_side": {
+          "L": 0.061820902894358,
+          "R": 0.07112447968895093
+        }
+      },
+      "6": {
+        "values": {
+          "armature": 0.008939007113635045,
+          "viscous_friction": 0.24964865705333456,
+          "static_dynamic_friction": 0.14517355515854496,
+          "command_delay_steps": 1,
+          "command_delay_seconds": 0.005,
+          "encoder_bias": 0.0
+        },
+        "fit_records_per_side": {
+          "L": 14,
+          "R": 34
+        },
+        "side_weights": {
+          "L": 0.5,
+          "R": 0.5
+        },
+        "fit_rmse_deg_per_side": {
+          "L": 0.15669240817315522,
+          "R": 0.128729258861022
+        }
+      }
+    },
+    "holdout_used_for_parameter_selection": false,
+    "walking_hardware_acceptance": false,
+    "limitations": [
+      "Recorded hardware excludes any later L4 replacement.",
+      "Fixture validation only; cross-robot walking remains untested.",
+      "Some recordings have residual base motion."
+    ],
+    "loaded_checkpoint": null
+  },
+  "command_delay_and_dc_envelope_verified": true,
+  "reset_pose_seeding_verified": true,
+  "diagnostic_only": false,
+  "experiment_variant": "flat_paired_pace_resume",
+  "v14_contract": {
+    "variant": "marching",
+    "changes": [
+      "paired PACE nominal parameters for homologous joints",
+      "always-on phase from global simulation ticks with independent initial phase per robot",
+      "frame-balanced 22 percent in-place marching commands",
+      "half-cycle alternating joint symmetry",
+      "episode-specific joint friction",
+      "bounded PPO exploration"
+    ],
+    "gait_period_s": 0.6,
+    "stance_ratio": 0.55,
+    "feet_offsets": [
+      0.0,
+      0.5
+    ],
+    "phase_gate": false,
+    "zero_command_frame_fraction": 0.22,
+    "zero_command_objective": "alternate loaded feet in place",
+    "command_ranges": {
+      "vx": [
+        -0.3,
+        0.5
+      ],
+      "vy": [
+        -0.3,
+        0.3
+      ],
+      "yaw": [
+        -1.0,
+        1.0
+      ]
+    },
+    "command_resampling_s": [
+      10.0,
+      10.0
+    ],
+    "gait_weight": 1.0,
+    "clearance_weight": 1.15,
+    "clearance_target_m": 0.06,
+    "quiet_pose_weight": 0.0,
+    "friction_multiplier": [
+      0.8,
+      1.2
+    ],
+    "ppo_mirror_augmentation": true,
+    "ppo_mirror_loss_coeff": 1.0,
+    "walking_symmetry_weight": 1.0,
+    "symmetry_sigma_rad": 0.12,
+    "symmetry_also_on_zero": true,
+    "velocity_kick_interval_s": [
+      3.0,
+      5.0
+    ],
+    "velocity_kick_mps_per_axis": {
+      "x": [
+        -0.5,
+        0.5
+      ],
+      "y": [
+        -0.5,
+        0.5
+      ]
+    },
+    "walking_reward_profile": "directional_clearance_lateral_gap",
+    "other_joint_bias_deg": 1.0,
+    "j6_only_zero_bias": true,
+    "delay_profile": "per_joint",
+    "exploration_std": {
+      "initial": 0.8,
+      "bounds": [
+        0.05,
+        0.8
+      ],
+      "units": "normalized action",
+      "projection": "each optimizer step"
+    }
+  },
+  "continuation": {
+    "source_checkpoint": "logs/rsl_rl/w1196_v14_marching/20261129_0808Z_from44500_directional_bias1/model_51000.pt",
+    "source_checkpoint_sha256": "249ef832fdd3e670de1aa54051f510b2c1fc87005908be54d074c651fa142acd",
+    "source_iteration": 51000,
+    "actor_critic_and_noise_restored_exactly": true,
+    "adam_state_restored_exactly": true,
+    "restored_learning_rate": 2.2500000000000008e-05,
+    "first_continuation_iteration": 51001,
+    "num_envs": 4096,
+    "flat_only": true,
+    "target_global_iterations": null,
+    "save_interval": 100,
+    "environment_episodes_restarted": true,
+    "global_step_counter": 1224024,
+    "terrain_only_change": false,
+    "rewards_commands_randomization_actuators_symmetry_unchanged": false,
+    "until_stopped": true,
+    "milestone_interval": 200000,
+    "source_num_envs": 4096,
+    "source_delay_profile": "per_joint",
+    "target_delay_profile": "per_joint",
+    "optimizer_state_entries": 17,
+    "ppo_schedule": "adaptive",
+    "rng_and_simulator_state_restored": false,
+    "source_other_joint_bias_deg": 1.0,
+    "target_other_joint_bias_deg": 1.0,
+    "source_j6_only_zero_bias": false,
+    "target_j6_only_zero_bias": true
+  },
+  "until_stopped": true,
+  "milestone_interval": 200000,
+  "source_checkpoint_sha256": "249ef832fdd3e670de1aa54051f510b2c1fc87005908be54d074c651fa142acd"
+}

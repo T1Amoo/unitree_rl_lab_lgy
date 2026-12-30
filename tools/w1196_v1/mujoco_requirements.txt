@@ -1,0 +1,6 @@
+# Newer MuJoCo 3.14+ requires websockets>=13, conflicting with Isaac Sim 5.1.
+mujoco==3.13.0
+websockets==12.0
+glfw==2.11.0
+PyOpenGL==3.1.10
+etils==1.15.0

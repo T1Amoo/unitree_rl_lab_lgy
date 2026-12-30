@@ -1,0 +1,2 @@
+ROS deployment and MuJoCo terrain/runtime adapted from T1Amoo/legs_rl_lab, commit 67d3140720d6625a22e7319f048d18820ad40fb5.
+Original W1196 training actuator settings retained. Hardware direction/IDs are inherited conventions, not newly calibrated.

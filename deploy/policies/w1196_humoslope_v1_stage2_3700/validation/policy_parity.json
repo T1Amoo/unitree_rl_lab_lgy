@@ -1,0 +1,20 @@
+{
+  "iteration": 3700,
+  "checkpoint_sha256": "c1935230592afcd28a13130fca1e2f6e0d4ebcb3428b56215f583bbcffe1873e",
+  "samples": 300,
+  "real_joint_names": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+  ],
+  "reference": "CPU TorchScript exported and verified against checkpoint actor; synthetic input parity only"
+}

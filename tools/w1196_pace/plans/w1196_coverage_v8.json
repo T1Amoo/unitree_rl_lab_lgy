@@ -1,0 +1,6202 @@
+{
+  "format": "w1196_coverage_v8_v1",
+  "execution_status": "requires_preparation_and_operator_buttons",
+  "joint_order": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+  ],
+  "fixture": "suspended_operator_steadies_waist",
+  "base_motion_handling": "record_only",
+  "support": {
+    "right_tests": "L2 +90 degrees",
+    "left_tests": "R2 -90 degrees"
+  },
+  "support_degrees": {
+    "left_tests": -90,
+    "right_tests": 90
+  },
+  "fit_groups": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "validation_group": 7,
+  "dt": 0.005,
+  "return_seconds": 4.0,
+  "return_feedback_velocity_limit": 3.0,
+  "physical_pd_and_torque_limits_changed": false,
+  "envelopes": {
+    "1": {
+      "q": [
+        -0.65,
+        0.3
+      ],
+      "speed": 3.5,
+      "clearance": [
+        -0.9,
+        0.55
+      ],
+      "feedback_speed": 4.5,
+      "error": 0.45
+    },
+    "2": {
+      "q": [
+        -0.2,
+        0.2
+      ],
+      "speed": 2.0,
+      "clearance": [
+        -0.24,
+        0.24
+      ],
+      "feedback_speed": 3.0,
+      "error": 0.25
+    },
+    "3": {
+      "q": [
+        -0.4,
+        0.48
+      ],
+      "speed": 3.5,
+      "clearance": [
+        -0.65,
+        0.73
+      ],
+      "feedback_speed": 4.5,
+      "error": 0.35
+    },
+    "4": {
+      "q": [
+        0.1,
+        1.4
+      ],
+      "speed": 5.7,
+      "clearance": [
+        0.02,
+        1.62
+      ],
+      "feedback_speed": 6.0,
+      "error": 0.38
+    },
+    "5": {
+      "q": [
+        -0.72,
+        -0.04
+      ],
+      "speed": 3.5,
+      "clearance": [
+        -0.79,
+        0.1
+      ],
+      "feedback_speed": 4.5,
+      "error": 0.3
+    },
+    "6": {
+      "q": [
+        -0.28,
+        0.28
+      ],
+      "speed": 6.0,
+      "clearance": [
+        -0.34,
+        0.34
+      ],
+      "feedback_speed": 7.5,
+      "error": 0.2
+    }
+  },
+  "subrecords": [
+    {
+      "joint": "L1",
+      "name": "01_reference",
+      "family": "1",
+      "group": 1,
+      "role": "fit",
+      "center_rad": -0.1,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L1",
+        "amplitude": 0.05,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.15000000000000002,
+        -0.05
+      ],
+      "target_peak_speed": 0.6279051952931658,
+      "target_peak_acceleration": 7.885298685523234
+    },
+    {
+      "joint": "L1",
+      "name": "02_workpoint_1",
+      "family": "1",
+      "group": 2,
+      "role": "fit",
+      "center_rad": -0.5800000000000001,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L1",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.6050000000000001,
+        -0.555
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230350983
+    },
+    {
+      "joint": "L1",
+      "name": "02_workpoint_2",
+      "family": "1",
+      "group": 2,
+      "role": "fit",
+      "center_rad": -0.17500000000000004,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L1",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.20000000000000004,
+        -0.15000000000000005
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230295472
+    },
+    {
+      "joint": "L1",
+      "name": "02_workpoint_3",
+      "family": "1",
+      "group": 2,
+      "role": "fit",
+      "center_rad": 0.22999999999999998,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L1",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.205,
+        0.255
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230295472
+    },
+    {
+      "joint": "L1",
+      "name": "03_range_chirp",
+      "family": "1",
+      "group": 3,
+      "role": "fit",
+      "center_rad": -0.17500000000000002,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L1",
+        "amplitude": 0.475,
+        "f0": 0.2,
+        "f1": 0.8,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.6499997968741585,
+        0.29999999999999993
+      ],
+      "target_peak_speed": 2.1415762499632924,
+      "target_peak_acceleration": 10.14203477147868
+    },
+    {
+      "joint": "L1",
+      "name": "04_speed_1",
+      "family": "1",
+      "group": 4,
+      "role": "fit",
+      "center_rad": -0.17500000000000002,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L1",
+        "amplitude": 0.09748240264378588,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.27248240264378587,
+        -0.07751759735621414
+      ],
+      "target_peak_speed": 1.2241941413938695,
+      "target_peak_acceleration": 15.373557228573475
+    },
+    {
+      "joint": "L1",
+      "name": "04_speed_2",
+      "family": "1",
+      "group": 4,
+      "role": "fit",
+      "center_rad": -0.17500000000000002,
+      "requires_completed": [
+        "04_speed_1"
+      ],
+      "wave": {
+        "joint": "L1",
+        "amplitude": 0.18103874776703094,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.3560387477670309,
+        0.006038747767030922
+      ],
+      "target_peak_speed": 2.2735034054457564,
+      "target_peak_acceleration": 28.55089199592209
+    },
+    {
+      "joint": "L1",
+      "name": "04_speed_3",
+      "family": "1",
+      "group": 4,
+      "role": "fit",
+      "center_rad": -0.17500000000000002,
+      "requires_completed": [
+        "04_speed_2"
+      ],
+      "wave": {
+        "joint": "L1",
+        "amplitude": 0.2785211504108169,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.45352115041081686,
+        0.10352115041081686
+      ],
+      "target_peak_speed": 3.497697546839623,
+      "target_peak_acceleration": 43.92444922449556
+    },
+    {
+      "joint": "L1",
+      "name": "05_frequency_1",
+      "family": "1",
+      "group": 5,
+      "role": "fit",
+      "center_rad": -0.17500000000000002,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L1",
+        "amplitude": 0.24064227395494575,
+        "f0": 1.6666666666666667,
+        "f1": 1.6666666666666667,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.4156422739549458,
+        0.06564227395494573
+      ],
+      "target_peak_speed": 2.5188487039827483,
+      "target_peak_acceleration": 26.47824780396102
+    },
+    {
+      "joint": "L1",
+      "name": "05_frequency_2",
+      "family": "1",
+      "group": 5,
+      "role": "fit",
+      "center_rad": -0.17500000000000002,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L1",
+        "amplitude": 0.13369015219719207,
+        "f0": 3.0,
+        "f1": 3.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.3086901521971921,
+        -0.04130984780280794
+      ],
+      "target_peak_speed": 2.5162709461147736,
+      "target_peak_acceleration": 47.36040291825116
+    },
+    {
+      "joint": "L1",
+      "name": "05_frequency_3",
+      "family": "1",
+      "group": 5,
+      "role": "fit",
+      "center_rad": -0.17500000000000002,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L1",
+        "amplitude": 0.10026761414789406,
+        "f0": 4.0,
+        "f1": 4.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.2750697589153313,
+        -0.07493024108466871
+      ],
+      "target_peak_speed": 2.5133728605868377,
+      "target_peak_acceleration": 62.878807871208366
+    },
+    {
+      "joint": "L1",
+      "name": "05_multisine",
+      "family": "1",
+      "group": 5,
+      "role": "fit",
+      "center_rad": -0.17500000000000002,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L1",
+        "amplitude": 0.2785211504108169,
+        "f0": 1.3,
+        "f1": 1.3,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0,
+          0.2,
+          0.1
+        ]
+      },
+      "target_range_rad": [
+        -0.39765187067338537,
+        0.04765187067338569
+      ],
+      "target_peak_speed": 2.972422892720508,
+      "target_peak_acceleration": 31.664788656668996
+    },
+    {
+      "joint": "L1",
+      "name": "06_repeat_reference",
+      "family": "1",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": -0.1,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L1",
+        "amplitude": 0.05,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.15000000000000002,
+        -0.05
+      ],
+      "target_peak_speed": 0.6279051952931658,
+      "target_peak_acceleration": 7.885298685523234
+    },
+    {
+      "joint": "L1",
+      "name": "06_repeat_fast",
+      "family": "1",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": -0.17500000000000002,
+      "requires_completed": [
+        "04_speed_3"
+      ],
+      "wave": {
+        "joint": "L1",
+        "amplitude": 0.2785211504108169,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.45352115041081686,
+        0.10352115041081686
+      ],
+      "target_peak_speed": 3.497697546839623,
+      "target_peak_acceleration": 43.92444922449556
+    },
+    {
+      "joint": "L1",
+      "name": "07_holdout_chirp",
+      "family": "1",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": -0.15500000000000003,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L1",
+        "amplitude": 0.38949999999999996,
+        "f0": 0.35,
+        "f1": 1.2156250467224357,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.7,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.5444998909867022,
+        0.2344999850558318
+      ],
+      "target_peak_speed": 2.7119747187416277,
+      "target_peak_acceleration": 18.978237414996045
+    },
+    {
+      "joint": "L1",
+      "name": "07_holdout_fast",
+      "family": "1",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": -0.195,
+      "requires_completed": [
+        "04_speed_3"
+      ],
+      "wave": {
+        "joint": "L1",
+        "amplitude": 0.23557736069989796,
+        "f0": 2.27,
+        "f1": 2.27,
+        "duration": 20.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 1.5707963267948966,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.4305773490746213,
+        0.04057731419879235
+      ],
+      "target_peak_speed": 3.357152064707855,
+      "target_peak_acceleration": 47.84192269290166
+    },
+    {
+      "joint": "L1",
+      "name": "07_holdout_multisine",
+      "family": "1",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": -0.165,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L1",
+        "amplitude": 0.22718587955078398,
+        "f0": 1.5,
+        "f1": 1.5,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 1.1,
+        "harmonics": [
+          1.0,
+          0.2,
+          0.1
+        ]
+      },
+      "target_range_rad": [
+        -0.34661110432086734,
+        0.01660984814802488
+      ],
+      "target_peak_speed": 2.796770447686983,
+      "target_peak_acceleration": 34.245359757510975
+    },
+    {
+      "joint": "L2",
+      "name": "01_reference",
+      "family": "2",
+      "group": 1,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L2",
+        "amplitude": 0.05,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.05,
+        0.05
+      ],
+      "target_peak_speed": 0.6279051952931657,
+      "target_peak_acceleration": 7.885298685522956
+    },
+    {
+      "joint": "L2",
+      "name": "02_workpoint_1",
+      "family": "2",
+      "group": 2,
+      "role": "fit",
+      "center_rad": -0.13,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L2",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.155,
+        -0.10500000000000001
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230295472
+    },
+    {
+      "joint": "L2",
+      "name": "02_workpoint_2",
+      "family": "2",
+      "group": 2,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L2",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.025,
+        0.025
+      ],
+      "target_peak_speed": 0.07853658655910738,
+      "target_peak_acceleration": 0.24866009230292002
+    },
+    {
+      "joint": "L2",
+      "name": "02_workpoint_3",
+      "family": "2",
+      "group": 2,
+      "role": "fit",
+      "center_rad": 0.13,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L2",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.10500000000000001,
+        0.155
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230295472
+    },
+    {
+      "joint": "L2",
+      "name": "03_range_chirp",
+      "family": "2",
+      "group": 3,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L2",
+        "amplitude": 0.2,
+        "f0": 0.2,
+        "f1": 0.8,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.19999991447332993,
+        0.2
+      ],
+      "target_peak_speed": 0.901716315774018,
+      "target_peak_acceleration": 4.270330430096447
+    },
+    {
+      "joint": "L2",
+      "name": "04_speed_1",
+      "family": "2",
+      "group": 4,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L2",
+        "amplitude": 0.05570423008216337,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.05570423008216337,
+        0.05570423008216337
+      ],
+      "target_peak_speed": 0.6995395093679244,
+      "target_peak_acceleration": 8.7848898448991
+    },
+    {
+      "joint": "L2",
+      "name": "04_speed_2",
+      "family": "2",
+      "group": 4,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [
+        "04_speed_1"
+      ],
+      "wave": {
+        "joint": "L2",
+        "amplitude": 0.10345071300973198,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.10345071300973198,
+        0.10345071300973198
+      ],
+      "target_peak_speed": 1.29914480311186,
+      "target_peak_acceleration": 16.314795426241172
+    },
+    {
+      "joint": "L2",
+      "name": "04_speed_3",
+      "family": "2",
+      "group": 4,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [
+        "04_speed_2"
+      ],
+      "wave": {
+        "joint": "L2",
+        "amplitude": 0.15915494309189535,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.15915494309189535,
+        0.15915494309189535
+      ],
+      "target_peak_speed": 1.9986843124797842,
+      "target_peak_acceleration": 25.099685271140203
+    },
+    {
+      "joint": "L2",
+      "name": "05_frequency_1",
+      "family": "2",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L2",
+        "amplitude": 0.13750987083139757,
+        "f0": 1.6666666666666667,
+        "f1": 1.6666666666666667,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.13750987083139757,
+        0.13750987083139757
+      ],
+      "target_peak_speed": 1.4393421165615699,
+      "target_peak_acceleration": 15.130427316548955
+    },
+    {
+      "joint": "L2",
+      "name": "05_frequency_2",
+      "family": "2",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L2",
+        "amplitude": 0.07639437268410976,
+        "f0": 3.0,
+        "f1": 3.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.07639437268410976,
+        0.07639437268410976
+      ],
+      "target_peak_speed": 1.4378691120655835,
+      "target_peak_acceleration": 27.06308738185781
+    },
+    {
+      "joint": "L2",
+      "name": "05_frequency_3",
+      "family": "2",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L2",
+        "amplitude": 0.05729577951308232,
+        "f0": 4.0,
+        "f1": 4.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.0571827193801893,
+        0.05718271938018931
+      ],
+      "target_peak_speed": 1.4362130631924774,
+      "target_peak_acceleration": 35.93074735497637
+    },
+    {
+      "joint": "L2",
+      "name": "05_multisine",
+      "family": "2",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L2",
+        "amplitude": 0.15915494309189535,
+        "f0": 1.3,
+        "f1": 1.3,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0,
+          0.2,
+          0.1
+        ]
+      },
+      "target_range_rad": [
+        -0.12722964038479162,
+        0.12722964038479181
+      ],
+      "target_peak_speed": 1.6985273672688608,
+      "target_peak_acceleration": 18.094164946667746
+    },
+    {
+      "joint": "L2",
+      "name": "06_repeat_reference",
+      "family": "2",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L2",
+        "amplitude": 0.05,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.05,
+        0.05
+      ],
+      "target_peak_speed": 0.6279051952931657,
+      "target_peak_acceleration": 7.885298685522956
+    },
+    {
+      "joint": "L2",
+      "name": "06_repeat_fast",
+      "family": "2",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": 0.0,
+      "requires_completed": [
+        "04_speed_3"
+      ],
+      "wave": {
+        "joint": "L2",
+        "amplitude": 0.15915494309189535,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.15915494309189535,
+        0.15915494309189535
+      ],
+      "target_peak_speed": 1.9986843124797842,
+      "target_peak_acceleration": 25.099685271140203
+    },
+    {
+      "joint": "L2",
+      "name": "07_holdout_chirp",
+      "family": "2",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": 0.02,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L2",
+        "amplitude": 0.164,
+        "f0": 0.35,
+        "f1": 1.6497768491233056,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.7,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.14399996815408675,
+        0.18399951126333525
+      ],
+      "target_peak_speed": 1.5338625294571728,
+      "target_peak_acceleration": 14.432792990344556
+    },
+    {
+      "joint": "L2",
+      "name": "07_holdout_fast",
+      "family": "2",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": -0.02,
+      "requires_completed": [
+        "04_speed_3"
+      ],
+      "wave": {
+        "joint": "L2",
+        "amplitude": 0.13461563468565596,
+        "f0": 2.27,
+        "f1": 2.27,
+        "duration": 20.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 1.5707963267948966,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.1546156280426407,
+        0.11461560811359563
+      ],
+      "target_peak_speed": 1.918372608404489,
+      "target_peak_acceleration": 27.338241538800155
+    },
+    {
+      "joint": "L2",
+      "name": "07_holdout_multisine",
+      "family": "2",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": 0.01,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L2",
+        "amplitude": 0.12982050260044797,
+        "f0": 1.5,
+        "f1": 1.5,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 1.1,
+        "harmonics": [
+          1.0,
+          0.2,
+          0.1
+        ]
+      },
+      "target_range_rad": [
+        -0.09377777389763847,
+        0.11377705608458563
+      ],
+      "target_peak_speed": 1.5981545415354181,
+      "target_peak_acceleration": 19.56877700429197
+    },
+    {
+      "joint": "L3",
+      "name": "01_reference",
+      "family": "3",
+      "group": 1,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L3",
+        "amplitude": 0.05,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.05,
+        0.05
+      ],
+      "target_peak_speed": 0.6279051952931657,
+      "target_peak_acceleration": 7.885298685522956
+    },
+    {
+      "joint": "L3",
+      "name": "02_workpoint_1",
+      "family": "3",
+      "group": 2,
+      "role": "fit",
+      "center_rad": -0.33,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L3",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.35500000000000004,
+        -0.305
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230295472
+    },
+    {
+      "joint": "L3",
+      "name": "02_workpoint_2",
+      "family": "3",
+      "group": 2,
+      "role": "fit",
+      "center_rad": 0.03999999999999998,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L3",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.014999999999999979,
+        0.06499999999999997
+      ],
+      "target_peak_speed": 0.07853658655910742,
+      "target_peak_acceleration": 0.24866009230295472
+    },
+    {
+      "joint": "L3",
+      "name": "02_workpoint_3",
+      "family": "3",
+      "group": 2,
+      "role": "fit",
+      "center_rad": 0.41,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L3",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.38499999999999995,
+        0.435
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230295472
+    },
+    {
+      "joint": "L3",
+      "name": "03_range_chirp",
+      "family": "3",
+      "group": 3,
+      "role": "fit",
+      "center_rad": 0.03999999999999998,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L3",
+        "amplitude": 0.44,
+        "f0": 0.2,
+        "f1": 0.8,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.3999998118413258,
+        0.48
+      ],
+      "target_peak_speed": 1.9837758947028394,
+      "target_peak_acceleration": 9.394726946211906
+    },
+    {
+      "joint": "L3",
+      "name": "04_speed_1",
+      "family": "3",
+      "group": 4,
+      "role": "fit",
+      "center_rad": 0.03999999999999998,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L3",
+        "amplitude": 0.09748240264378588,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.0574824026437859,
+        0.13748240264378586
+      ],
+      "target_peak_speed": 1.2241941413938682,
+      "target_peak_acceleration": 15.373557228573475
+    },
+    {
+      "joint": "L3",
+      "name": "04_speed_2",
+      "family": "3",
+      "group": 4,
+      "role": "fit",
+      "center_rad": 0.03999999999999998,
+      "requires_completed": [
+        "04_speed_1"
+      ],
+      "wave": {
+        "joint": "L3",
+        "amplitude": 0.18103874776703094,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.14103874776703096,
+        0.22103874776703092
+      ],
+      "target_peak_speed": 2.2735034054457546,
+      "target_peak_acceleration": 28.55089199592209
+    },
+    {
+      "joint": "L3",
+      "name": "04_speed_3",
+      "family": "3",
+      "group": 4,
+      "role": "fit",
+      "center_rad": 0.03999999999999998,
+      "requires_completed": [
+        "04_speed_2"
+      ],
+      "wave": {
+        "joint": "L3",
+        "amplitude": 0.2785211504108169,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.2385211504108169,
+        0.31852115041081686
+      ],
+      "target_peak_speed": 3.497697546839623,
+      "target_peak_acceleration": 43.92444922449556
+    },
+    {
+      "joint": "L3",
+      "name": "05_frequency_1",
+      "family": "3",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.03999999999999998,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L3",
+        "amplitude": 0.24064227395494575,
+        "f0": 1.6666666666666667,
+        "f1": 1.6666666666666667,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.20064227395494577,
+        0.28064227395494573
+      ],
+      "target_peak_speed": 2.518848703982747,
+      "target_peak_acceleration": 26.47824780396074
+    },
+    {
+      "joint": "L3",
+      "name": "05_frequency_2",
+      "family": "3",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.03999999999999998,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L3",
+        "amplitude": 0.13369015219719207,
+        "f0": 3.0,
+        "f1": 3.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.0936901521971921,
+        0.17369015219719205
+      ],
+      "target_peak_speed": 2.5162709461147714,
+      "target_peak_acceleration": 47.36040291825116
+    },
+    {
+      "joint": "L3",
+      "name": "05_frequency_3",
+      "family": "3",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.03999999999999998,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L3",
+        "amplitude": 0.10026761414789406,
+        "f0": 4.0,
+        "f1": 4.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.0600697589153313,
+        0.1400697589153313
+      ],
+      "target_peak_speed": 2.5133728605868364,
+      "target_peak_acceleration": 62.878807871208494
+    },
+    {
+      "joint": "L3",
+      "name": "05_multisine",
+      "family": "3",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.03999999999999998,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L3",
+        "amplitude": 0.2785211504108169,
+        "f0": 1.3,
+        "f1": 1.3,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0,
+          0.2,
+          0.1
+        ]
+      },
+      "target_range_rad": [
+        -0.1826518706733854,
+        0.2626518706733857
+      ],
+      "target_peak_speed": 2.9724228927205067,
+      "target_peak_acceleration": 31.664788656668442
+    },
+    {
+      "joint": "L3",
+      "name": "06_repeat_reference",
+      "family": "3",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L3",
+        "amplitude": 0.05,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.05,
+        0.05
+      ],
+      "target_peak_speed": 0.6279051952931657,
+      "target_peak_acceleration": 7.885298685522956
+    },
+    {
+      "joint": "L3",
+      "name": "06_repeat_fast",
+      "family": "3",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": 0.03999999999999998,
+      "requires_completed": [
+        "04_speed_3"
+      ],
+      "wave": {
+        "joint": "L3",
+        "amplitude": 0.2785211504108169,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.2385211504108169,
+        0.31852115041081686
+      ],
+      "target_peak_speed": 3.497697546839623,
+      "target_peak_acceleration": 43.92444922449556
+    },
+    {
+      "joint": "L3",
+      "name": "07_holdout_chirp",
+      "family": "3",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": 0.059999999999999984,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L3",
+        "amplitude": 0.36079999999999995,
+        "f0": 0.35,
+        "f1": 1.312322493620811,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.7,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.30079965196452546,
+        0.4207999790851299
+      ],
+      "target_peak_speed": 2.696433447597012,
+      "target_peak_acceleration": 20.187331679141774
+    },
+    {
+      "joint": "L3",
+      "name": "07_holdout_fast",
+      "family": "3",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": 0.01999999999999998,
+      "requires_completed": [
+        "04_speed_3"
+      ],
+      "wave": {
+        "joint": "L3",
+        "amplitude": 0.23557736069989796,
+        "f0": 2.27,
+        "f1": 2.27,
+        "duration": 20.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 1.5707963267948966,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.21557734907462128,
+        0.2555773141987923
+      ],
+      "target_peak_speed": 3.3571520647078557,
+      "target_peak_acceleration": 47.84192269290083
+    },
+    {
+      "joint": "L3",
+      "name": "07_holdout_multisine",
+      "family": "3",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": 0.04999999999999998,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L3",
+        "amplitude": 0.22718587955078398,
+        "f0": 1.5,
+        "f1": 1.5,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 1.1,
+        "harmonics": [
+          1.0,
+          0.2,
+          0.1
+        ]
+      },
+      "target_range_rad": [
+        -0.13161110432086734,
+        0.23160984814802488
+      ],
+      "target_peak_speed": 2.796770447686983,
+      "target_peak_acceleration": 34.245359757510975
+    },
+    {
+      "joint": "L4",
+      "name": "01_reference",
+      "family": "4",
+      "group": 1,
+      "role": "fit",
+      "center_rad": 0.2,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L4",
+        "amplitude": 0.05,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.15000000000000002,
+        0.25
+      ],
+      "target_peak_speed": 0.6279051952931658,
+      "target_peak_acceleration": 7.885298685522679
+    },
+    {
+      "joint": "L4",
+      "name": "02_workpoint_1",
+      "family": "4",
+      "group": 2,
+      "role": "fit",
+      "center_rad": 0.17,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L4",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.14500000000000002,
+        0.195
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230295472
+    },
+    {
+      "joint": "L4",
+      "name": "02_workpoint_2",
+      "family": "4",
+      "group": 2,
+      "role": "fit",
+      "center_rad": 0.75,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L4",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.725,
+        0.775
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230350983
+    },
+    {
+      "joint": "L4",
+      "name": "02_workpoint_3",
+      "family": "4",
+      "group": 2,
+      "role": "fit",
+      "center_rad": 1.3299999999999998,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L4",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        1.305,
+        1.3549999999999998
+      ],
+      "target_peak_speed": 0.07853658655911921,
+      "target_peak_acceleration": 0.24866009230350983
+    },
+    {
+      "joint": "L4",
+      "name": "03_range_chirp",
+      "family": "4",
+      "group": 3,
+      "role": "fit",
+      "center_rad": 0.75,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L4",
+        "amplitude": 0.6499999999999999,
+        "f0": 0.2,
+        "f1": 0.8,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.10000027796167787,
+        1.4
+      ],
+      "target_peak_speed": 2.9305780262655623,
+      "target_peak_acceleration": 13.878573897814217
+    },
+    {
+      "joint": "L4",
+      "name": "04_speed_1",
+      "family": "4",
+      "group": 4,
+      "role": "fit",
+      "center_rad": 0.75,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L4",
+        "amplitude": 0.1587570557341656,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.5912429442658345,
+        0.9087570557341655
+      ],
+      "target_peak_speed": 1.9936876016985905,
+      "target_peak_acceleration": 25.036936057961643
+    },
+    {
+      "joint": "L4",
+      "name": "04_speed_2",
+      "family": "4",
+      "group": 4,
+      "role": "fit",
+      "center_rad": 0.75,
+      "requires_completed": [
+        "04_speed_1"
+      ],
+      "wave": {
+        "joint": "L4",
+        "amplitude": 0.29483453207773613,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.45516546792226387,
+        1.0448345320777361
+      ],
+      "target_peak_speed": 3.7025626888688046,
+      "target_peak_acceleration": 46.49716696478734
+    },
+    {
+      "joint": "L4",
+      "name": "04_speed_3",
+      "family": "4",
+      "group": 4,
+      "role": "fit",
+      "center_rad": 0.75,
+      "requires_completed": [
+        "04_speed_2"
+      ],
+      "wave": {
+        "joint": "L4",
+        "amplitude": 0.45359158781190173,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.29640841218809827,
+        1.2035915878119017
+      ],
+      "target_peak_speed": 5.696250290567395,
+      "target_peak_acceleration": 71.53410302275009
+    },
+    {
+      "joint": "L4",
+      "name": "05_frequency_1",
+      "family": "4",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.75,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L4",
+        "amplitude": 0.39190313186948306,
+        "f0": 1.6666666666666667,
+        "f1": 1.6666666666666667,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.35809686813051694,
+        1.141903131869483
+      ],
+      "target_peak_speed": 4.102125032200465,
+      "target_peak_acceleration": 43.12171785216368
+    },
+    {
+      "joint": "L4",
+      "name": "05_frequency_2",
+      "family": "4",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.75,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L4",
+        "amplitude": 0.21772396214971285,
+        "f0": 3.0,
+        "f1": 3.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.5322760378502871,
+        0.9677239621497129
+      ],
+      "target_peak_speed": 4.097926969386922,
+      "target_peak_acceleration": 77.12979903829576
+    },
+    {
+      "joint": "L4",
+      "name": "05_frequency_3",
+      "family": "4",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.75,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L4",
+        "amplitude": 0.1360774763435705,
+        "f0": 4.0,
+        "f1": 4.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.6141910414720504,
+        0.8858089585279496
+      ],
+      "target_peak_speed": 3.4110060250821417,
+      "target_peak_acceleration": 85.33552496806762
+    },
+    {
+      "joint": "L4",
+      "name": "05_multisine",
+      "family": "4",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.75,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L4",
+        "amplitude": 0.4535915878119017,
+        "f0": 1.3,
+        "f1": 1.3,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0,
+          0.2,
+          0.1
+        ]
+      },
+      "target_range_rad": [
+        0.3873955249033439,
+        1.1126044750966566
+      ],
+      "target_peak_speed": 4.840802996716254,
+      "target_peak_acceleration": 51.56837009800239
+    },
+    {
+      "joint": "L4",
+      "name": "06_repeat_reference",
+      "family": "4",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": 0.2,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L4",
+        "amplitude": 0.05,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.15000000000000002,
+        0.25
+      ],
+      "target_peak_speed": 0.6279051952931658,
+      "target_peak_acceleration": 7.885298685522679
+    },
+    {
+      "joint": "L4",
+      "name": "06_repeat_fast",
+      "family": "4",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": 0.75,
+      "requires_completed": [
+        "04_speed_3"
+      ],
+      "wave": {
+        "joint": "L4",
+        "amplitude": 0.45359158781190173,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.29640841218809827,
+        1.2035915878119017
+      ],
+      "target_peak_speed": 5.696250290567395,
+      "target_peak_acceleration": 71.53410302275009
+    },
+    {
+      "joint": "L4",
+      "name": "07_holdout_chirp",
+      "family": "4",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": 0.77,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L4",
+        "amplitude": 0.5329999999999999,
+        "f0": 0.35,
+        "f1": 1.446727390769668,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.7,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.23700011062324755,
+        1.3029999998920536
+      ],
+      "target_peak_speed": 4.3798234980841455,
+      "target_peak_acceleration": 36.51028992508132
+    },
+    {
+      "joint": "L4",
+      "name": "07_holdout_fast",
+      "family": "4",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": 0.73,
+      "requires_completed": [
+        "04_speed_3"
+      ],
+      "wave": {
+        "joint": "L4",
+        "amplitude": 0.38365455885411953,
+        "f0": 2.27,
+        "f1": 2.27,
+        "duration": 20.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 1.5707963267948966,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.3463454600784739,
+        1.1136544831237476
+      ],
+      "target_peak_speed": 5.467361933952796,
+      "target_peak_acceleration": 77.91398838558116
+    },
+    {
+      "joint": "L4",
+      "name": "07_holdout_multisine",
+      "family": "4",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": 0.76,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L4",
+        "amplitude": 0.36998843241127677,
+        "f0": 1.5,
+        "f1": 1.5,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 1.1,
+        "harmonics": [
+          1.0,
+          0.2,
+          0.1
+        ]
+      },
+      "target_range_rad": [
+        0.46423334439173036,
+        1.0557646098410691
+      ],
+      "target_peak_speed": 4.554740443375948,
+      "target_peak_acceleration": 55.771014462232536
+    },
+    {
+      "joint": "L5",
+      "name": "01_reference",
+      "family": "5",
+      "group": 1,
+      "role": "fit",
+      "center_rad": -0.1,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L5",
+        "amplitude": 0.05,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.15000000000000002,
+        -0.05
+      ],
+      "target_peak_speed": 0.6279051952931658,
+      "target_peak_acceleration": 7.885298685523234
+    },
+    {
+      "joint": "L5",
+      "name": "02_workpoint_1",
+      "family": "5",
+      "group": 2,
+      "role": "fit",
+      "center_rad": -0.6499999999999999,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L5",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.6749999999999999,
+        -0.6249999999999999
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230350983
+    },
+    {
+      "joint": "L5",
+      "name": "02_workpoint_2",
+      "family": "5",
+      "group": 2,
+      "role": "fit",
+      "center_rad": -0.37999999999999995,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L5",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.40499999999999997,
+        -0.3549999999999999
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230295472
+    },
+    {
+      "joint": "L5",
+      "name": "02_workpoint_3",
+      "family": "5",
+      "group": 2,
+      "role": "fit",
+      "center_rad": -0.11000000000000001,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L5",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.135,
+        -0.08500000000000002
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230295472
+    },
+    {
+      "joint": "L5",
+      "name": "03_range_chirp",
+      "family": "5",
+      "group": 3,
+      "role": "fit",
+      "center_rad": -0.38,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L5",
+        "amplitude": 0.33999999999999997,
+        "f0": 0.2,
+        "f1": 0.8,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.7199998546046609,
+        -0.040000000000000036
+      ],
+      "target_peak_speed": 1.5329177368158309,
+      "target_peak_acceleration": 7.259561731162156
+    },
+    {
+      "joint": "L5",
+      "name": "04_speed_1",
+      "family": "5",
+      "group": 4,
+      "role": "fit",
+      "center_rad": -0.38,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L5",
+        "amplitude": 0.09748240264378588,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.4774824026437859,
+        -0.2825175973562141
+      ],
+      "target_peak_speed": 1.2241941413938695,
+      "target_peak_acceleration": 15.373557228573475
+    },
+    {
+      "joint": "L5",
+      "name": "04_speed_2",
+      "family": "5",
+      "group": 4,
+      "role": "fit",
+      "center_rad": -0.38,
+      "requires_completed": [
+        "04_speed_1"
+      ],
+      "wave": {
+        "joint": "L5",
+        "amplitude": 0.18103874776703094,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.5610387477670309,
+        -0.19896125223296907
+      ],
+      "target_peak_speed": 2.273503405445759,
+      "target_peak_acceleration": 28.55089199592209
+    },
+    {
+      "joint": "L5",
+      "name": "04_speed_3",
+      "family": "5",
+      "group": 4,
+      "role": "fit",
+      "center_rad": -0.38,
+      "requires_completed": [
+        "04_speed_2"
+      ],
+      "wave": {
+        "joint": "L5",
+        "amplitude": 0.2785211504108169,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.6585211504108168,
+        -0.10147884958918313
+      ],
+      "target_peak_speed": 3.497697546839623,
+      "target_peak_acceleration": 43.92444922449556
+    },
+    {
+      "joint": "L5",
+      "name": "05_frequency_1",
+      "family": "5",
+      "group": 5,
+      "role": "fit",
+      "center_rad": -0.38,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L5",
+        "amplitude": 0.24064227395494575,
+        "f0": 1.6666666666666667,
+        "f1": 1.6666666666666667,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.6206422739549458,
+        -0.13935772604505425
+      ],
+      "target_peak_speed": 2.5188487039827456,
+      "target_peak_acceleration": 26.478247803960464
+    },
+    {
+      "joint": "L5",
+      "name": "05_frequency_2",
+      "family": "5",
+      "group": 5,
+      "role": "fit",
+      "center_rad": -0.38,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L5",
+        "amplitude": 0.13369015219719207,
+        "f0": 3.0,
+        "f1": 3.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.513690152197192,
+        -0.24630984780280793
+      ],
+      "target_peak_speed": 2.5162709461147736,
+      "target_peak_acceleration": 47.36040291825116
+    },
+    {
+      "joint": "L5",
+      "name": "05_frequency_3",
+      "family": "5",
+      "group": 5,
+      "role": "fit",
+      "center_rad": -0.38,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L5",
+        "amplitude": 0.10026761414789406,
+        "f0": 4.0,
+        "f1": 4.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.48006975891533127,
+        -0.2799302410846687
+      ],
+      "target_peak_speed": 2.5133728605868377,
+      "target_peak_acceleration": 62.87880787120892
+    },
+    {
+      "joint": "L5",
+      "name": "05_multisine",
+      "family": "5",
+      "group": 5,
+      "role": "fit",
+      "center_rad": -0.38,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L5",
+        "amplitude": 0.2785211504108169,
+        "f0": 1.3,
+        "f1": 1.3,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0,
+          0.2,
+          0.1
+        ]
+      },
+      "target_range_rad": [
+        -0.6026518706733854,
+        -0.1573481293266143
+      ],
+      "target_peak_speed": 2.9724228927205054,
+      "target_peak_acceleration": 31.664788656668996
+    },
+    {
+      "joint": "L5",
+      "name": "06_repeat_reference",
+      "family": "5",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": -0.1,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L5",
+        "amplitude": 0.05,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.15000000000000002,
+        -0.05
+      ],
+      "target_peak_speed": 0.6279051952931658,
+      "target_peak_acceleration": 7.885298685523234
+    },
+    {
+      "joint": "L5",
+      "name": "06_repeat_fast",
+      "family": "5",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": -0.38,
+      "requires_completed": [
+        "04_speed_3"
+      ],
+      "wave": {
+        "joint": "L5",
+        "amplitude": 0.2785211504108169,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.6585211504108168,
+        -0.10147884958918313
+      ],
+      "target_peak_speed": 3.497697546839623,
+      "target_peak_acceleration": 43.92444922449556
+    },
+    {
+      "joint": "L5",
+      "name": "07_holdout_chirp",
+      "family": "5",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": -0.36,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L5",
+        "amplitude": 0.27879999999999994,
+        "f0": 0.35,
+        "f1": 1.6982996976269324,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.7,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.6387999508858886,
+        -0.08120000353425982
+      ],
+      "target_peak_speed": 2.6807231353852434,
+      "target_peak_acceleration": 25.899307271702863
+    },
+    {
+      "joint": "L5",
+      "name": "07_holdout_fast",
+      "family": "5",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": -0.4,
+      "requires_completed": [
+        "04_speed_3"
+      ],
+      "wave": {
+        "joint": "L5",
+        "amplitude": 0.23557736069989796,
+        "f0": 2.27,
+        "f1": 2.27,
+        "duration": 20.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 1.5707963267948966,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.6355773490746213,
+        -0.16442268580120767
+      ],
+      "target_peak_speed": 3.357152064707852,
+      "target_peak_acceleration": 47.84192269289944
+    },
+    {
+      "joint": "L5",
+      "name": "07_holdout_multisine",
+      "family": "5",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": -0.37,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L5",
+        "amplitude": 0.22718587955078398,
+        "f0": 1.5,
+        "f1": 1.5,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 1.1,
+        "harmonics": [
+          1.0,
+          0.2,
+          0.1
+        ]
+      },
+      "target_range_rad": [
+        -0.5516111043208674,
+        -0.1883901518519751
+      ],
+      "target_peak_speed": 2.7967704476869857,
+      "target_peak_acceleration": 34.245359757512084
+    },
+    {
+      "joint": "L6",
+      "name": "01_reference",
+      "family": "6",
+      "group": 1,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L6",
+        "amplitude": 0.05,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.05,
+        0.05
+      ],
+      "target_peak_speed": 0.6279051952931657,
+      "target_peak_acceleration": 7.885298685522956
+    },
+    {
+      "joint": "L6",
+      "name": "02_workpoint_1",
+      "family": "6",
+      "group": 2,
+      "role": "fit",
+      "center_rad": -0.21000000000000002,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L6",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.23500000000000001,
+        -0.18500000000000003
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230295472
+    },
+    {
+      "joint": "L6",
+      "name": "02_workpoint_2",
+      "family": "6",
+      "group": 2,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L6",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.025,
+        0.025
+      ],
+      "target_peak_speed": 0.07853658655910738,
+      "target_peak_acceleration": 0.24866009230292002
+    },
+    {
+      "joint": "L6",
+      "name": "02_workpoint_3",
+      "family": "6",
+      "group": 2,
+      "role": "fit",
+      "center_rad": 0.21000000000000002,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L6",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.18500000000000003,
+        0.23500000000000001
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230295472
+    },
+    {
+      "joint": "L6",
+      "name": "03_range_chirp",
+      "family": "6",
+      "group": 3,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L6",
+        "amplitude": 0.28,
+        "f0": 0.2,
+        "f1": 0.8,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.2799998802626619,
+        0.28
+      ],
+      "target_peak_speed": 1.2624028420836253,
+      "target_peak_acceleration": 5.978462602134194
+    },
+    {
+      "joint": "L6",
+      "name": "04_speed_1",
+      "family": "6",
+      "group": 4,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L6",
+        "amplitude": 0.08819999999999999,
+        "f0": 3.789403406949889,
+        "f1": 3.789403406949889,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.08819920715742012,
+        0.08819999998998176
+      ],
+      "target_peak_speed": 2.0950419770644757,
+      "target_peak_acceleration": 49.78072830605099
+    },
+    {
+      "joint": "L6",
+      "name": "04_speed_2",
+      "family": "6",
+      "group": 4,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [
+        "04_speed_1"
+      ],
+      "wave": {
+        "joint": "L6",
+        "amplitude": 0.1638,
+        "f0": 3.789403406949889,
+        "f1": 3.789403406949889,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.16379852757806596,
+        0.16379999998139474
+      ],
+      "target_peak_speed": 3.8907922431197406,
+      "target_peak_acceleration": 92.44992399695228
+    },
+    {
+      "joint": "L6",
+      "name": "04_speed_3",
+      "family": "6",
+      "group": 4,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [
+        "04_speed_2"
+      ],
+      "wave": {
+        "joint": "L6",
+        "amplitude": 0.252,
+        "f0": 3.789403406949889,
+        "f1": 3.789403406949889,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.2519977347354861,
+        0.2519999999713765
+      ],
+      "target_peak_speed": 5.985834220184217,
+      "target_peak_acceleration": 142.23065230300284
+    },
+    {
+      "joint": "L6",
+      "name": "05_frequency_1",
+      "family": "6",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L6",
+        "amplitude": 0.25200000000000006,
+        "f0": 1.6666666666666667,
+        "f1": 1.6666666666666667,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.25200000000000006,
+        0.25200000000000006
+      ],
+      "target_peak_speed": 2.6377321946454577,
+      "target_peak_acceleration": 27.727956260284458
+    },
+    {
+      "joint": "L6",
+      "name": "05_frequency_2",
+      "family": "6",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L6",
+        "amplitude": 0.2291831180523293,
+        "f0": 3.0,
+        "f1": 3.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.2291831180523293,
+        0.2291831180523293
+      ],
+      "target_peak_speed": 4.313607336196751,
+      "target_peak_acceleration": 81.18926214557342
+    },
+    {
+      "joint": "L6",
+      "name": "05_frequency_3",
+      "family": "6",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L6",
+        "amplitude": 0.17188733853924698,
+        "f0": 4.0,
+        "f1": 4.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.17154815814056792,
+        0.17154815814056795
+      ],
+      "target_peak_speed": 4.308639189577433,
+      "target_peak_acceleration": 107.79224206492854
+    },
+    {
+      "joint": "L6",
+      "name": "05_multisine",
+      "family": "6",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L6",
+        "amplitude": 0.23800000000000002,
+        "f0": 1.3,
+        "f1": 1.3,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0,
+          0.2,
+          0.1
+        ]
+      },
+      "target_range_rad": [
+        -0.19025896289062474,
+        0.19025896289062502
+      ],
+      "target_peak_speed": 2.5399746030921393,
+      "target_peak_acceleration": 27.0579799385831
+    },
+    {
+      "joint": "L6",
+      "name": "06_repeat_reference",
+      "family": "6",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L6",
+        "amplitude": 0.05,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.05,
+        0.05
+      ],
+      "target_peak_speed": 0.6279051952931657,
+      "target_peak_acceleration": 7.885298685522956
+    },
+    {
+      "joint": "L6",
+      "name": "06_repeat_fast",
+      "family": "6",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": 0.0,
+      "requires_completed": [
+        "04_speed_3"
+      ],
+      "wave": {
+        "joint": "L6",
+        "amplitude": 0.252,
+        "f0": 3.789403406949889,
+        "f1": 3.789403406949889,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.2519977347354861,
+        0.2519999999713765
+      ],
+      "target_peak_speed": 5.985834220184217,
+      "target_peak_acceleration": 142.23065230300284
+    },
+    {
+      "joint": "L6",
+      "name": "07_holdout_chirp",
+      "family": "6",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": 0.02,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L6",
+        "amplitude": 0.2296,
+        "f0": 0.35,
+        "f1": 2.7,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.7,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.2095998783257544,
+        0.24959999305564234
+      ],
+      "target_peak_speed": 3.464124547291391,
+      "target_peak_acceleration": 52.73261466701873
+    },
+    {
+      "joint": "L6",
+      "name": "07_holdout_fast",
+      "family": "6",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": -0.02,
+      "requires_completed": [
+        "04_speed_3"
+      ],
+      "wave": {
+        "joint": "L6",
+        "amplitude": 0.22918311805232927,
+        "f0": 4.0,
+        "f1": 4.0,
+        "duration": 20.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 1.5707963267948966,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.24918311805232926,
+        0.20918311805232928
+      ],
+      "target_peak_speed": 5.733516099137046,
+      "target_peak_acceleration": 144.06503915647656
+    },
+    {
+      "joint": "L6",
+      "name": "07_holdout_multisine",
+      "family": "6",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": 0.01,
+      "requires_completed": [],
+      "wave": {
+        "joint": "L6",
+        "amplitude": 0.22400000000000003,
+        "f0": 1.5,
+        "f1": 1.5,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 1.1,
+        "harmonics": [
+          1.0,
+          0.2,
+          0.1
+        ]
+      },
+      "target_range_rad": [
+        -0.1690643302669728,
+        0.18906309170972946
+      ],
+      "target_peak_speed": 2.757550696023098,
+      "target_peak_acceleration": 33.76512924504971
+    },
+    {
+      "joint": "R1",
+      "name": "01_reference",
+      "family": "1",
+      "group": 1,
+      "role": "fit",
+      "center_rad": -0.1,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.05,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.15000000000000002,
+        -0.05
+      ],
+      "target_peak_speed": 0.6279051952931658,
+      "target_peak_acceleration": 7.885298685523234
+    },
+    {
+      "joint": "R1",
+      "name": "02_workpoint_1",
+      "family": "1",
+      "group": 2,
+      "role": "fit",
+      "center_rad": -0.5800000000000001,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.6050000000000001,
+        -0.555
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230350983
+    },
+    {
+      "joint": "R1",
+      "name": "02_workpoint_2",
+      "family": "1",
+      "group": 2,
+      "role": "fit",
+      "center_rad": -0.17500000000000004,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.20000000000000004,
+        -0.15000000000000005
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230295472
+    },
+    {
+      "joint": "R1",
+      "name": "02_workpoint_3",
+      "family": "1",
+      "group": 2,
+      "role": "fit",
+      "center_rad": 0.22999999999999998,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.205,
+        0.255
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230295472
+    },
+    {
+      "joint": "R1",
+      "name": "03_range_chirp",
+      "family": "1",
+      "group": 3,
+      "role": "fit",
+      "center_rad": -0.17500000000000002,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.475,
+        "f0": 0.2,
+        "f1": 0.8,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.6499997968741585,
+        0.29999999999999993
+      ],
+      "target_peak_speed": 2.1415762499632924,
+      "target_peak_acceleration": 10.14203477147868
+    },
+    {
+      "joint": "R1",
+      "name": "04_speed_1",
+      "family": "1",
+      "group": 4,
+      "role": "fit",
+      "center_rad": -0.17500000000000002,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.09748240264378588,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.27248240264378587,
+        -0.07751759735621414
+      ],
+      "target_peak_speed": 1.2241941413938695,
+      "target_peak_acceleration": 15.373557228573475
+    },
+    {
+      "joint": "R1",
+      "name": "04_speed_2",
+      "family": "1",
+      "group": 4,
+      "role": "fit",
+      "center_rad": -0.17500000000000002,
+      "requires_completed": [
+        "04_speed_1"
+      ],
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.18103874776703094,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.3560387477670309,
+        0.006038747767030922
+      ],
+      "target_peak_speed": 2.2735034054457564,
+      "target_peak_acceleration": 28.55089199592209
+    },
+    {
+      "joint": "R1",
+      "name": "04_speed_3",
+      "family": "1",
+      "group": 4,
+      "role": "fit",
+      "center_rad": -0.17500000000000002,
+      "requires_completed": [
+        "04_speed_2"
+      ],
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.2785211504108169,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.45352115041081686,
+        0.10352115041081686
+      ],
+      "target_peak_speed": 3.497697546839623,
+      "target_peak_acceleration": 43.92444922449556
+    },
+    {
+      "joint": "R1",
+      "name": "05_frequency_1",
+      "family": "1",
+      "group": 5,
+      "role": "fit",
+      "center_rad": -0.17500000000000002,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.24064227395494575,
+        "f0": 1.6666666666666667,
+        "f1": 1.6666666666666667,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.4156422739549458,
+        0.06564227395494573
+      ],
+      "target_peak_speed": 2.5188487039827483,
+      "target_peak_acceleration": 26.47824780396102
+    },
+    {
+      "joint": "R1",
+      "name": "05_frequency_2",
+      "family": "1",
+      "group": 5,
+      "role": "fit",
+      "center_rad": -0.17500000000000002,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.13369015219719207,
+        "f0": 3.0,
+        "f1": 3.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.3086901521971921,
+        -0.04130984780280794
+      ],
+      "target_peak_speed": 2.5162709461147736,
+      "target_peak_acceleration": 47.36040291825116
+    },
+    {
+      "joint": "R1",
+      "name": "05_frequency_3",
+      "family": "1",
+      "group": 5,
+      "role": "fit",
+      "center_rad": -0.17500000000000002,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.10026761414789406,
+        "f0": 4.0,
+        "f1": 4.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.2750697589153313,
+        -0.07493024108466871
+      ],
+      "target_peak_speed": 2.5133728605868377,
+      "target_peak_acceleration": 62.878807871208366
+    },
+    {
+      "joint": "R1",
+      "name": "05_multisine",
+      "family": "1",
+      "group": 5,
+      "role": "fit",
+      "center_rad": -0.17500000000000002,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.2785211504108169,
+        "f0": 1.3,
+        "f1": 1.3,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0,
+          0.2,
+          0.1
+        ]
+      },
+      "target_range_rad": [
+        -0.39765187067338537,
+        0.04765187067338569
+      ],
+      "target_peak_speed": 2.972422892720508,
+      "target_peak_acceleration": 31.664788656668996
+    },
+    {
+      "joint": "R1",
+      "name": "06_repeat_reference",
+      "family": "1",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": -0.1,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.05,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.15000000000000002,
+        -0.05
+      ],
+      "target_peak_speed": 0.6279051952931658,
+      "target_peak_acceleration": 7.885298685523234
+    },
+    {
+      "joint": "R1",
+      "name": "06_repeat_fast",
+      "family": "1",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": -0.17500000000000002,
+      "requires_completed": [
+        "04_speed_3"
+      ],
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.2785211504108169,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.45352115041081686,
+        0.10352115041081686
+      ],
+      "target_peak_speed": 3.497697546839623,
+      "target_peak_acceleration": 43.92444922449556
+    },
+    {
+      "joint": "R1",
+      "name": "07_holdout_chirp",
+      "family": "1",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": -0.15500000000000003,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.38949999999999996,
+        "f0": 0.35,
+        "f1": 1.2156250467224357,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.7,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.5444998909867022,
+        0.2344999850558318
+      ],
+      "target_peak_speed": 2.7119747187416277,
+      "target_peak_acceleration": 18.978237414996045
+    },
+    {
+      "joint": "R1",
+      "name": "07_holdout_fast",
+      "family": "1",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": -0.195,
+      "requires_completed": [
+        "04_speed_3"
+      ],
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.23557736069989796,
+        "f0": 2.27,
+        "f1": 2.27,
+        "duration": 20.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 1.5707963267948966,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.4305773490746213,
+        0.04057731419879235
+      ],
+      "target_peak_speed": 3.357152064707855,
+      "target_peak_acceleration": 47.84192269290166
+    },
+    {
+      "joint": "R1",
+      "name": "07_holdout_multisine",
+      "family": "1",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": -0.165,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.22718587955078398,
+        "f0": 1.5,
+        "f1": 1.5,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 1.1,
+        "harmonics": [
+          1.0,
+          0.2,
+          0.1
+        ]
+      },
+      "target_range_rad": [
+        -0.34661110432086734,
+        0.01660984814802488
+      ],
+      "target_peak_speed": 2.796770447686983,
+      "target_peak_acceleration": 34.245359757510975
+    },
+    {
+      "joint": "R2",
+      "name": "01_reference",
+      "family": "2",
+      "group": 1,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R2",
+        "amplitude": 0.05,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.05,
+        0.05
+      ],
+      "target_peak_speed": 0.6279051952931657,
+      "target_peak_acceleration": 7.885298685522956
+    },
+    {
+      "joint": "R2",
+      "name": "02_workpoint_1",
+      "family": "2",
+      "group": 2,
+      "role": "fit",
+      "center_rad": -0.13,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R2",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.155,
+        -0.10500000000000001
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230295472
+    },
+    {
+      "joint": "R2",
+      "name": "02_workpoint_2",
+      "family": "2",
+      "group": 2,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R2",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.025,
+        0.025
+      ],
+      "target_peak_speed": 0.07853658655910738,
+      "target_peak_acceleration": 0.24866009230292002
+    },
+    {
+      "joint": "R2",
+      "name": "02_workpoint_3",
+      "family": "2",
+      "group": 2,
+      "role": "fit",
+      "center_rad": 0.13,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R2",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.10500000000000001,
+        0.155
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230295472
+    },
+    {
+      "joint": "R2",
+      "name": "03_range_chirp",
+      "family": "2",
+      "group": 3,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R2",
+        "amplitude": 0.2,
+        "f0": 0.2,
+        "f1": 0.8,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.19999991447332993,
+        0.2
+      ],
+      "target_peak_speed": 0.901716315774018,
+      "target_peak_acceleration": 4.270330430096447
+    },
+    {
+      "joint": "R2",
+      "name": "04_speed_1",
+      "family": "2",
+      "group": 4,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R2",
+        "amplitude": 0.05570423008216337,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.05570423008216337,
+        0.05570423008216337
+      ],
+      "target_peak_speed": 0.6995395093679244,
+      "target_peak_acceleration": 8.7848898448991
+    },
+    {
+      "joint": "R2",
+      "name": "04_speed_2",
+      "family": "2",
+      "group": 4,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [
+        "04_speed_1"
+      ],
+      "wave": {
+        "joint": "R2",
+        "amplitude": 0.10345071300973198,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.10345071300973198,
+        0.10345071300973198
+      ],
+      "target_peak_speed": 1.29914480311186,
+      "target_peak_acceleration": 16.314795426241172
+    },
+    {
+      "joint": "R2",
+      "name": "04_speed_3",
+      "family": "2",
+      "group": 4,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [
+        "04_speed_2"
+      ],
+      "wave": {
+        "joint": "R2",
+        "amplitude": 0.15915494309189535,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.15915494309189535,
+        0.15915494309189535
+      ],
+      "target_peak_speed": 1.9986843124797842,
+      "target_peak_acceleration": 25.099685271140203
+    },
+    {
+      "joint": "R2",
+      "name": "05_frequency_1",
+      "family": "2",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R2",
+        "amplitude": 0.13750987083139757,
+        "f0": 1.6666666666666667,
+        "f1": 1.6666666666666667,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.13750987083139757,
+        0.13750987083139757
+      ],
+      "target_peak_speed": 1.4393421165615699,
+      "target_peak_acceleration": 15.130427316548955
+    },
+    {
+      "joint": "R2",
+      "name": "05_frequency_2",
+      "family": "2",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R2",
+        "amplitude": 0.07639437268410976,
+        "f0": 3.0,
+        "f1": 3.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.07639437268410976,
+        0.07639437268410976
+      ],
+      "target_peak_speed": 1.4378691120655835,
+      "target_peak_acceleration": 27.06308738185781
+    },
+    {
+      "joint": "R2",
+      "name": "05_frequency_3",
+      "family": "2",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R2",
+        "amplitude": 0.05729577951308232,
+        "f0": 4.0,
+        "f1": 4.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.0571827193801893,
+        0.05718271938018931
+      ],
+      "target_peak_speed": 1.4362130631924774,
+      "target_peak_acceleration": 35.93074735497637
+    },
+    {
+      "joint": "R2",
+      "name": "05_multisine",
+      "family": "2",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R2",
+        "amplitude": 0.15915494309189535,
+        "f0": 1.3,
+        "f1": 1.3,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0,
+          0.2,
+          0.1
+        ]
+      },
+      "target_range_rad": [
+        -0.12722964038479162,
+        0.12722964038479181
+      ],
+      "target_peak_speed": 1.6985273672688608,
+      "target_peak_acceleration": 18.094164946667746
+    },
+    {
+      "joint": "R2",
+      "name": "06_repeat_reference",
+      "family": "2",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R2",
+        "amplitude": 0.05,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.05,
+        0.05
+      ],
+      "target_peak_speed": 0.6279051952931657,
+      "target_peak_acceleration": 7.885298685522956
+    },
+    {
+      "joint": "R2",
+      "name": "06_repeat_fast",
+      "family": "2",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": 0.0,
+      "requires_completed": [
+        "04_speed_3"
+      ],
+      "wave": {
+        "joint": "R2",
+        "amplitude": 0.15915494309189535,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.15915494309189535,
+        0.15915494309189535
+      ],
+      "target_peak_speed": 1.9986843124797842,
+      "target_peak_acceleration": 25.099685271140203
+    },
+    {
+      "joint": "R2",
+      "name": "07_holdout_chirp",
+      "family": "2",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": 0.02,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R2",
+        "amplitude": 0.164,
+        "f0": 0.35,
+        "f1": 1.6497768491233056,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.7,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.14399996815408675,
+        0.18399951126333525
+      ],
+      "target_peak_speed": 1.5338625294571728,
+      "target_peak_acceleration": 14.432792990344556
+    },
+    {
+      "joint": "R2",
+      "name": "07_holdout_fast",
+      "family": "2",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": -0.02,
+      "requires_completed": [
+        "04_speed_3"
+      ],
+      "wave": {
+        "joint": "R2",
+        "amplitude": 0.13461563468565596,
+        "f0": 2.27,
+        "f1": 2.27,
+        "duration": 20.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 1.5707963267948966,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.1546156280426407,
+        0.11461560811359563
+      ],
+      "target_peak_speed": 1.918372608404489,
+      "target_peak_acceleration": 27.338241538800155
+    },
+    {
+      "joint": "R2",
+      "name": "07_holdout_multisine",
+      "family": "2",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": 0.01,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R2",
+        "amplitude": 0.12982050260044797,
+        "f0": 1.5,
+        "f1": 1.5,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 1.1,
+        "harmonics": [
+          1.0,
+          0.2,
+          0.1
+        ]
+      },
+      "target_range_rad": [
+        -0.09377777389763847,
+        0.11377705608458563
+      ],
+      "target_peak_speed": 1.5981545415354181,
+      "target_peak_acceleration": 19.56877700429197
+    },
+    {
+      "joint": "R3",
+      "name": "01_reference",
+      "family": "3",
+      "group": 1,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R3",
+        "amplitude": 0.05,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.05,
+        0.05
+      ],
+      "target_peak_speed": 0.6279051952931657,
+      "target_peak_acceleration": 7.885298685522956
+    },
+    {
+      "joint": "R3",
+      "name": "02_workpoint_1",
+      "family": "3",
+      "group": 2,
+      "role": "fit",
+      "center_rad": -0.33,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R3",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.35500000000000004,
+        -0.305
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230295472
+    },
+    {
+      "joint": "R3",
+      "name": "02_workpoint_2",
+      "family": "3",
+      "group": 2,
+      "role": "fit",
+      "center_rad": 0.03999999999999998,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R3",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.014999999999999979,
+        0.06499999999999997
+      ],
+      "target_peak_speed": 0.07853658655910742,
+      "target_peak_acceleration": 0.24866009230295472
+    },
+    {
+      "joint": "R3",
+      "name": "02_workpoint_3",
+      "family": "3",
+      "group": 2,
+      "role": "fit",
+      "center_rad": 0.41,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R3",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.38499999999999995,
+        0.435
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230295472
+    },
+    {
+      "joint": "R3",
+      "name": "03_range_chirp",
+      "family": "3",
+      "group": 3,
+      "role": "fit",
+      "center_rad": 0.03999999999999998,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R3",
+        "amplitude": 0.44,
+        "f0": 0.2,
+        "f1": 0.8,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.3999998118413258,
+        0.48
+      ],
+      "target_peak_speed": 1.9837758947028394,
+      "target_peak_acceleration": 9.394726946211906
+    },
+    {
+      "joint": "R3",
+      "name": "04_speed_1",
+      "family": "3",
+      "group": 4,
+      "role": "fit",
+      "center_rad": 0.03999999999999998,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R3",
+        "amplitude": 0.09748240264378588,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.0574824026437859,
+        0.13748240264378586
+      ],
+      "target_peak_speed": 1.2241941413938682,
+      "target_peak_acceleration": 15.373557228573475
+    },
+    {
+      "joint": "R3",
+      "name": "04_speed_2",
+      "family": "3",
+      "group": 4,
+      "role": "fit",
+      "center_rad": 0.03999999999999998,
+      "requires_completed": [
+        "04_speed_1"
+      ],
+      "wave": {
+        "joint": "R3",
+        "amplitude": 0.18103874776703094,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.14103874776703096,
+        0.22103874776703092
+      ],
+      "target_peak_speed": 2.2735034054457546,
+      "target_peak_acceleration": 28.55089199592209
+    },
+    {
+      "joint": "R3",
+      "name": "04_speed_3",
+      "family": "3",
+      "group": 4,
+      "role": "fit",
+      "center_rad": 0.03999999999999998,
+      "requires_completed": [
+        "04_speed_2"
+      ],
+      "wave": {
+        "joint": "R3",
+        "amplitude": 0.2785211504108169,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.2385211504108169,
+        0.31852115041081686
+      ],
+      "target_peak_speed": 3.497697546839623,
+      "target_peak_acceleration": 43.92444922449556
+    },
+    {
+      "joint": "R3",
+      "name": "05_frequency_1",
+      "family": "3",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.03999999999999998,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R3",
+        "amplitude": 0.24064227395494575,
+        "f0": 1.6666666666666667,
+        "f1": 1.6666666666666667,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.20064227395494577,
+        0.28064227395494573
+      ],
+      "target_peak_speed": 2.518848703982747,
+      "target_peak_acceleration": 26.47824780396074
+    },
+    {
+      "joint": "R3",
+      "name": "05_frequency_2",
+      "family": "3",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.03999999999999998,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R3",
+        "amplitude": 0.13369015219719207,
+        "f0": 3.0,
+        "f1": 3.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.0936901521971921,
+        0.17369015219719205
+      ],
+      "target_peak_speed": 2.5162709461147714,
+      "target_peak_acceleration": 47.36040291825116
+    },
+    {
+      "joint": "R3",
+      "name": "05_frequency_3",
+      "family": "3",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.03999999999999998,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R3",
+        "amplitude": 0.10026761414789406,
+        "f0": 4.0,
+        "f1": 4.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.0600697589153313,
+        0.1400697589153313
+      ],
+      "target_peak_speed": 2.5133728605868364,
+      "target_peak_acceleration": 62.878807871208494
+    },
+    {
+      "joint": "R3",
+      "name": "05_multisine",
+      "family": "3",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.03999999999999998,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R3",
+        "amplitude": 0.2785211504108169,
+        "f0": 1.3,
+        "f1": 1.3,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0,
+          0.2,
+          0.1
+        ]
+      },
+      "target_range_rad": [
+        -0.1826518706733854,
+        0.2626518706733857
+      ],
+      "target_peak_speed": 2.9724228927205067,
+      "target_peak_acceleration": 31.664788656668442
+    },
+    {
+      "joint": "R3",
+      "name": "06_repeat_reference",
+      "family": "3",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R3",
+        "amplitude": 0.05,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.05,
+        0.05
+      ],
+      "target_peak_speed": 0.6279051952931657,
+      "target_peak_acceleration": 7.885298685522956
+    },
+    {
+      "joint": "R3",
+      "name": "06_repeat_fast",
+      "family": "3",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": 0.03999999999999998,
+      "requires_completed": [
+        "04_speed_3"
+      ],
+      "wave": {
+        "joint": "R3",
+        "amplitude": 0.2785211504108169,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.2385211504108169,
+        0.31852115041081686
+      ],
+      "target_peak_speed": 3.497697546839623,
+      "target_peak_acceleration": 43.92444922449556
+    },
+    {
+      "joint": "R3",
+      "name": "07_holdout_chirp",
+      "family": "3",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": 0.059999999999999984,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R3",
+        "amplitude": 0.36079999999999995,
+        "f0": 0.35,
+        "f1": 1.312322493620811,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.7,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.30079965196452546,
+        0.4207999790851299
+      ],
+      "target_peak_speed": 2.696433447597012,
+      "target_peak_acceleration": 20.187331679141774
+    },
+    {
+      "joint": "R3",
+      "name": "07_holdout_fast",
+      "family": "3",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": 0.01999999999999998,
+      "requires_completed": [
+        "04_speed_3"
+      ],
+      "wave": {
+        "joint": "R3",
+        "amplitude": 0.23557736069989796,
+        "f0": 2.27,
+        "f1": 2.27,
+        "duration": 20.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 1.5707963267948966,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.21557734907462128,
+        0.2555773141987923
+      ],
+      "target_peak_speed": 3.3571520647078557,
+      "target_peak_acceleration": 47.84192269290083
+    },
+    {
+      "joint": "R3",
+      "name": "07_holdout_multisine",
+      "family": "3",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": 0.04999999999999998,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R3",
+        "amplitude": 0.22718587955078398,
+        "f0": 1.5,
+        "f1": 1.5,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 1.1,
+        "harmonics": [
+          1.0,
+          0.2,
+          0.1
+        ]
+      },
+      "target_range_rad": [
+        -0.13161110432086734,
+        0.23160984814802488
+      ],
+      "target_peak_speed": 2.796770447686983,
+      "target_peak_acceleration": 34.245359757510975
+    },
+    {
+      "joint": "R4",
+      "name": "01_reference",
+      "family": "4",
+      "group": 1,
+      "role": "fit",
+      "center_rad": 0.2,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R4",
+        "amplitude": 0.05,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.15000000000000002,
+        0.25
+      ],
+      "target_peak_speed": 0.6279051952931658,
+      "target_peak_acceleration": 7.885298685522679
+    },
+    {
+      "joint": "R4",
+      "name": "02_workpoint_1",
+      "family": "4",
+      "group": 2,
+      "role": "fit",
+      "center_rad": 0.17,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R4",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.14500000000000002,
+        0.195
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230295472
+    },
+    {
+      "joint": "R4",
+      "name": "02_workpoint_2",
+      "family": "4",
+      "group": 2,
+      "role": "fit",
+      "center_rad": 0.75,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R4",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.725,
+        0.775
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230350983
+    },
+    {
+      "joint": "R4",
+      "name": "02_workpoint_3",
+      "family": "4",
+      "group": 2,
+      "role": "fit",
+      "center_rad": 1.3299999999999998,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R4",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        1.305,
+        1.3549999999999998
+      ],
+      "target_peak_speed": 0.07853658655911921,
+      "target_peak_acceleration": 0.24866009230350983
+    },
+    {
+      "joint": "R4",
+      "name": "03_range_chirp",
+      "family": "4",
+      "group": 3,
+      "role": "fit",
+      "center_rad": 0.75,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R4",
+        "amplitude": 0.6499999999999999,
+        "f0": 0.2,
+        "f1": 0.8,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.10000027796167787,
+        1.4
+      ],
+      "target_peak_speed": 2.9305780262655623,
+      "target_peak_acceleration": 13.878573897814217
+    },
+    {
+      "joint": "R4",
+      "name": "04_speed_1",
+      "family": "4",
+      "group": 4,
+      "role": "fit",
+      "center_rad": 0.75,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R4",
+        "amplitude": 0.1587570557341656,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.5912429442658345,
+        0.9087570557341655
+      ],
+      "target_peak_speed": 1.9936876016985905,
+      "target_peak_acceleration": 25.036936057961643
+    },
+    {
+      "joint": "R4",
+      "name": "04_speed_2",
+      "family": "4",
+      "group": 4,
+      "role": "fit",
+      "center_rad": 0.75,
+      "requires_completed": [
+        "04_speed_1"
+      ],
+      "wave": {
+        "joint": "R4",
+        "amplitude": 0.29483453207773613,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.45516546792226387,
+        1.0448345320777361
+      ],
+      "target_peak_speed": 3.7025626888688046,
+      "target_peak_acceleration": 46.49716696478734
+    },
+    {
+      "joint": "R4",
+      "name": "04_speed_3",
+      "family": "4",
+      "group": 4,
+      "role": "fit",
+      "center_rad": 0.75,
+      "requires_completed": [
+        "04_speed_2"
+      ],
+      "wave": {
+        "joint": "R4",
+        "amplitude": 0.45359158781190173,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.29640841218809827,
+        1.2035915878119017
+      ],
+      "target_peak_speed": 5.696250290567395,
+      "target_peak_acceleration": 71.53410302275009
+    },
+    {
+      "joint": "R4",
+      "name": "05_frequency_1",
+      "family": "4",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.75,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R4",
+        "amplitude": 0.39190313186948306,
+        "f0": 1.6666666666666667,
+        "f1": 1.6666666666666667,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.35809686813051694,
+        1.141903131869483
+      ],
+      "target_peak_speed": 4.102125032200465,
+      "target_peak_acceleration": 43.12171785216368
+    },
+    {
+      "joint": "R4",
+      "name": "05_frequency_2",
+      "family": "4",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.75,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R4",
+        "amplitude": 0.21772396214971285,
+        "f0": 3.0,
+        "f1": 3.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.5322760378502871,
+        0.9677239621497129
+      ],
+      "target_peak_speed": 4.097926969386922,
+      "target_peak_acceleration": 77.12979903829576
+    },
+    {
+      "joint": "R4",
+      "name": "05_frequency_3",
+      "family": "4",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.75,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R4",
+        "amplitude": 0.1360774763435705,
+        "f0": 4.0,
+        "f1": 4.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.6141910414720504,
+        0.8858089585279496
+      ],
+      "target_peak_speed": 3.4110060250821417,
+      "target_peak_acceleration": 85.33552496806762
+    },
+    {
+      "joint": "R4",
+      "name": "05_multisine",
+      "family": "4",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.75,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R4",
+        "amplitude": 0.4535915878119017,
+        "f0": 1.3,
+        "f1": 1.3,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0,
+          0.2,
+          0.1
+        ]
+      },
+      "target_range_rad": [
+        0.3873955249033439,
+        1.1126044750966566
+      ],
+      "target_peak_speed": 4.840802996716254,
+      "target_peak_acceleration": 51.56837009800239
+    },
+    {
+      "joint": "R4",
+      "name": "06_repeat_reference",
+      "family": "4",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": 0.2,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R4",
+        "amplitude": 0.05,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.15000000000000002,
+        0.25
+      ],
+      "target_peak_speed": 0.6279051952931658,
+      "target_peak_acceleration": 7.885298685522679
+    },
+    {
+      "joint": "R4",
+      "name": "06_repeat_fast",
+      "family": "4",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": 0.75,
+      "requires_completed": [
+        "04_speed_3"
+      ],
+      "wave": {
+        "joint": "R4",
+        "amplitude": 0.45359158781190173,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.29640841218809827,
+        1.2035915878119017
+      ],
+      "target_peak_speed": 5.696250290567395,
+      "target_peak_acceleration": 71.53410302275009
+    },
+    {
+      "joint": "R4",
+      "name": "07_holdout_chirp",
+      "family": "4",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": 0.77,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R4",
+        "amplitude": 0.5329999999999999,
+        "f0": 0.35,
+        "f1": 1.446727390769668,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.7,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.23700011062324755,
+        1.3029999998920536
+      ],
+      "target_peak_speed": 4.3798234980841455,
+      "target_peak_acceleration": 36.51028992508132
+    },
+    {
+      "joint": "R4",
+      "name": "07_holdout_fast",
+      "family": "4",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": 0.73,
+      "requires_completed": [
+        "04_speed_3"
+      ],
+      "wave": {
+        "joint": "R4",
+        "amplitude": 0.38365455885411953,
+        "f0": 2.27,
+        "f1": 2.27,
+        "duration": 20.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 1.5707963267948966,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.3463454600784739,
+        1.1136544831237476
+      ],
+      "target_peak_speed": 5.467361933952796,
+      "target_peak_acceleration": 77.91398838558116
+    },
+    {
+      "joint": "R4",
+      "name": "07_holdout_multisine",
+      "family": "4",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": 0.76,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R4",
+        "amplitude": 0.36998843241127677,
+        "f0": 1.5,
+        "f1": 1.5,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 1.1,
+        "harmonics": [
+          1.0,
+          0.2,
+          0.1
+        ]
+      },
+      "target_range_rad": [
+        0.46423334439173036,
+        1.0557646098410691
+      ],
+      "target_peak_speed": 4.554740443375948,
+      "target_peak_acceleration": 55.771014462232536
+    },
+    {
+      "joint": "R5",
+      "name": "01_reference",
+      "family": "5",
+      "group": 1,
+      "role": "fit",
+      "center_rad": -0.1,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R5",
+        "amplitude": 0.05,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.15000000000000002,
+        -0.05
+      ],
+      "target_peak_speed": 0.6279051952931658,
+      "target_peak_acceleration": 7.885298685523234
+    },
+    {
+      "joint": "R5",
+      "name": "02_workpoint_1",
+      "family": "5",
+      "group": 2,
+      "role": "fit",
+      "center_rad": -0.6499999999999999,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R5",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.6749999999999999,
+        -0.6249999999999999
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230350983
+    },
+    {
+      "joint": "R5",
+      "name": "02_workpoint_2",
+      "family": "5",
+      "group": 2,
+      "role": "fit",
+      "center_rad": -0.37999999999999995,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R5",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.40499999999999997,
+        -0.3549999999999999
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230295472
+    },
+    {
+      "joint": "R5",
+      "name": "02_workpoint_3",
+      "family": "5",
+      "group": 2,
+      "role": "fit",
+      "center_rad": -0.11000000000000001,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R5",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.135,
+        -0.08500000000000002
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230295472
+    },
+    {
+      "joint": "R5",
+      "name": "03_range_chirp",
+      "family": "5",
+      "group": 3,
+      "role": "fit",
+      "center_rad": -0.38,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R5",
+        "amplitude": 0.33999999999999997,
+        "f0": 0.2,
+        "f1": 0.8,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.7199998546046609,
+        -0.040000000000000036
+      ],
+      "target_peak_speed": 1.5329177368158309,
+      "target_peak_acceleration": 7.259561731162156
+    },
+    {
+      "joint": "R5",
+      "name": "04_speed_1",
+      "family": "5",
+      "group": 4,
+      "role": "fit",
+      "center_rad": -0.38,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R5",
+        "amplitude": 0.09748240264378588,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.4774824026437859,
+        -0.2825175973562141
+      ],
+      "target_peak_speed": 1.2241941413938695,
+      "target_peak_acceleration": 15.373557228573475
+    },
+    {
+      "joint": "R5",
+      "name": "04_speed_2",
+      "family": "5",
+      "group": 4,
+      "role": "fit",
+      "center_rad": -0.38,
+      "requires_completed": [
+        "04_speed_1"
+      ],
+      "wave": {
+        "joint": "R5",
+        "amplitude": 0.18103874776703094,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.5610387477670309,
+        -0.19896125223296907
+      ],
+      "target_peak_speed": 2.273503405445759,
+      "target_peak_acceleration": 28.55089199592209
+    },
+    {
+      "joint": "R5",
+      "name": "04_speed_3",
+      "family": "5",
+      "group": 4,
+      "role": "fit",
+      "center_rad": -0.38,
+      "requires_completed": [
+        "04_speed_2"
+      ],
+      "wave": {
+        "joint": "R5",
+        "amplitude": 0.2785211504108169,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.6585211504108168,
+        -0.10147884958918313
+      ],
+      "target_peak_speed": 3.497697546839623,
+      "target_peak_acceleration": 43.92444922449556
+    },
+    {
+      "joint": "R5",
+      "name": "05_frequency_1",
+      "family": "5",
+      "group": 5,
+      "role": "fit",
+      "center_rad": -0.38,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R5",
+        "amplitude": 0.24064227395494575,
+        "f0": 1.6666666666666667,
+        "f1": 1.6666666666666667,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.6206422739549458,
+        -0.13935772604505425
+      ],
+      "target_peak_speed": 2.5188487039827456,
+      "target_peak_acceleration": 26.478247803960464
+    },
+    {
+      "joint": "R5",
+      "name": "05_frequency_2",
+      "family": "5",
+      "group": 5,
+      "role": "fit",
+      "center_rad": -0.38,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R5",
+        "amplitude": 0.13369015219719207,
+        "f0": 3.0,
+        "f1": 3.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.513690152197192,
+        -0.24630984780280793
+      ],
+      "target_peak_speed": 2.5162709461147736,
+      "target_peak_acceleration": 47.36040291825116
+    },
+    {
+      "joint": "R5",
+      "name": "05_frequency_3",
+      "family": "5",
+      "group": 5,
+      "role": "fit",
+      "center_rad": -0.38,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R5",
+        "amplitude": 0.10026761414789406,
+        "f0": 4.0,
+        "f1": 4.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.48006975891533127,
+        -0.2799302410846687
+      ],
+      "target_peak_speed": 2.5133728605868377,
+      "target_peak_acceleration": 62.87880787120892
+    },
+    {
+      "joint": "R5",
+      "name": "05_multisine",
+      "family": "5",
+      "group": 5,
+      "role": "fit",
+      "center_rad": -0.38,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R5",
+        "amplitude": 0.2785211504108169,
+        "f0": 1.3,
+        "f1": 1.3,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0,
+          0.2,
+          0.1
+        ]
+      },
+      "target_range_rad": [
+        -0.6026518706733854,
+        -0.1573481293266143
+      ],
+      "target_peak_speed": 2.9724228927205054,
+      "target_peak_acceleration": 31.664788656668996
+    },
+    {
+      "joint": "R5",
+      "name": "06_repeat_reference",
+      "family": "5",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": -0.1,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R5",
+        "amplitude": 0.05,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.15000000000000002,
+        -0.05
+      ],
+      "target_peak_speed": 0.6279051952931658,
+      "target_peak_acceleration": 7.885298685523234
+    },
+    {
+      "joint": "R5",
+      "name": "06_repeat_fast",
+      "family": "5",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": -0.38,
+      "requires_completed": [
+        "04_speed_3"
+      ],
+      "wave": {
+        "joint": "R5",
+        "amplitude": 0.2785211504108169,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.6585211504108168,
+        -0.10147884958918313
+      ],
+      "target_peak_speed": 3.497697546839623,
+      "target_peak_acceleration": 43.92444922449556
+    },
+    {
+      "joint": "R5",
+      "name": "07_holdout_chirp",
+      "family": "5",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": -0.36,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R5",
+        "amplitude": 0.27879999999999994,
+        "f0": 0.35,
+        "f1": 1.6982996976269324,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.7,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.6387999508858886,
+        -0.08120000353425982
+      ],
+      "target_peak_speed": 2.6807231353852434,
+      "target_peak_acceleration": 25.899307271702863
+    },
+    {
+      "joint": "R5",
+      "name": "07_holdout_fast",
+      "family": "5",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": -0.4,
+      "requires_completed": [
+        "04_speed_3"
+      ],
+      "wave": {
+        "joint": "R5",
+        "amplitude": 0.23557736069989796,
+        "f0": 2.27,
+        "f1": 2.27,
+        "duration": 20.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 1.5707963267948966,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.6355773490746213,
+        -0.16442268580120767
+      ],
+      "target_peak_speed": 3.357152064707852,
+      "target_peak_acceleration": 47.84192269289944
+    },
+    {
+      "joint": "R5",
+      "name": "07_holdout_multisine",
+      "family": "5",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": -0.37,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R5",
+        "amplitude": 0.22718587955078398,
+        "f0": 1.5,
+        "f1": 1.5,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 1.1,
+        "harmonics": [
+          1.0,
+          0.2,
+          0.1
+        ]
+      },
+      "target_range_rad": [
+        -0.5516111043208674,
+        -0.1883901518519751
+      ],
+      "target_peak_speed": 2.7967704476869857,
+      "target_peak_acceleration": 34.245359757512084
+    },
+    {
+      "joint": "R6",
+      "name": "01_reference",
+      "family": "6",
+      "group": 1,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R6",
+        "amplitude": 0.05,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.05,
+        0.05
+      ],
+      "target_peak_speed": 0.6279051952931657,
+      "target_peak_acceleration": 7.885298685522956
+    },
+    {
+      "joint": "R6",
+      "name": "02_workpoint_1",
+      "family": "6",
+      "group": 2,
+      "role": "fit",
+      "center_rad": -0.21000000000000002,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R6",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.23500000000000001,
+        -0.18500000000000003
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230295472
+    },
+    {
+      "joint": "R6",
+      "name": "02_workpoint_2",
+      "family": "6",
+      "group": 2,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R6",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.025,
+        0.025
+      ],
+      "target_peak_speed": 0.07853658655910738,
+      "target_peak_acceleration": 0.24866009230292002
+    },
+    {
+      "joint": "R6",
+      "name": "02_workpoint_3",
+      "family": "6",
+      "group": 2,
+      "role": "fit",
+      "center_rad": 0.21000000000000002,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R6",
+        "amplitude": 0.025,
+        "f0": 0.5,
+        "f1": 0.5,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        0.18500000000000003,
+        0.23500000000000001
+      ],
+      "target_peak_speed": 0.07853658655910811,
+      "target_peak_acceleration": 0.24866009230295472
+    },
+    {
+      "joint": "R6",
+      "name": "03_range_chirp",
+      "family": "6",
+      "group": 3,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R6",
+        "amplitude": 0.28,
+        "f0": 0.2,
+        "f1": 0.8,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.2799998802626619,
+        0.28
+      ],
+      "target_peak_speed": 1.2624028420836253,
+      "target_peak_acceleration": 5.978462602134194
+    },
+    {
+      "joint": "R6",
+      "name": "04_speed_1",
+      "family": "6",
+      "group": 4,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R6",
+        "amplitude": 0.08819999999999999,
+        "f0": 3.789403406949889,
+        "f1": 3.789403406949889,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.08819920715742012,
+        0.08819999998998176
+      ],
+      "target_peak_speed": 2.0950419770644757,
+      "target_peak_acceleration": 49.78072830605099
+    },
+    {
+      "joint": "R6",
+      "name": "04_speed_2",
+      "family": "6",
+      "group": 4,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [
+        "04_speed_1"
+      ],
+      "wave": {
+        "joint": "R6",
+        "amplitude": 0.1638,
+        "f0": 3.789403406949889,
+        "f1": 3.789403406949889,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.16379852757806596,
+        0.16379999998139474
+      ],
+      "target_peak_speed": 3.8907922431197406,
+      "target_peak_acceleration": 92.44992399695228
+    },
+    {
+      "joint": "R6",
+      "name": "04_speed_3",
+      "family": "6",
+      "group": 4,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [
+        "04_speed_2"
+      ],
+      "wave": {
+        "joint": "R6",
+        "amplitude": 0.252,
+        "f0": 3.789403406949889,
+        "f1": 3.789403406949889,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.2519977347354861,
+        0.2519999999713765
+      ],
+      "target_peak_speed": 5.985834220184217,
+      "target_peak_acceleration": 142.23065230300284
+    },
+    {
+      "joint": "R6",
+      "name": "05_frequency_1",
+      "family": "6",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R6",
+        "amplitude": 0.25200000000000006,
+        "f0": 1.6666666666666667,
+        "f1": 1.6666666666666667,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.25200000000000006,
+        0.25200000000000006
+      ],
+      "target_peak_speed": 2.6377321946454577,
+      "target_peak_acceleration": 27.727956260284458
+    },
+    {
+      "joint": "R6",
+      "name": "05_frequency_2",
+      "family": "6",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R6",
+        "amplitude": 0.2291831180523293,
+        "f0": 3.0,
+        "f1": 3.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.2291831180523293,
+        0.2291831180523293
+      ],
+      "target_peak_speed": 4.313607336196751,
+      "target_peak_acceleration": 81.18926214557342
+    },
+    {
+      "joint": "R6",
+      "name": "05_frequency_3",
+      "family": "6",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R6",
+        "amplitude": 0.17188733853924698,
+        "f0": 4.0,
+        "f1": 4.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.17154815814056792,
+        0.17154815814056795
+      ],
+      "target_peak_speed": 4.308639189577433,
+      "target_peak_acceleration": 107.79224206492854
+    },
+    {
+      "joint": "R6",
+      "name": "05_multisine",
+      "family": "6",
+      "group": 5,
+      "role": "fit",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R6",
+        "amplitude": 0.23800000000000002,
+        "f0": 1.3,
+        "f1": 1.3,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0,
+          0.2,
+          0.1
+        ]
+      },
+      "target_range_rad": [
+        -0.19025896289062474,
+        0.19025896289062502
+      ],
+      "target_peak_speed": 2.5399746030921393,
+      "target_peak_acceleration": 27.0579799385831
+    },
+    {
+      "joint": "R6",
+      "name": "06_repeat_reference",
+      "family": "6",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": 0.0,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R6",
+        "amplitude": 0.05,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.05,
+        0.05
+      ],
+      "target_peak_speed": 0.6279051952931657,
+      "target_peak_acceleration": 7.885298685522956
+    },
+    {
+      "joint": "R6",
+      "name": "06_repeat_fast",
+      "family": "6",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": 0.0,
+      "requires_completed": [
+        "04_speed_3"
+      ],
+      "wave": {
+        "joint": "R6",
+        "amplitude": 0.252,
+        "f0": 3.789403406949889,
+        "f1": 3.789403406949889,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.2519977347354861,
+        0.2519999999713765
+      ],
+      "target_peak_speed": 5.985834220184217,
+      "target_peak_acceleration": 142.23065230300284
+    },
+    {
+      "joint": "R6",
+      "name": "07_holdout_chirp",
+      "family": "6",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": 0.02,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R6",
+        "amplitude": 0.2296,
+        "f0": 0.35,
+        "f1": 2.7,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.7,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.2095998783257544,
+        0.24959999305564234
+      ],
+      "target_peak_speed": 3.464124547291391,
+      "target_peak_acceleration": 52.73261466701873
+    },
+    {
+      "joint": "R6",
+      "name": "07_holdout_fast",
+      "family": "6",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": -0.02,
+      "requires_completed": [
+        "04_speed_3"
+      ],
+      "wave": {
+        "joint": "R6",
+        "amplitude": 0.22918311805232927,
+        "f0": 4.0,
+        "f1": 4.0,
+        "duration": 20.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 1.5707963267948966,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "target_range_rad": [
+        -0.24918311805232926,
+        0.20918311805232928
+      ],
+      "target_peak_speed": 5.733516099137046,
+      "target_peak_acceleration": 144.06503915647656
+    },
+    {
+      "joint": "R6",
+      "name": "07_holdout_multisine",
+      "family": "6",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": 0.01,
+      "requires_completed": [],
+      "wave": {
+        "joint": "R6",
+        "amplitude": 0.22400000000000003,
+        "f0": 1.5,
+        "f1": 1.5,
+        "duration": 24.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 1.1,
+        "harmonics": [
+          1.0,
+          0.2,
+          0.1
+        ]
+      },
+      "target_range_rad": [
+        -0.1690643302669728,
+        0.18906309170972946
+      ],
+      "target_peak_speed": 2.757550696023098,
+      "target_peak_acceleration": 33.76512924504971
+    }
+  ],
+  "limitations": [
+    "No known-load equipment: output torque envelope is not calibrated.",
+    "Actual measured speed/angle coverage and independent replay must be checked after collection.",
+    "V8 loaded walking/turning/stopping/slope validation remains a separate required stage."
+  ],
+  "nominal_seconds_per_joint": {
+    "L1": 563.0,
+    "L2": 563.0,
+    "L3": 563.0,
+    "L4": 563.0,
+    "L5": 563.0,
+    "L6": 563.0,
+    "R1": 563.0,
+    "R2": 563.0,
+    "R3": 563.0,
+    "R4": 563.0,
+    "R5": 563.0,
+    "R6": 563.0
+  }
+}

@@ -1,0 +1,37 @@
+W1196 V1 MuJoCo XML 回放
+
+从本仓库启动（默认选取本地 *_v1_seed42 运行中最新编号的 checkpoint）：
+  bash tools/w1196_v1/view_mujoco.sh
+指定策略/速度：
+  bash tools/w1196_v1/view_mujoco.sh --checkpoint /path/to/model_47200.pt --vx 0.2
+无窗口评估：
+导出对应 TorchScript actor：额外加 --export；文件写入该 run 的 exported/model_编号/policy.pt。
+
+窗口按键：W/S 前后速度，A/D 左右速度，Q/E 转向，X 清零命令，R 重置，P 暂停。
+前后限制 [-0.3,0.5] m/s，横向 ±0.3 m/s，转向 ±0.2 rad/s。
+转向 ±0.2 是部署配置上限；V1实际训练的转向命令采样范围是 ±0.1 rad/s。
+若达到训练中的跌倒阈值（base <0.2m 或倾角 >0.8rad），窗口暂停并显示 FALL，可按 R 重置。
+
+模型：source/unitree_rl_lab/unitree_rl_lab/assets/robots/w1196/w1196_scene.xml
+该 XML 包含 w1196.xml 和 meshes，保持原始资产内容；运行器只在内存里设置训练对应的参数。
+配置读取自该 checkpoint 所在 run 的 params/env.yaml、agent.yaml 和 deploy.yaml。
+关节依据名称与 joint_ids_map 映射，12 个策略关节为 R1,L1,R2,L2,...,R6,L6。
+Actor 225 维：角速度、重力、命令、关节相对位置、关节速度、上一动作；每项单独堆叠5帧，旧帧在前。
+初次填满历史、回合重置、环形缓冲顺序已经与 IsaacLab CircularBuffer 做数值对照。
+物理 dt=0.005s，策略 dt=0.02s，动作目标=默认姿态+0.25*action；本次训练未启用动作裁剪。
+腿部1–5：Kp300/Kd5/26Nm，踝滚转6：Kp50/Kd1/5.8Nm，均来自同事W1196名义配置。
+转子惯量、关节摩擦同样读取训练配置；native affine servo + implicitfast 实现 MuJoCo PD。
+没有加入同事的延迟或转矩-转速模型，因为本次训练使用 Unitree 默认 ImplicitActuator。
+
+边界：MuJoCo 与 PhysX 的驱动、接触求解不完全相同。PhysX 的6/29rad/s硬速度约束在此只统计超限比例，
+不通过改写qvel伪造硬限制。报告中的 joint_speed_exceedance_fraction 是按控制帧采样的关节超限比例。
+回放使用名义质量、XML默认地面摩擦和无噪声观测，未重现训练随机化。原模型只有脚部碰撞体。
+MuJoCo 中能够行走是跨引擎回放证据，不能据此称为实机验收。
+
+环境：biped + MuJoCo 3.13.0。3.14及以后版本要求 websockets>=13，而 Isaac Sim 5.1 固定12.0，
+因此固定兼容版本，保留原有245个包的版本。安装记录及官方PyPI wheel SHA256在
+../.codex_tmp/w1196_sim2sim_20261104/install_provenance.json。
+重装附加包：python -m pip install -r tools/w1196_v1/mujoco_requirements.txt
+
+官方接口说明：https://mujoco.readthedocs.io/en/stable/python.html
+官方发布包：https://pypi.org/project/mujoco/3.13.0/

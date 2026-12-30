@@ -1,0 +1,38 @@
+{
+  "parameters_sha256": "f11997013e1637b77ccf5d082be33fcea7ae5b92cf3004d08353c577ebe08419",
+  "validation_sha256": "4cadd8741e710c4fd72d4a5de35910cf480f1f38cc020ade272bba1b1412ba17",
+  "selection_sha256": "d2ecbb379bbd0d1c2501c3a8f8e60c450fdeddc2c6d13001f78c575df06bc3c6",
+  "refitted_joints": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+  ],
+  "r1_selection": {
+    "rule": "Lowest frequency CV error on fitting records; prefer bound 3 within a 2 percent tie",
+    "cv3_deg": 2.7591904762119057,
+    "cv6_deg": 3.166430093211078,
+    "weighted_cv_sha256": "9a964045239b0813b8ba84400207fdf5e8a52272a1c7e20fa789ada489167279",
+    "latest_two_2hz_share": 0.7,
+    "low_motion_window_multiplier": 4.0,
+    "second_repeat_retained_prefix_seconds": 16.5,
+    "all_other_valid_fitting_records_retained": true
+  },
+  "holdout_used_for_parameter_selection": false,
+  "walking_hardware_acceptance": false,
+  "limitations": [
+    "Fixed-base fitting cannot identify arbitrary support forces or body motion.",
+    "Low-motion windows are relatively quieter; they are not fully fixed-base measurements.",
+    "Dyno supports the plateau anchor; high-speed falloff and ratio efficiency remain assumptions.",
+    "Identification validation does not establish real walking acceptance."
+  ],
+  "loaded_checkpoint": null
+}

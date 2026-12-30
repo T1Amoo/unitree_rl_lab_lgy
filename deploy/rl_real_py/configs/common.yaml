@@ -1,0 +1,92 @@
+tasks:
+  walk:
+    enabled: true
+    path: deploy/policies/w1196_walk_v8_flat_49500
+  crouch:
+    enabled: false
+    path: deploy/policies/w1196_crouch
+  rise:
+    enabled: false
+    path: deploy/policies/w1196_rise
+forward_heading_hold:
+  enabled: true
+  policy: w1196_v17_64500
+  onnx_sha256: 766620afee360f44f0893a6486ac161d5be8e923e6ec09fa5f7da81d5f06ad2b
+  gain: 0.5
+  max_rate_rad_s: 0.20
+  deadband_deg: 1.0
+  min_forward_m_s: 0.05
+forward_start_phase:
+  policy: w1196_v8_flat_stand_pose_76600
+  onnx_sha256: d5b4eb0ba150d03894c6c46f4ae9f97cf8cac6e0bee29871228b397e295a1273
+  phase_s: 0.4
+stand_walk_command_ramp_s: 0.5
+stand_walk_stop_bridge:
+  walk_policy: w1196_v14_marching_42000
+  stand_policy: w1196_v15_recovery_6500
+  walk_onnx_sha256: 64275880c64a3a07b60c6e2a384e98710e2cb830025919ca5d1c78edceb597c8
+  stand_onnx_sha256: 195a6e34bd1627ce22302c4f92fd5dde89b2bcc10cb26b257f5ad672263a21cf
+  residual_limit_deg: 2.0
+  hold_s: 0.5
+  release_s: 0.8
+publish_rate: 200
+joint_index_in_real:
+- L1
+- L2
+- L3
+- L4
+- L5
+- L6
+- R1
+- R2
+- R3
+- R4
+- R5
+- R6
+deadzone: 0.12
+ctrl_timeout: 0.4
+keyboard:
+  step: 0.05
+gamepad_buttons:
+  a: 0
+  b: 1
+  x: 2
+  y: 3
+  lb: 9
+  rb: 10
+  back: 4
+  start: 6
+multi_task:
+  handover_time: 0.2
+  stop_blend_time: 0.5
+  return_max_speed: 0.15
+inference_backend: onnx
+controller: walk_only
+walk_validation:
+  feedback_timeout: 0.2
+  max_joint_age: 0.040   # s, oldest armcontrol decode through consumption by controller
+  max_joint_skew: 0.020  # s, newest minus oldest decode in the same 12-joint snapshot
+  max_start_joint_error: 0.25
+  max_start_tilt: 0.35
+topics:
+  joint_state: /left_joint_states
+  imu: /imu
+  command: /dog_joint_pos
+  gamepad: /gamepad
+  motor_warn: /motor_warn
+  motor_health: /sysid_motor_health
+hardware:
+  transport: SERIAL
+  left_device: "UNCONFIGURED_LEFT_DEVICE"
+  right_device: "UNCONFIGURED_RIGHT_DEVICE"
+  left_can: "UNCONFIGURED_LEFT_CAN"
+  right_can: "UNCONFIGURED_RIGHT_CAN"
+  imu_port: "UNCONFIGURED_IMU_PORT"
+  imu_baud: 115200
+  imu_to_body_wxyz:
+  - 0.0
+  - 1.0
+  - 0.0
+  - 0.0
+  joint_command_space: model_joint
+record_policy_csv: false

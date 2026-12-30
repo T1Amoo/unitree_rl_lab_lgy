@@ -1,0 +1,217 @@
+{
+  "task": "Unitree-W1196-Velocity-V10-PACE-DC",
+  "experiment_version": "v10",
+  "initialization": "random",
+  "loaded_checkpoint": null,
+  "optimizer_state_entries_at_start": 0,
+  "initial_iteration": 0,
+  "seed": 42,
+  "num_envs": 2048,
+  "target_iterations": 80001,
+  "parameters_sha256": "f11997013e1637b77ccf5d082be33fcea7ae5b92cf3004d08353c577ebe08419",
+  "v2_v4_rewards_commands_curriculum_terminations_gait_unchanged": false,
+  "other_events_actions_observations_unchanged_except_paired_encoder_bias": false,
+  "v2_v4_ppo_unchanged": true,
+  "encoder_zero_bias": true,
+  "pace_internal_encoder_bias": false,
+  "randomization_profile": "colleague",
+  "symmetry": {
+    "mode": "full",
+    "data_augmentation": true,
+    "mirror_loss": true,
+    "mirror_loss_coeff": 1.0,
+    "environment_rewards_changed": true
+  },
+  "pd_and_numeric_effort_velocity_limits_unchanged": true,
+  "actuator_class": "pace_sim2real.utils.pace_actuator.PaceDCMotor",
+  "is_implicit_model": false,
+  "official_actuator_sha256": "94fd3b6bc0f325c5c3ccb506a8803d6b1e739693225ea75f9d53543fdba29678",
+  "changed": [
+    "flat terrain only",
+    "random actor critic and fresh optimizer",
+    "fixed 0.5 second gait, high-speed stance duty 0.40 and 20 percent flight",
+    "balanced low/middle/high forward speeds up to 0.6",
+    "periodic force and foot velocity composition; relax pitch/vertical motion and remove fore-aft foot separation cost",
+    "foot heading and crossing costs; phase clearance target; initial policy std 0.3"
+  ],
+  "command_delay_randomization": {
+    "mode": "fitted_plus_extra",
+    "extra_delay_steps": [
+      0,
+      4
+    ],
+    "distribution": "discrete_uniform",
+    "shared_across_joints": false,
+    "resample": "episode_reset",
+    "physics_dt": 0.005,
+    "hardware_adds_delay": false,
+    "independent_groups": true,
+    "groups": {
+      "legs": [
+        "joint_L1",
+        "joint_L2",
+        "joint_L3",
+        "joint_L4",
+        "joint_L5",
+        "joint_R1",
+        "joint_R2",
+        "joint_R3",
+        "joint_R4",
+        "joint_R5"
+      ],
+      "ankle_roll": [
+        "joint_L6",
+        "joint_R6"
+      ]
+    }
+  },
+  "encoder_zero_bias_randomization": {
+    "joints": [
+      "joint_L5",
+      "joint_R5"
+    ],
+    "range_rad": [
+      -0.05,
+      0.05
+    ],
+    "distribution": "uniform",
+    "independent_per_joint": true,
+    "resample": "episode_reset",
+    "observation": "q_physical_plus_bias",
+    "target": "q_encoder_minus_bias",
+    "critic": "physical_unbiased",
+    "pace_internal_encoder_bias": 0.0,
+    "hardware_adds_bias": false
+  },
+  "reference_experiment": "V9 fixed gait and V8 frozen actuators/randomization/symmetry",
+  "parameter_validation_chain": {
+    "parameters_sha256": "f11997013e1637b77ccf5d082be33fcea7ae5b92cf3004d08353c577ebe08419",
+    "validation_sha256": "4cadd8741e710c4fd72d4a5de35910cf480f1f38cc020ade272bba1b1412ba17",
+    "selection_sha256": "d2ecbb379bbd0d1c2501c3a8f8e60c450fdeddc2c6d13001f78c575df06bc3c6",
+    "refitted_joints": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "L6",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "r1_selection": {
+      "rule": "Lowest frequency CV error on fitting records; prefer bound 3 within a 2 percent tie",
+      "cv3_deg": 2.7591904762119057,
+      "cv6_deg": 3.166430093211078,
+      "weighted_cv_sha256": "9a964045239b0813b8ba84400207fdf5e8a52272a1c7e20fa789ada489167279",
+      "latest_two_2hz_share": 0.7,
+      "low_motion_window_multiplier": 4.0,
+      "second_repeat_retained_prefix_seconds": 16.5,
+      "all_other_valid_fitting_records_retained": true
+    },
+    "holdout_used_for_parameter_selection": false,
+    "walking_hardware_acceptance": false,
+    "limitations": [
+      "Fixed-base fitting cannot identify arbitrary support forces or body motion.",
+      "Low-motion windows are relatively quieter; they are not fully fixed-base measurements.",
+      "Dyno supports the plateau anchor; high-speed falloff and ratio efficiency remain assumptions.",
+      "Identification validation does not establish real walking acceptance."
+    ],
+    "loaded_checkpoint": null
+  },
+  "command_delay_and_dc_envelope_verified": true,
+  "reset_pose_seeding_verified": true,
+  "diagnostic_only": false,
+  "experiment_variant": "flat_speed06_running_scratch",
+  "rewards_terminations_unchanged": false,
+  "terminations_unchanged": true,
+  "v10_contract": {
+    "forward_max": 0.6,
+    "forward_range": [
+      -0.3,
+      0.6
+    ],
+    "from_scratch": true,
+    "fixed_command_range_from_first_iteration": true,
+    "speed_curriculum": false,
+    "full_gait_period_s": 0.5,
+    "same_leg_cycle_hz": 2.0,
+    "alternating_steps_per_second": 4.0,
+    "stance_ratio": 0.4,
+    "stance_seconds": 0.2,
+    "swing_seconds": 0.3,
+    "ideal_step_length_at_target_m": 0.15,
+    "command_slew_limits": [
+      0.5,
+      0.5,
+      1.5
+    ],
+    "mode_probabilities": {
+      "forward": 0.3,
+      "zero": 0.1,
+      "backward": 0.1,
+      "left": 0.1,
+      "right": 0.1,
+      "turn_left": 0.1,
+      "turn_right": 0.1,
+      "mixed": 0.1
+    },
+    "forward_mode_range": [
+      0.1,
+      0.6
+    ],
+    "cycle_statistics_steps": 25,
+    "policy_hz": 50,
+    "rewards_actuators_randomization_symmetry_unchanged": false,
+    "zero_command_behavior": "V8 phase-driven stepping retained",
+    "quality_gate_stops_training": false,
+    "version": "v10",
+    "variant": "running_periodic_scratch",
+    "actuators_randomization_symmetry_observations_terminations_unchanged": true,
+    "forward_speed_bins": [
+      [
+        0.1,
+        0.3
+      ],
+      [
+        0.3,
+        0.5
+      ],
+      [
+        0.5,
+        0.6
+      ]
+    ],
+    "forward_bins_equal_probability": true,
+    "flight_phase": true,
+    "metrics_bins": [
+      "forward_0.1_0.3",
+      "forward_0.3_0.5",
+      "forward_0.5_0.6",
+      "zero",
+      "backward",
+      "left",
+      "right",
+      "turn_left",
+      "turn_right",
+      "mixed"
+    ],
+    "high_speed_flight_fraction": 0.2,
+    "each_flight_interval_seconds": 0.05,
+    "duty_rule": "0.55 at <=0.3 m/s; interpolate to 0.40 at >=0.5 m/s",
+    "periodic_reward": "smooth swing force and stance foot velocity; soft contact schedule",
+    "periodic_reward_reference": "https://arxiv.org/abs/2011.01387",
+    "reference_adaptation": "sigmoid circular phase windows, not exact Von Mises distribution",
+    "velocity_frame": "yaw-only horizontal, angular world z",
+    "base_height_soft_band_m": [
+      0.43,
+      0.56
+    ],
+    "initial_policy_std": 0.3,
+    "initialization": "random",
+    "training_stop_policy": "run to configured iteration limit; metrics do not pause"
+  }
+}

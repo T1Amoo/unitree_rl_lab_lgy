@@ -1,0 +1,91 @@
+{
+  "joints": {
+    "L1": {
+      "effort_limit": 26.0,
+      "velocity_limit": 6.0,
+      "saturation_effort": 40.77625351993631,
+      "constant_torque_to_rad_s": 2.1742439156719358,
+      "previous_saturation_effort": 26.0
+    },
+    "L2": {
+      "effort_limit": 26.0,
+      "velocity_limit": 6.0,
+      "saturation_effort": 40.77625351993631,
+      "constant_torque_to_rad_s": 2.1742439156719358,
+      "previous_saturation_effort": 26.0
+    },
+    "L3": {
+      "effort_limit": 26.0,
+      "velocity_limit": 6.0,
+      "saturation_effort": 40.77625351993631,
+      "constant_torque_to_rad_s": 2.1742439156719358,
+      "previous_saturation_effort": 26.0
+    },
+    "L4": {
+      "effort_limit": 26.0,
+      "velocity_limit": 6.0,
+      "saturation_effort": 40.77625351993631,
+      "constant_torque_to_rad_s": 2.1742439156719358,
+      "previous_saturation_effort": 26.0
+    },
+    "L5": {
+      "effort_limit": 26.0,
+      "velocity_limit": 6.0,
+      "saturation_effort": 40.77625351993631,
+      "constant_torque_to_rad_s": 2.1742439156719358,
+      "previous_saturation_effort": 26.0
+    },
+    "L6": {
+      "effort_limit": 5.8,
+      "velocity_limit": 29.0,
+      "saturation_effort": 9.060728273797757,
+      "constant_torque_to_rad_s": 10.436370795225292,
+      "previous_saturation_effort": 5.8
+    },
+    "R1": {
+      "effort_limit": 26.0,
+      "velocity_limit": 6.0,
+      "saturation_effort": 40.77625351993631,
+      "constant_torque_to_rad_s": 2.1742439156719358,
+      "previous_saturation_effort": 26.0
+    },
+    "R2": {
+      "effort_limit": 26.0,
+      "velocity_limit": 6.0,
+      "saturation_effort": 40.77625351993631,
+      "constant_torque_to_rad_s": 2.1742439156719358,
+      "previous_saturation_effort": 26.0
+    },
+    "R3": {
+      "effort_limit": 26.0,
+      "velocity_limit": 6.0,
+      "saturation_effort": 40.77625351993631,
+      "constant_torque_to_rad_s": 2.1742439156719358,
+      "previous_saturation_effort": 26.0
+    },
+    "R4": {
+      "effort_limit": 26.0,
+      "velocity_limit": 6.0,
+      "saturation_effort": 40.77625351993631,
+      "constant_torque_to_rad_s": 2.1742439156719358,
+      "previous_saturation_effort": 26.0
+    },
+    "R5": {
+      "effort_limit": 26.0,
+      "velocity_limit": 6.0,
+      "saturation_effort": 40.77625351993631,
+      "constant_torque_to_rad_s": 2.1742439156719358,
+      "previous_saturation_effort": 26.0
+    },
+    "R6": {
+      "effort_limit": 5.8,
+      "velocity_limit": 29.0,
+      "saturation_effort": 9.060728273797757,
+      "constant_torque_to_rad_s": 10.436370795225292,
+      "previous_saturation_effort": 5.8
+    }
+  },
+  "official_pace_dc": true,
+  "pd_and_output_limits_unchanged": true,
+  "full_envelope_measured": false
+}

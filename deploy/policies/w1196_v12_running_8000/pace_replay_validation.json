@@ -1,0 +1,3948 @@
+{
+  "parameters_sha256": "f11997013e1637b77ccf5d082be33fcea7ae5b92cf3004d08353c577ebe08419",
+  "baseline_parameters_sha256": "dd5d55e2f6906a0a642b230275690d0f6620a9220d62b8c5ef2659779dac2568",
+  "replay_complete": true,
+  "joint_order": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+  ],
+  "holdout_used_for_parameter_selection": false,
+  "source_manifests": {
+    "reports/w1196_v8_20261109/all12_dataset/manifest.json": "bfe954c3685bef7377e1af05158206c44916bc91b60eac368b8159cffe15d2a9",
+    "reports/w1196_v8_20261109/r1_weighted_dataset_visc6/manifest.json": "d6d0e72165ee99d3bdbdc21f16c2ef23d87740bedef4cdcab80b881ff028a685"
+  },
+  "candidate_envelope": {
+    "format": "w1196_v8_dyno_candidate_v1",
+    "groups": {
+      "large": {
+        "effort_limit": 26.0,
+        "velocity_limit": 6.0,
+        "saturation_effort": 40.77625351993631,
+        "constant_torque_to_rad_s": 2.1742439156719358,
+        "previous_saturation_effort": 26.0
+      },
+      "small": {
+        "effort_limit": 5.8,
+        "velocity_limit": 29.0,
+        "saturation_effort": 9.060728273797757,
+        "constant_torque_to_rad_s": 10.436370795225292,
+        "previous_saturation_effort": 5.8
+      }
+    },
+    "source_analysis_sha256": "779ad095e5763b82cdb103e2db02f477135a7e539e97efee6c5483c0a3756e39",
+    "source_points": [
+      {
+        "sequence": 106.0,
+        "bus_voltage_V": 47.88,
+        "bus_current_A": 3.229,
+        "bus_input_W": 155.1,
+        "rpm": 101.2,
+        "torque_Nm": 6.071,
+        "output_W": 64.31,
+        "efficiency_pct": 41.5,
+        "omega_rad_s": 10.59763921810957,
+        "VI_W": 154.60452,
+        "torque_omega_W": 64.3382676931432,
+        "file": "11111.xls",
+        "excel_row": 113,
+        "quality_flags": "",
+        "powered_comparison_candidate": true,
+        "current_small_model_positive_torque_cap_Nm": 3.680472156378086
+      },
+      {
+        "sequence": 104.0,
+        "bus_voltage_V": 47.88,
+        "bus_current_A": 3.131,
+        "bus_input_W": 150.6,
+        "rpm": 99.66,
+        "torque_Nm": 5.797,
+        "output_W": 60.5,
+        "efficiency_pct": 40.2,
+        "omega_rad_s": 10.436370795225292,
+        "VI_W": 149.91228,
+        "torque_omega_W": 60.49964149992101,
+        "file": "22222.xls",
+        "excel_row": 111,
+        "quality_flags": "",
+        "powered_comparison_candidate": true,
+        "current_small_model_positive_torque_cap_Nm": 3.712725840954942
+      },
+      {
+        "sequence": 104.0,
+        "bus_voltage_V": 47.88,
+        "bus_current_A": 3.132,
+        "bus_input_W": 150.7,
+        "rpm": 99.66,
+        "torque_Nm": 5.779,
+        "output_W": 60.3,
+        "efficiency_pct": 40.0,
+        "omega_rad_s": 10.436370795225292,
+        "VI_W": 149.96016,
+        "torque_omega_W": 60.31178682560696,
+        "file": "33333.xls",
+        "excel_row": 111,
+        "quality_flags": "",
+        "powered_comparison_candidate": true,
+        "current_small_model_positive_torque_cap_Nm": 3.712725840954942
+      }
+    ],
+    "reduction_ratio": 4.8,
+    "gearbox_efficiency_ratio_assumed": 1.0,
+    "full_envelope_measured": false,
+    "high_speed_falloff": "linear to unchanged 6/29 rad/s endpoints; unmeasured assumption",
+    "reverse_quadrant": "official DCMotor mirrored four-quadrant assumption; reverse dyno not measured",
+    "pd_unchanged": true,
+    "effort_caps_unchanged": true,
+    "speed_endpoints_unchanged": true,
+    "interpretation": "saturation_effort is the extrapolated DC line intercept, not the allowed peak output torque",
+    "selection_uses_robot_holdout": false
+  },
+  "runtime_envelopes": {
+    "L1": {
+      "saturation_effort": 40.77625351993631,
+      "old": {
+        "armature": 1.0165221283386927e-05,
+        "viscous_friction": 2.1165671348571777,
+        "static_dynamic_friction": 1.3426604270935059,
+        "command_delay_steps": 0,
+        "command_delay_seconds": 0.0,
+        "encoder_bias": 0.0
+      },
+      "new": {
+        "armature": 3.2380812626797706e-05,
+        "viscous_friction": 2.998851776123047,
+        "static_dynamic_friction": 1.4288800954818726,
+        "command_delay_steps": 0,
+        "command_delay_seconds": 0.0,
+        "encoder_bias": 0.0
+      }
+    },
+    "L2": {
+      "saturation_effort": 40.77625351993631,
+      "old": {
+        "armature": 0.10260962694883347,
+        "viscous_friction": 2.999999761581421,
+        "static_dynamic_friction": 1.4873450994491577,
+        "command_delay_steps": 0,
+        "command_delay_seconds": 0.0,
+        "encoder_bias": 0.0
+      },
+      "new": {
+        "armature": 0.10209112614393234,
+        "viscous_friction": 2.999997615814209,
+        "static_dynamic_friction": 1.4911744594573975,
+        "command_delay_steps": 0,
+        "command_delay_seconds": 0.0,
+        "encoder_bias": 0.0
+      }
+    },
+    "L3": {
+      "saturation_effort": 40.77625351993631,
+      "old": {
+        "armature": 0.06286761164665222,
+        "viscous_friction": 0.3713451623916626,
+        "static_dynamic_friction": 0.4289686679840088,
+        "command_delay_steps": 2,
+        "command_delay_seconds": 0.01,
+        "encoder_bias": 0.0
+      },
+      "new": {
+        "armature": 0.06285260617733002,
+        "viscous_friction": 0.37191423773765564,
+        "static_dynamic_friction": 0.4282907247543335,
+        "command_delay_steps": 2,
+        "command_delay_seconds": 0.01,
+        "encoder_bias": 0.0
+      }
+    },
+    "L4": {
+      "saturation_effort": 40.77625351993631,
+      "old": {
+        "armature": 0.021338270977139473,
+        "viscous_friction": 0.35036706924438477,
+        "static_dynamic_friction": 0.5195404291152954,
+        "command_delay_steps": 2,
+        "command_delay_seconds": 0.01,
+        "encoder_bias": 0.0
+      },
+      "new": {
+        "armature": 0.024204077199101448,
+        "viscous_friction": 0.6531363725662231,
+        "static_dynamic_friction": 0.3404873311519623,
+        "command_delay_steps": 2,
+        "command_delay_seconds": 0.01,
+        "encoder_bias": 0.0
+      }
+    },
+    "L5": {
+      "saturation_effort": 40.77625351993631,
+      "old": {
+        "armature": 0.0701034665107727,
+        "viscous_friction": 0.6671364903450012,
+        "static_dynamic_friction": 0.43201565742492676,
+        "command_delay_steps": 1,
+        "command_delay_seconds": 0.005,
+        "encoder_bias": 0.0
+      },
+      "new": {
+        "armature": 0.07010018825531006,
+        "viscous_friction": 0.6675374507904053,
+        "static_dynamic_friction": 0.4315016269683838,
+        "command_delay_steps": 1,
+        "command_delay_seconds": 0.005,
+        "encoder_bias": 0.0
+      }
+    },
+    "L6": {
+      "saturation_effort": 9.060728273797757,
+      "old": {
+        "armature": 0.00879592914134264,
+        "viscous_friction": 0.24824494123458862,
+        "static_dynamic_friction": 0.09749215096235275,
+        "command_delay_steps": 1,
+        "command_delay_seconds": 0.005,
+        "encoder_bias": 0.0
+      },
+      "new": {
+        "armature": 0.008796367794275284,
+        "viscous_friction": 0.24819406867027283,
+        "static_dynamic_friction": 0.0975019708275795,
+        "command_delay_steps": 1,
+        "command_delay_seconds": 0.005,
+        "encoder_bias": 0.0
+      }
+    },
+    "R1": {
+      "saturation_effort": 40.77625351993631,
+      "old": {
+        "armature": 0.018928585574030876,
+        "viscous_friction": 1.5359567403793335,
+        "static_dynamic_friction": 1.843462586402893,
+        "command_delay_steps": 0,
+        "command_delay_seconds": 0.0,
+        "encoder_bias": 0.0
+      },
+      "new": {
+        "armature": 8.536954555893317e-05,
+        "viscous_friction": 2.999199151992798,
+        "static_dynamic_friction": 1.9979443550109863,
+        "command_delay_steps": 0,
+        "command_delay_seconds": 0.0,
+        "encoder_bias": 0.0
+      }
+    },
+    "R2": {
+      "saturation_effort": 40.77625351993631,
+      "old": {
+        "armature": 0.17025139927864075,
+        "viscous_friction": 2.9999828338623047,
+        "static_dynamic_friction": 0.3408626616001129,
+        "command_delay_steps": 0,
+        "command_delay_seconds": 0.0,
+        "encoder_bias": 0.0
+      },
+      "new": {
+        "armature": 0.156133770942688,
+        "viscous_friction": 2.9999942779541016,
+        "static_dynamic_friction": 0.44686418771743774,
+        "command_delay_steps": 0,
+        "command_delay_seconds": 0.0,
+        "encoder_bias": 0.0
+      }
+    },
+    "R3": {
+      "saturation_effort": 40.77625351993631,
+      "old": {
+        "armature": 0.07169492542743683,
+        "viscous_friction": 0.6803657412528992,
+        "static_dynamic_friction": 0.4668314754962921,
+        "command_delay_steps": 1,
+        "command_delay_seconds": 0.005,
+        "encoder_bias": 0.0
+      },
+      "new": {
+        "armature": 0.07170260697603226,
+        "viscous_friction": 0.6807265281677246,
+        "static_dynamic_friction": 0.46649396419525146,
+        "command_delay_steps": 1,
+        "command_delay_seconds": 0.005,
+        "encoder_bias": 0.0
+      }
+    },
+    "R4": {
+      "saturation_effort": 40.77625351993631,
+      "old": {
+        "armature": 0.024153228849172592,
+        "viscous_friction": 8.032752703002188e-06,
+        "static_dynamic_friction": 0.22538910806179047,
+        "command_delay_steps": 2,
+        "command_delay_seconds": 0.01,
+        "encoder_bias": 0.0
+      },
+      "new": {
+        "armature": 0.04051651060581207,
+        "viscous_friction": 0.7441365718841553,
+        "static_dynamic_friction": 0.7318719625473022,
+        "command_delay_steps": 1,
+        "command_delay_seconds": 0.005,
+        "encoder_bias": 0.0
+      }
+    },
+    "R5": {
+      "saturation_effort": 40.77625351993631,
+      "old": {
+        "armature": 0.09871594607830048,
+        "viscous_friction": 2.0896687507629395,
+        "static_dynamic_friction": 0.46762678027153015,
+        "command_delay_steps": 0,
+        "command_delay_seconds": 0.0,
+        "encoder_bias": 0.0
+      },
+      "new": {
+        "armature": 0.09871594607830048,
+        "viscous_friction": 2.0896687507629395,
+        "static_dynamic_friction": 0.46762678027153015,
+        "command_delay_steps": 0,
+        "command_delay_seconds": 0.0,
+        "encoder_bias": 0.0
+      }
+    },
+    "R6": {
+      "saturation_effort": 9.060728273797757,
+      "old": {
+        "armature": 0.00922831054776907,
+        "viscous_friction": 0.2652384638786316,
+        "static_dynamic_friction": 0.1836538463830948,
+        "command_delay_steps": 1,
+        "command_delay_seconds": 0.005,
+        "encoder_bias": 0.0
+      },
+      "new": {
+        "armature": 0.009229651652276516,
+        "viscous_friction": 0.2652909755706787,
+        "static_dynamic_friction": 0.1836492121219635,
+        "command_delay_steps": 1,
+        "command_delay_seconds": 0.005,
+        "encoder_bias": 0.0
+      }
+    }
+  },
+  "records": [
+    {
+      "entry": {
+        "joint": "L1",
+        "origin": "previous",
+        "name": "previous_07_holdout_chirp",
+        "group": 7,
+        "contract_origin": "previous",
+        "original_origin": "previous",
+        "file": "L1/validation/previous_07_holdout_chirp.pt",
+        "sha256": "bb1be86e29fe179d4cfb4ef6febef76864d92be19eaaaa0524cd9caa281da24c",
+        "raw_sha256": "8b0313808edcaf463b384cea2ec4431542a951850166a1bd62cea7f41d61c29b",
+        "raw_recording": "L1/20261105_191950_baseline7_R2m90/07_holdout_chirp",
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.004732508212327957,
+      "new_rmse_rad": 0.005022694822400808,
+      "curve_prediction_difference_rmse_rad": 0.0011414685286581516,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": false,
+      "max_base_rotation_rad": 0.09223580232149856,
+      "max_base_gyro_rad_s": 0.36581403267161333
+    },
+    {
+      "entry": {
+        "joint": "L1",
+        "origin": "coverage",
+        "name": "07_holdout_chirp",
+        "group": 7,
+        "role": "holdout",
+        "file": "L1/validation/coverage_07_holdout_chirp.pt",
+        "sha256": "7f6897a4a6fd3a499831b3374330ad4d8f8f4298139d0bf35750fdb7a45490f7",
+        "raw_sha256": "d6840f1f7d7057b182a95c2ce5ddf19658a99387a1f6797319122009af9c5d31",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/L1/20261107_163514_coverage_v8_R2minus90_restart/07_holdout_chirp",
+        "manifest_sha256": "8ca8d6619ddf50df0f400a9b936bbfdb9d439dd3ecdf7fa956048e98792f8de9",
+        "samples": 5600,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 5600,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "d6840f1f7d7057b182a95c2ce5ddf19658a99387a1f6797319122009af9c5d31",
+          "joint_max_gap_s": 0.007206982001662254,
+          "command_max_gap_s": 0.006594985999981873,
+          "imu_max_gap_s": 0.012942188999659265,
+          "health_max_gap_s": 0.007823332998668775,
+          "max_base_rotation_rad": 0.05892741802801137,
+          "max_base_gyro_rad_s": 0.23653668530180322,
+          "fixed_base_accepted": true,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": false,
+          "admission": "fixed_base_screen",
+          "warnings": [],
+          "max_tracking_error_rad": 0.0850531832181258,
+          "active_joints": [
+            "L1"
+          ],
+          "active_joint": "L1",
+          "motor_max_mos_c": 46.0,
+          "motor_max_rotor_c": 39.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "L1",
+          "amplitude": 0.38949999999999996,
+          "f0": 0.35,
+          "f1": 1.2156250467224357,
+          "duration": 24.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 0.7,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.003245733678340912,
+      "new_rmse_rad": 0.005345378536731005,
+      "curve_prediction_difference_rmse_rad": 0.003768507856875658,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.05892741802801137,
+      "max_base_gyro_rad_s": 0.23653668530180322
+    },
+    {
+      "entry": {
+        "joint": "L1",
+        "origin": "coverage",
+        "name": "07_holdout_fast",
+        "group": 7,
+        "role": "holdout",
+        "file": "L1/validation/coverage_07_holdout_fast.pt",
+        "sha256": "e0331aafb046f9d241b0b66b507be410da58bdd8ed8d2c4e1b590ee3ce00904f",
+        "raw_sha256": "64ac329197132bc85e44a4734794e733c0b7248293b849f1319c9dd700a4ab64",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/L1/20261107_163514_coverage_v8_R2minus90_restart/07_holdout_fast",
+        "manifest_sha256": "e983464a247e03daa6473424850cda9e87b8f4e8f963d430d2839cdddc3b5e54",
+        "samples": 4800,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 4800,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "64ac329197132bc85e44a4734794e733c0b7248293b849f1319c9dd700a4ab64",
+          "joint_max_gap_s": 0.007752123001409927,
+          "command_max_gap_s": 0.006767094000679208,
+          "imu_max_gap_s": 0.013270817999000428,
+          "health_max_gap_s": 0.009030614999574027,
+          "max_base_rotation_rad": 0.29599266463310114,
+          "max_base_gyro_rad_s": 3.4293770278182545,
+          "fixed_base_accepted": false,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": true,
+          "admission": "exploratory_moving_base",
+          "warnings": [
+            "Base motion exceeds fixed-base screening thresholds; exploratory results may include support/body dynamics."
+          ],
+          "max_tracking_error_rad": 0.15286496909019712,
+          "active_joints": [
+            "L1"
+          ],
+          "active_joint": "L1",
+          "motor_max_mos_c": 46.0,
+          "motor_max_rotor_c": 43.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "L1",
+          "amplitude": 0.23557736069989796,
+          "f0": 2.27,
+          "f1": 2.27,
+          "duration": 20.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 1.5707963267948966,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.023802755400538445,
+      "new_rmse_rad": 0.016807442530989647,
+      "curve_prediction_difference_rmse_rad": 0.010087942704558372,
+      "old_saturation_fraction": 0.059375,
+      "new_saturation_fraction": 0.15229166666666666,
+      "fixed_base_accepted": false,
+      "max_base_rotation_rad": 0.29599266463310114,
+      "max_base_gyro_rad_s": 3.4293770278182545
+    },
+    {
+      "entry": {
+        "joint": "L1",
+        "origin": "coverage",
+        "name": "07_holdout_multisine",
+        "group": 7,
+        "role": "holdout",
+        "file": "L1/validation/coverage_07_holdout_multisine.pt",
+        "sha256": "f1d5ced4da75857b626aeb8794987026e733c3cb4d9ab4a0ec5dda2882e6af74",
+        "raw_sha256": "102e85828049d8d32ec36973b38d7c4c8501e6b36f0333959b9d4d05a35b21b4",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/L1/20261107_163514_coverage_v8_R2minus90_restart/07_holdout_multisine",
+        "manifest_sha256": "971d1ae2a5276a2b6af91b04891b97c54ef94891048cd84fd6f830ee3d1deef1",
+        "samples": 5600,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 5600,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "102e85828049d8d32ec36973b38d7c4c8501e6b36f0333959b9d4d05a35b21b4",
+          "joint_max_gap_s": 0.007575493000331335,
+          "command_max_gap_s": 0.006599635000384296,
+          "imu_max_gap_s": 0.013249489000372705,
+          "health_max_gap_s": 0.010625221000736929,
+          "max_base_rotation_rad": 0.1443407079506777,
+          "max_base_gyro_rad_s": 1.6422401410935514,
+          "fixed_base_accepted": false,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": true,
+          "admission": "exploratory_moving_base",
+          "warnings": [
+            "Base motion exceeds fixed-base screening thresholds; exploratory results may include support/body dynamics."
+          ],
+          "max_tracking_error_rad": 0.11029987300953864,
+          "active_joints": [
+            "L1"
+          ],
+          "active_joint": "L1",
+          "motor_max_mos_c": 46.0,
+          "motor_max_rotor_c": 41.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "L1",
+          "amplitude": 0.22718587955078398,
+          "f0": 1.5,
+          "f1": 1.5,
+          "duration": 24.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 1.1,
+          "harmonics": [
+            1.0,
+            0.2,
+            0.1
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.014161075465381145,
+      "new_rmse_rad": 0.012453792616724968,
+      "curve_prediction_difference_rmse_rad": 0.0042246063239872456,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": false,
+      "max_base_rotation_rad": 0.1443407079506777,
+      "max_base_gyro_rad_s": 1.6422401410935514
+    },
+    {
+      "entry": {
+        "joint": "L2",
+        "origin": "previous",
+        "name": "previous_07_holdout_chirp",
+        "group": 7,
+        "contract_origin": "previous",
+        "original_origin": "previous",
+        "file": "L2/validation/previous_07_holdout_chirp.pt",
+        "sha256": "39c26bf1de789d4d53b9ae3718eb16e5c49376cc4cf194d3119dec5b956fc867",
+        "raw_sha256": "86b1a2520588c0d7672d479fe5e9f171b4d8fd475a80d9a60333f5367c8bfa89",
+        "raw_recording": "L2/20261105_191009_baseline7_R2m90/07_holdout_chirp",
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.004865666851401329,
+      "new_rmse_rad": 0.0048651499673724174,
+      "curve_prediction_difference_rmse_rad": 1.9336981495143846e-05,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": false,
+      "max_base_rotation_rad": 0.03902585516362064,
+      "max_base_gyro_rad_s": 0.37214644517146567
+    },
+    {
+      "entry": {
+        "joint": "L2",
+        "origin": "coverage",
+        "name": "07_holdout_chirp",
+        "group": 7,
+        "role": "holdout",
+        "file": "L2/validation/coverage_07_holdout_chirp.pt",
+        "sha256": "b73153b781ac7d4c7e22fed019803ad726eeb0015134fc00509cfd1b892c876c",
+        "raw_sha256": "4db88c0a0ae3b7198cd5e7e2b8e3f24c9f347105fb674c5d8f2563d66bacc617",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/L2/20261107_173853_coverage_v8_table_R2minus90_guard_resume/07_holdout_chirp",
+        "manifest_sha256": "614117e317398036968cb8eec3cd9e42fc3a97bca8f826ddebabbaf9bfdaf498",
+        "samples": 5600,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 5600,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "4db88c0a0ae3b7198cd5e7e2b8e3f24c9f347105fb674c5d8f2563d66bacc617",
+          "joint_max_gap_s": 0.007695542999499594,
+          "command_max_gap_s": 0.006607408000490977,
+          "imu_max_gap_s": 0.0128091909991781,
+          "health_max_gap_s": 0.007958273999975063,
+          "max_base_rotation_rad": 0.028423891767269036,
+          "max_base_gyro_rad_s": 0.36148269926284576,
+          "fixed_base_accepted": false,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": true,
+          "admission": "exploratory_moving_base",
+          "warnings": [
+            "Base motion exceeds fixed-base screening thresholds; exploratory results may include support/body dynamics."
+          ],
+          "max_tracking_error_rad": 0.057005124083740824,
+          "active_joints": [
+            "L2"
+          ],
+          "active_joint": "L2",
+          "motor_max_mos_c": 46.0,
+          "motor_max_rotor_c": 37.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "L2",
+          "amplitude": 0.164,
+          "f0": 0.35,
+          "f1": 1.6497768491233056,
+          "duration": 24.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 0.7,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.004606642294675112,
+      "new_rmse_rad": 0.004617421422153711,
+      "curve_prediction_difference_rmse_rad": 1.6360860172426328e-05,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": false,
+      "max_base_rotation_rad": 0.028423891767269036,
+      "max_base_gyro_rad_s": 0.36148269926284576
+    },
+    {
+      "entry": {
+        "joint": "L2",
+        "origin": "coverage",
+        "name": "07_holdout_fast",
+        "group": 7,
+        "role": "holdout",
+        "file": "L2/validation/coverage_07_holdout_fast.pt",
+        "sha256": "b480101c33656a9a5be9776cd01492d445aa952542aa7667eaa26d6d6da1518b",
+        "raw_sha256": "69488f07d887257d071e05365bfb94df74f85fe275d0df8429a0e452de495ef9",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/L2/20261107_173853_coverage_v8_table_R2minus90_guard_resume/07_holdout_fast",
+        "manifest_sha256": "7acd66eb1b692de0adf17cc5d541f1de1b6d2d145e3fa2c378cb817057bb34a7",
+        "samples": 4800,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 4800,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "69488f07d887257d071e05365bfb94df74f85fe275d0df8429a0e452de495ef9",
+          "joint_max_gap_s": 0.008059072000833112,
+          "command_max_gap_s": 0.006704215000354452,
+          "imu_max_gap_s": 0.01271248700140859,
+          "health_max_gap_s": 0.008083988999715075,
+          "max_base_rotation_rad": 0.49916739700725127,
+          "max_base_gyro_rad_s": 0.8879482565224396,
+          "fixed_base_accepted": false,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": true,
+          "admission": "exploratory_moving_base",
+          "warnings": [
+            "Base motion exceeds fixed-base screening thresholds; exploratory results may include support/body dynamics."
+          ],
+          "max_tracking_error_rad": 0.10365826308877452,
+          "active_joints": [
+            "L2"
+          ],
+          "active_joint": "L2",
+          "motor_max_mos_c": 47.0,
+          "motor_max_rotor_c": 43.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "L2",
+          "amplitude": 0.13461563468565596,
+          "f0": 2.27,
+          "f1": 2.27,
+          "duration": 20.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 1.5707963267948966,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.009200946427881718,
+      "new_rmse_rad": 0.009230906143784523,
+      "curve_prediction_difference_rmse_rad": 4.131580135435797e-05,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": false,
+      "max_base_rotation_rad": 0.49916739700725127,
+      "max_base_gyro_rad_s": 0.8879482565224396
+    },
+    {
+      "entry": {
+        "joint": "L2",
+        "origin": "coverage",
+        "name": "07_holdout_multisine",
+        "group": 7,
+        "role": "holdout",
+        "file": "L2/validation/coverage_07_holdout_multisine.pt",
+        "sha256": "9d5b064b24ed232602b6d27b0027d3134625e38ebaa1b174313db509cc11b386",
+        "raw_sha256": "4fc083eaead90f2ba432c6cda523e32a21b24aa0c38292aadeb3613864a351a4",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/L2/20261107_173853_coverage_v8_table_R2minus90_guard_resume/07_holdout_multisine",
+        "manifest_sha256": "7ec2944aae2f93317b1d7f713782ab0193926a9809fc48f3ec0769f257c1bb8b",
+        "samples": 5600,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 5600,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "4fc083eaead90f2ba432c6cda523e32a21b24aa0c38292aadeb3613864a351a4",
+          "joint_max_gap_s": 0.007635721000042395,
+          "command_max_gap_s": 0.006776608001018758,
+          "imu_max_gap_s": 0.013532144001146662,
+          "health_max_gap_s": 0.008117502999084536,
+          "max_base_rotation_rad": 0.30720438644782166,
+          "max_base_gyro_rad_s": 0.7718022993274326,
+          "fixed_base_accepted": false,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": true,
+          "admission": "exploratory_moving_base",
+          "warnings": [
+            "Base motion exceeds fixed-base screening thresholds; exploratory results may include support/body dynamics."
+          ],
+          "max_tracking_error_rad": 0.06950021017309738,
+          "active_joints": [
+            "L2"
+          ],
+          "active_joint": "L2",
+          "motor_max_mos_c": 46.0,
+          "motor_max_rotor_c": 40.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "L2",
+          "amplitude": 0.12982050260044797,
+          "f0": 1.5,
+          "f1": 1.5,
+          "duration": 24.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 1.1,
+          "harmonics": [
+            1.0,
+            0.2,
+            0.1
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.009383250959217548,
+      "new_rmse_rad": 0.009380104020237923,
+      "curve_prediction_difference_rmse_rad": 2.3916119971545413e-05,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": false,
+      "max_base_rotation_rad": 0.30720438644782166,
+      "max_base_gyro_rad_s": 0.7718022993274326
+    },
+    {
+      "entry": {
+        "joint": "L3",
+        "origin": "previous",
+        "name": "previous_07_holdout_chirp",
+        "group": 7,
+        "contract_origin": "previous",
+        "original_origin": "previous",
+        "file": "L3/validation/previous_07_holdout_chirp.pt",
+        "sha256": "d61a3d701f99ac17e38a1be068074f73a9f305a594cab6cbd27e17079c992be0",
+        "raw_sha256": "2078cd5641eabf88ee899369c1d3f59287b7a2182c932919efef8b24047985e1",
+        "raw_recording": "L3/20261105_185858_baseline7_R2m90_restart/07_holdout_chirp",
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.0007717947009950876,
+      "new_rmse_rad": 0.0007713455124758184,
+      "curve_prediction_difference_rmse_rad": 5.558333668886917e-06,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.0011180703702329466,
+      "max_base_gyro_rad_s": 0.010705775286140735
+    },
+    {
+      "entry": {
+        "joint": "L3",
+        "origin": "coverage",
+        "name": "07_holdout_chirp",
+        "group": 7,
+        "role": "holdout",
+        "file": "L3/validation/coverage_07_holdout_chirp.pt",
+        "sha256": "4dc1790efca185acb1873cddb6edb25c89959447074b44c6373e101d90caf16f",
+        "raw_sha256": "67d3002d0bdac4c17597797372008bf2132631208ef26eced2b7bb8a062545e9",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/L3/20261107_174610_coverage_v8_table_R2minus90/07_holdout_chirp",
+        "manifest_sha256": "156b815c577862332d94e39032ea0406bd17a0e73de8091790112b4aabffbf7e",
+        "samples": 5600,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 5600,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "67d3002d0bdac4c17597797372008bf2132631208ef26eced2b7bb8a062545e9",
+          "joint_max_gap_s": 0.007748910998998326,
+          "command_max_gap_s": 0.006594528000277933,
+          "imu_max_gap_s": 0.012962525001057656,
+          "health_max_gap_s": 0.007699873998717521,
+          "max_base_rotation_rad": 0.0015233330600248462,
+          "max_base_gyro_rad_s": 0.009163751345708435,
+          "fixed_base_accepted": true,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": false,
+          "admission": "fixed_base_screen",
+          "warnings": [],
+          "max_tracking_error_rad": 0.08479823280971077,
+          "active_joints": [
+            "L3"
+          ],
+          "active_joint": "L3",
+          "motor_max_mos_c": 46.0,
+          "motor_max_rotor_c": 36.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "L3",
+          "amplitude": 0.36079999999999995,
+          "f0": 0.35,
+          "f1": 1.312322493620811,
+          "duration": 24.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 0.7,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.0017990581691265106,
+      "new_rmse_rad": 0.0017990230116993189,
+      "curve_prediction_difference_rmse_rad": 2.6424315819895128e-06,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.0015233330600248462,
+      "max_base_gyro_rad_s": 0.009163751345708435
+    },
+    {
+      "entry": {
+        "joint": "L3",
+        "origin": "coverage",
+        "name": "07_holdout_fast",
+        "group": 7,
+        "role": "holdout",
+        "file": "L3/validation/coverage_07_holdout_fast.pt",
+        "sha256": "a59c8801fdfe53078ca7704c51e87f753248f3bc30ac08bc24f74b62b2391676",
+        "raw_sha256": "b96319b8266e1389730f588990eed0098854d066e5d5482915edcdc5cf7af114",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/L3/20261107_174610_coverage_v8_table_R2minus90/07_holdout_fast",
+        "manifest_sha256": "ceedbf21b0e30f29fba41fb4d68e88fc4ebcd8ed4046fb49bda7efb8513d62a7",
+        "samples": 4800,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 4800,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "b96319b8266e1389730f588990eed0098854d066e5d5482915edcdc5cf7af114",
+          "joint_max_gap_s": 0.0075524149997363565,
+          "command_max_gap_s": 0.006916767999427975,
+          "imu_max_gap_s": 0.013105805001032422,
+          "health_max_gap_s": 0.00828396100041573,
+          "max_base_rotation_rad": 0.06012827346603124,
+          "max_base_gyro_rad_s": 0.035809366942290526,
+          "fixed_base_accepted": true,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": false,
+          "admission": "fixed_base_screen",
+          "warnings": [],
+          "max_tracking_error_rad": 0.11440555365279226,
+          "active_joints": [
+            "L3"
+          ],
+          "active_joint": "L3",
+          "motor_max_mos_c": 46.0,
+          "motor_max_rotor_c": 36.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "L3",
+          "amplitude": 0.23557736069989796,
+          "f0": 2.27,
+          "f1": 2.27,
+          "duration": 20.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 1.5707963267948966,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.0029663587920367718,
+      "new_rmse_rad": 0.002966148778796196,
+      "curve_prediction_difference_rmse_rad": 5.723953563574469e-06,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.06012827346603124,
+      "max_base_gyro_rad_s": 0.035809366942290526
+    },
+    {
+      "entry": {
+        "joint": "L3",
+        "origin": "coverage",
+        "name": "07_holdout_multisine",
+        "group": 7,
+        "role": "holdout",
+        "file": "L3/validation/coverage_07_holdout_multisine.pt",
+        "sha256": "968fdb75598194496c35d0225c668b4d628bef0fc7be0808b622d211c9e137ec",
+        "raw_sha256": "0b1ad0dcd11f24622c2195e1e6ffd7d3c3c57048dbc04569138d829b8a3716f8",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/L3/20261107_174610_coverage_v8_table_R2minus90/07_holdout_multisine",
+        "manifest_sha256": "fb2e32e817118b7b4dbd3101e85f2bff302287d410a7946b52cff0fba021de60",
+        "samples": 5600,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 5600,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "0b1ad0dcd11f24622c2195e1e6ffd7d3c3c57048dbc04569138d829b8a3716f8",
+          "joint_max_gap_s": 0.007635645999471308,
+          "command_max_gap_s": 0.007824509999409202,
+          "imu_max_gap_s": 0.01270812600159843,
+          "health_max_gap_s": 0.007982237000760506,
+          "max_base_rotation_rad": 0.004738703648930322,
+          "max_base_gyro_rad_s": 0.01814080000267138,
+          "fixed_base_accepted": true,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": false,
+          "admission": "fixed_base_screen",
+          "warnings": [],
+          "max_tracking_error_rad": 0.09278005316145357,
+          "active_joints": [
+            "L3"
+          ],
+          "active_joint": "L3",
+          "motor_max_mos_c": 46.0,
+          "motor_max_rotor_c": 36.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "L3",
+          "amplitude": 0.22718587955078398,
+          "f0": 1.5,
+          "f1": 1.5,
+          "duration": 24.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 1.1,
+          "harmonics": [
+            1.0,
+            0.2,
+            0.1
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.0017467155121266842,
+      "new_rmse_rad": 0.0017469247104600072,
+      "curve_prediction_difference_rmse_rad": 4.532200819085119e-06,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.004738703648930322,
+      "max_base_gyro_rad_s": 0.01814080000267138
+    },
+    {
+      "entry": {
+        "joint": "L4",
+        "origin": "previous",
+        "name": "previous_previous_07",
+        "group": 7,
+        "contract_origin": "previous",
+        "original_origin": "previous",
+        "file": "L4/validation/previous_previous_07.pt",
+        "sha256": "6591fa6f4de525965337d55e035c740821f73a6edd5a2db154ac31789a8ed9fa",
+        "raw_sha256": "2f972e102c6bae127826684e5ac1370865554b13ee4b27374ac4bf1abbea4727",
+        "raw_recording": null,
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.0015575309516862035,
+      "new_rmse_rad": 0.0016308689955621958,
+      "curve_prediction_difference_rmse_rad": 0.00045069705811329186,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.03634651516867652,
+      "max_base_gyro_rad_s": 0.15369739321583273
+    },
+    {
+      "entry": {
+        "joint": "L4",
+        "origin": "previous",
+        "name": "previous_07_holdout_chirp",
+        "group": 7,
+        "contract_origin": "previous_highspeed",
+        "original_origin": "highspeed",
+        "file": "L4/validation/previous_07_holdout_chirp.pt",
+        "sha256": "50f0e0c78668e02bbd55cfe5adb096e7af4fb677ff38eaa3d430b22d8d25a9e9",
+        "raw_sha256": "776835c41bf3d7df4912057fb9d2e1009c29231bf8adc94f88111f2f9617bb1a",
+        "raw_recording": "data/w1196_pace/robot_snapshot_20261106/L4/20261106_161030_highspeed_retest/07_holdout_chirp",
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.0036824990529567003,
+      "new_rmse_rad": 0.003370970021933317,
+      "curve_prediction_difference_rmse_rad": 0.0012303713010624051,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": false,
+      "max_base_rotation_rad": 0.26419379083954386,
+      "max_base_gyro_rad_s": 1.3108541402618352
+    },
+    {
+      "entry": {
+        "joint": "L4",
+        "origin": "previous",
+        "name": "previous_07_holdout_speed_4.5",
+        "group": 7,
+        "contract_origin": "previous_highspeed",
+        "original_origin": "highspeed",
+        "file": "L4/validation/previous_07_holdout_speed_4.5.pt",
+        "sha256": "dc9b271d8e52cd189a2baea67478ffe9489baca3067387975752d168722fd2f1",
+        "raw_sha256": "250f8be95a54a697ca75bb86021f4b13dced0f94dafc4558de8e669f3512c9ab",
+        "raw_recording": "data/w1196_pace/robot_snapshot_20261106/L4/20261106_161030_highspeed_retest/07_holdout_speed_4.5",
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.007387625053524971,
+      "new_rmse_rad": 0.00668108556419611,
+      "curve_prediction_difference_rmse_rad": 0.0024399219546467066,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": false,
+      "max_base_rotation_rad": 0.15850960270741685,
+      "max_base_gyro_rad_s": 1.7354690838733515
+    },
+    {
+      "entry": {
+        "joint": "L4",
+        "origin": "previous",
+        "name": "previous_07_holdout_speed_5",
+        "group": 7,
+        "contract_origin": "previous_highspeed",
+        "original_origin": "highspeed",
+        "file": "L4/validation/previous_07_holdout_speed_5.pt",
+        "sha256": "7f595e25ae6438aaf6e74dac7a15c819b61195616dc96b2902a68307dc277336",
+        "raw_sha256": "19a4a5a434d0dd023e05e9b3dde22e62303045e37bc6fd07719ba087074bc061",
+        "raw_recording": "data/w1196_pace/robot_snapshot_20261106/L4/20261106_161030_highspeed_retest/07_holdout_speed_5",
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.008726720698177814,
+      "new_rmse_rad": 0.007806319277733564,
+      "curve_prediction_difference_rmse_rad": 0.0030709996353834867,
+      "old_saturation_fraction": 0.021875,
+      "new_saturation_fraction": 0.04375,
+      "fixed_base_accepted": false,
+      "max_base_rotation_rad": 0.18506294500733192,
+      "max_base_gyro_rad_s": 1.857844379465374
+    },
+    {
+      "entry": {
+        "joint": "L4",
+        "origin": "coverage",
+        "name": "07_holdout_chirp",
+        "group": 7,
+        "role": "holdout",
+        "file": "L4/validation/coverage_07_holdout_chirp.pt",
+        "sha256": "c6108ae6b6747c61c74449392992080ea7fe412fb2e05e3d19026ba4dc1cd4d6",
+        "raw_sha256": "bbef35e44f1e8e3e5a0770d7dfa784eaf676922c7898f85755d6685a32a8d864",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/L4/20261107_175637_coverage_v8_table_R2minus90_auto/07_holdout_chirp",
+        "manifest_sha256": "e86fd1c42035bae7b9373013e756ca88fcb7ba551b2e68b03c266b458f7a5e34",
+        "samples": 5600,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 5600,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "bbef35e44f1e8e3e5a0770d7dfa784eaf676922c7898f85755d6685a32a8d864",
+          "joint_max_gap_s": 0.007650067000213312,
+          "command_max_gap_s": 0.0070328389992937446,
+          "imu_max_gap_s": 0.012676824000664055,
+          "health_max_gap_s": 0.008354257999599213,
+          "max_base_rotation_rad": 0.10537786240019496,
+          "max_base_gyro_rad_s": 0.30020995612879164,
+          "fixed_base_accepted": false,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": true,
+          "admission": "exploratory_moving_base",
+          "warnings": [
+            "Base motion exceeds fixed-base screening thresholds; exploratory results may include support/body dynamics."
+          ],
+          "max_tracking_error_rad": 0.1513176061015904,
+          "active_joints": [
+            "L4"
+          ],
+          "active_joint": "L4",
+          "motor_max_mos_c": 46.0,
+          "motor_max_rotor_c": 38.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "L4",
+          "amplitude": 0.5329999999999999,
+          "f0": 0.35,
+          "f1": 1.446727390769668,
+          "duration": 24.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 0.7,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.003279226366430521,
+      "new_rmse_rad": 0.003332443768158555,
+      "curve_prediction_difference_rmse_rad": 0.0015419204719364643,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": false,
+      "max_base_rotation_rad": 0.10537786240019496,
+      "max_base_gyro_rad_s": 0.30020995612879164
+    },
+    {
+      "entry": {
+        "joint": "L4",
+        "origin": "coverage",
+        "name": "07_holdout_fast",
+        "group": 7,
+        "role": "holdout",
+        "file": "L4/validation/coverage_07_holdout_fast.pt",
+        "sha256": "2e99e38d16f5410b81b556233c0f1b259e3820a6621479e8ad317a9aeb1826b4",
+        "raw_sha256": "702b4a9f4dda48ac41adb499e7718ce28df19e657e8b040a845d683521a3b7cc",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/L4/20261107_175637_coverage_v8_table_R2minus90_auto/07_holdout_fast",
+        "manifest_sha256": "45db8ade8688bc80956e00c5a378702fc1940aaa462e90cfba6d9ae4c2223a81",
+        "samples": 4800,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 4800,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "702b4a9f4dda48ac41adb499e7718ce28df19e657e8b040a845d683521a3b7cc",
+          "joint_max_gap_s": 0.00808574300026521,
+          "command_max_gap_s": 0.006739955999364611,
+          "imu_max_gap_s": 0.015300582001145813,
+          "health_max_gap_s": 0.01106979700125521,
+          "max_base_rotation_rad": 0.21376051101461188,
+          "max_base_gyro_rad_s": 2.0576828307001853,
+          "fixed_base_accepted": false,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": true,
+          "admission": "exploratory_moving_base",
+          "warnings": [
+            "Base motion exceeds fixed-base screening thresholds; exploratory results may include support/body dynamics."
+          ],
+          "max_tracking_error_rad": 0.22786677715343584,
+          "active_joints": [
+            "L4"
+          ],
+          "active_joint": "L4",
+          "motor_max_mos_c": 46.0,
+          "motor_max_rotor_c": 39.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "L4",
+          "amplitude": 0.38365455885411953,
+          "f0": 2.27,
+          "f1": 2.27,
+          "duration": 20.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 1.5707963267948966,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.015322008170187473,
+      "new_rmse_rad": 0.01141950860619545,
+      "curve_prediction_difference_rmse_rad": 0.00522736506536603,
+      "old_saturation_fraction": 0.11625,
+      "new_saturation_fraction": 0.15708333333333332,
+      "fixed_base_accepted": false,
+      "max_base_rotation_rad": 0.21376051101461188,
+      "max_base_gyro_rad_s": 2.0576828307001853
+    },
+    {
+      "entry": {
+        "joint": "L4",
+        "origin": "coverage",
+        "name": "07_holdout_multisine",
+        "group": 7,
+        "role": "holdout",
+        "file": "L4/validation/coverage_07_holdout_multisine.pt",
+        "sha256": "2f41861b981d8a58fa00e8aec1da5e69502048f50f84c3cb9faa26329b8a4ac0",
+        "raw_sha256": "04652eee1663f68dc61287751a912ececdc6fcf7aee978b264230c458730fed4",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/L4/20261107_175637_coverage_v8_table_R2minus90_auto/07_holdout_multisine",
+        "manifest_sha256": "15ceff143f8d009dba596831b20f775ec283a59df1a88632aec6edd81764a722",
+        "samples": 5600,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 5600,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "04652eee1663f68dc61287751a912ececdc6fcf7aee978b264230c458730fed4",
+          "joint_max_gap_s": 0.007430833999023889,
+          "command_max_gap_s": 0.0067966070000693435,
+          "imu_max_gap_s": 0.016884283999388572,
+          "health_max_gap_s": 0.008140866000758251,
+          "max_base_rotation_rad": 0.18052840436455533,
+          "max_base_gyro_rad_s": 1.0865832921816112,
+          "fixed_base_accepted": false,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": true,
+          "admission": "exploratory_moving_base",
+          "warnings": [
+            "Base motion exceeds fixed-base screening thresholds; exploratory results may include support/body dynamics."
+          ],
+          "max_tracking_error_rad": 0.1681402973933629,
+          "active_joints": [
+            "L4"
+          ],
+          "active_joint": "L4",
+          "motor_max_mos_c": 46.0,
+          "motor_max_rotor_c": 39.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "L4",
+          "amplitude": 0.36998843241127677,
+          "f0": 1.5,
+          "f1": 1.5,
+          "duration": 24.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 1.1,
+          "harmonics": [
+            1.0,
+            0.2,
+            0.1
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.005212912801653147,
+      "new_rmse_rad": 0.004906963557004929,
+      "curve_prediction_difference_rmse_rad": 0.0014896852662786841,
+      "old_saturation_fraction": 0.0016071428571428571,
+      "new_saturation_fraction": 0.007321428571428572,
+      "fixed_base_accepted": false,
+      "max_base_rotation_rad": 0.18052840436455533,
+      "max_base_gyro_rad_s": 1.0865832921816112
+    },
+    {
+      "entry": {
+        "joint": "L5",
+        "origin": "coverage",
+        "name": "07_holdout_chirp",
+        "group": 7,
+        "role": "holdout",
+        "file": "L5/validation/07_holdout_chirp.pt",
+        "sha256": "54fb0d9e00f8257fb9272db77ff468319b099f04c38498d8b9a9dadaf6d191c0",
+        "raw_sha256": "6af9b87c31e2bd50de50689faacd635cc82d3e5d0fb33b77462693e3db359865",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/L5/20261109_174957_coverage_v8_table_R2minus90_recalibrated/07_holdout_chirp",
+        "manifest_sha256": "e57f571b24d0595f11905343ed8b48e75f259785e8874819631574e2d066a2ff",
+        "samples": 5600,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 5600,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "6af9b87c31e2bd50de50689faacd635cc82d3e5d0fb33b77462693e3db359865",
+          "joint_max_gap_s": 0.007691311000598944,
+          "command_max_gap_s": 0.007417159000397078,
+          "imu_max_gap_s": 0.013099241999952937,
+          "health_max_gap_s": 0.008588532999056042,
+          "max_base_rotation_rad": 0.0025793879265758515,
+          "max_base_gyro_rad_s": 0.016537351512258356,
+          "fixed_base_accepted": true,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": false,
+          "admission": "fixed_base_screen",
+          "warnings": [],
+          "max_tracking_error_rad": 0.07401392686004826,
+          "active_joints": [
+            "L5"
+          ],
+          "active_joint": "L5",
+          "motor_max_mos_c": 44.0,
+          "motor_max_rotor_c": 33.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "L5",
+          "amplitude": 0.27879999999999994,
+          "f0": 0.35,
+          "f1": 1.6982996976269324,
+          "duration": 24.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 0.7,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_refresh_dataset_20261109/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.0011863330146297812,
+      "new_rmse_rad": 0.0011862304527312517,
+      "curve_prediction_difference_rmse_rad": 2.029924644375569e-06,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.0025793879265758515,
+      "max_base_gyro_rad_s": 0.016537351512258356
+    },
+    {
+      "entry": {
+        "joint": "L5",
+        "origin": "coverage",
+        "name": "07_holdout_fast",
+        "group": 7,
+        "role": "holdout",
+        "file": "L5/validation/07_holdout_fast.pt",
+        "sha256": "b440cc9f3152506a7ce8d1546d9f0c76d7e3518eb76709176c5abda12bfc371b",
+        "raw_sha256": "ed0a6675f0fce7cd28610c61ce47054c1850d483b41ef5c7d3b69b851cb8a4e7",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/L5/20261109_174957_coverage_v8_table_R2minus90_recalibrated/07_holdout_fast",
+        "manifest_sha256": "ed9b690a12e9efc073c1070cdc4b7671594564a50f85c6b81094968b43b4fcae",
+        "samples": 4800,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 4800,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "ed0a6675f0fce7cd28610c61ce47054c1850d483b41ef5c7d3b69b851cb8a4e7",
+          "joint_max_gap_s": 0.009149317000265,
+          "command_max_gap_s": 0.007365060999291018,
+          "imu_max_gap_s": 0.014129655999568058,
+          "health_max_gap_s": 0.011098302000391413,
+          "max_base_rotation_rad": 0.01765108308052075,
+          "max_base_gyro_rad_s": 0.0708861278752065,
+          "fixed_base_accepted": true,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": false,
+          "admission": "fixed_base_screen",
+          "warnings": [],
+          "max_tracking_error_rad": 0.0989812043892222,
+          "active_joints": [
+            "L5"
+          ],
+          "active_joint": "L5",
+          "motor_max_mos_c": 45.0,
+          "motor_max_rotor_c": 33.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "L5",
+          "amplitude": 0.23557736069989796,
+          "f0": 2.27,
+          "f1": 2.27,
+          "duration": 20.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 1.5707963267948966,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_refresh_dataset_20261109/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.002000120235607028,
+      "new_rmse_rad": 0.001999429427087307,
+      "curve_prediction_difference_rmse_rad": 4.772936335939448e-06,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.01765108308052075,
+      "max_base_gyro_rad_s": 0.0708861278752065
+    },
+    {
+      "entry": {
+        "joint": "L5",
+        "origin": "coverage",
+        "name": "07_holdout_multisine",
+        "group": 7,
+        "role": "holdout",
+        "file": "L5/validation/07_holdout_multisine.pt",
+        "sha256": "d3512c5f9dcf1f3814c9c7e9294673953874e7c299ded289d340627433fefdba",
+        "raw_sha256": "2aaa79e8661e37631f97ffaddad0609ffe43c6cc06a7b775ebe853ddaf61feaf",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/L5/20261109_174957_coverage_v8_table_R2minus90_recalibrated/07_holdout_multisine",
+        "manifest_sha256": "f45d157e9026832a58eec43b216e2ac999e30d6f83751e012dfc0743be7ecd05",
+        "samples": 5600,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 5600,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "2aaa79e8661e37631f97ffaddad0609ffe43c6cc06a7b775ebe853ddaf61feaf",
+          "joint_max_gap_s": 0.008120660000713542,
+          "command_max_gap_s": 0.007295446999705746,
+          "imu_max_gap_s": 0.014264232999266824,
+          "health_max_gap_s": 0.00834791099987342,
+          "max_base_rotation_rad": 0.0013491099862192038,
+          "max_base_gyro_rad_s": 0.020379709030926292,
+          "fixed_base_accepted": true,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": false,
+          "admission": "fixed_base_screen",
+          "warnings": [],
+          "max_tracking_error_rad": 0.0791227580379893,
+          "active_joints": [
+            "L5"
+          ],
+          "active_joint": "L5",
+          "motor_max_mos_c": 44.0,
+          "motor_max_rotor_c": 33.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "L5",
+          "amplitude": 0.22718587955078398,
+          "f0": 1.5,
+          "f1": 1.5,
+          "duration": 24.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 1.1,
+          "harmonics": [
+            1.0,
+            0.2,
+            0.1
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_refresh_dataset_20261109/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.0011294373543933034,
+      "new_rmse_rad": 0.0011293564457446337,
+      "curve_prediction_difference_rmse_rad": 2.70336568064522e-06,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.0013491099862192038,
+      "max_base_gyro_rad_s": 0.020379709030926292
+    },
+    {
+      "entry": {
+        "joint": "L6",
+        "origin": "coverage",
+        "name": "07_holdout_chirp",
+        "group": 7,
+        "role": "holdout",
+        "file": "L6/validation/07_holdout_chirp.pt",
+        "sha256": "b356f0615662dd0890704ed5d73e42ca61e6f08801334c884e212cb646a6e155",
+        "raw_sha256": "00134c94d302145d9e46bc40b387898f5c92c689a2cf58b360f27150a6aa6567",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/L6/20261109_173554_coverage_v8_table_R2minus90_motor_replaced_symmetry_pass/07_holdout_chirp",
+        "manifest_sha256": "e1cc166e14fca75efd93d6614b2b47baa81641f27ed7c056d9bd535a9eec001b",
+        "samples": 5600,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 5600,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "00134c94d302145d9e46bc40b387898f5c92c689a2cf58b360f27150a6aa6567",
+          "joint_max_gap_s": 0.007909870000730734,
+          "command_max_gap_s": 0.007344388999626972,
+          "imu_max_gap_s": 0.013848688000507536,
+          "health_max_gap_s": 0.008494027999404352,
+          "max_base_rotation_rad": 0.00013558697503979143,
+          "max_base_gyro_rad_s": 0.0,
+          "fixed_base_accepted": true,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": false,
+          "admission": "fixed_base_screen",
+          "warnings": [],
+          "max_tracking_error_rad": 0.108469605922317,
+          "active_joints": [
+            "L6"
+          ],
+          "active_joint": "L6",
+          "motor_max_mos_c": 45.0,
+          "motor_max_rotor_c": 33.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "L6",
+          "amplitude": 0.2296,
+          "f0": 0.35,
+          "f1": 2.7,
+          "duration": 24.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 0.7,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_refresh_dataset_20261109/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.0020941472612321377,
+      "new_rmse_rad": 0.002094252035021782,
+      "curve_prediction_difference_rmse_rad": 1.2747292430503876e-06,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.00013558697503979143,
+      "max_base_gyro_rad_s": 0.0
+    },
+    {
+      "entry": {
+        "joint": "L6",
+        "origin": "coverage",
+        "name": "07_holdout_fast",
+        "group": 7,
+        "role": "holdout",
+        "file": "L6/validation/07_holdout_fast.pt",
+        "sha256": "b21aed7390a157e08b0652360db4ae2b29039ed6aecd4712d3ae5af08eaa9057",
+        "raw_sha256": "4c39292b703b76227298708d92a7d69ab3e2a81affaf6079227f52f4228136f9",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/L6/20261109_173554_coverage_v8_table_R2minus90_motor_replaced_symmetry_pass/07_holdout_fast",
+        "manifest_sha256": "d737f24f4dadde3e6bd4007fce71aac4303054929f3a5b541af39e06ffc9ace4",
+        "samples": 4801,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 4801,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "4c39292b703b76227298708d92a7d69ab3e2a81affaf6079227f52f4228136f9",
+          "joint_max_gap_s": 0.008418948998951237,
+          "command_max_gap_s": 0.0074289719996158965,
+          "imu_max_gap_s": 0.013491829000486177,
+          "health_max_gap_s": 0.00868618599997717,
+          "max_base_rotation_rad": 0.0005162960417404126,
+          "max_base_gyro_rad_s": 0.006026045764610287,
+          "fixed_base_accepted": true,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": false,
+          "admission": "fixed_base_screen",
+          "warnings": [],
+          "max_tracking_error_rad": 0.18279215517977138,
+          "active_joints": [
+            "L6"
+          ],
+          "active_joint": "L6",
+          "motor_max_mos_c": 45.0,
+          "motor_max_rotor_c": 33.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "L6",
+          "amplitude": 0.22918311805232927,
+          "f0": 4.0,
+          "f1": 4.0,
+          "duration": 20.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 1.5707963267948966,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_refresh_dataset_20261109/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.004546999000012875,
+      "new_rmse_rad": 0.004547204356640577,
+      "curve_prediction_difference_rmse_rad": 2.7447924821899505e-06,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.0005162960417404126,
+      "max_base_gyro_rad_s": 0.006026045764610287
+    },
+    {
+      "entry": {
+        "joint": "L6",
+        "origin": "coverage",
+        "name": "07_holdout_multisine",
+        "group": 7,
+        "role": "holdout",
+        "file": "L6/validation/07_holdout_multisine.pt",
+        "sha256": "76a0436dacc44d8ea9bdb71381de7758c52912b03b41b70475191a92eb2d0198",
+        "raw_sha256": "186ee93966f87aac20bc02963cde494119a149c0aaad4963771e0c45c93ee82d",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/L6/20261109_173554_coverage_v8_table_R2minus90_motor_replaced_symmetry_pass/07_holdout_multisine",
+        "manifest_sha256": "0bf68f8bfc63f4463b73e542331ddd93cc3c4f2a83665096aa0fecee832e2d40",
+        "samples": 5600,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 5600,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "186ee93966f87aac20bc02963cde494119a149c0aaad4963771e0c45c93ee82d",
+          "joint_max_gap_s": 0.009379273000376998,
+          "command_max_gap_s": 0.006998433998887776,
+          "imu_max_gap_s": 0.014615562000471982,
+          "health_max_gap_s": 0.00818805299968517,
+          "max_base_rotation_rad": 0.00042876066132169227,
+          "max_base_gyro_rad_s": 0.009039068646915432,
+          "fixed_base_accepted": true,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": false,
+          "admission": "fixed_base_screen",
+          "warnings": [],
+          "max_tracking_error_rad": 0.09438213947272026,
+          "active_joints": [
+            "L6"
+          ],
+          "active_joint": "L6",
+          "motor_max_mos_c": 45.0,
+          "motor_max_rotor_c": 33.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "L6",
+          "amplitude": 0.22400000000000003,
+          "f0": 1.5,
+          "f1": 1.5,
+          "duration": 24.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 1.1,
+          "harmonics": [
+            1.0,
+            0.2,
+            0.1
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_refresh_dataset_20261109/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.001639515976421535,
+      "new_rmse_rad": 0.001639478374272585,
+      "curve_prediction_difference_rmse_rad": 9.440123562853842e-07,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.00042876066132169227,
+      "max_base_gyro_rad_s": 0.009039068646915432
+    },
+    {
+      "entry": {
+        "joint": "R1",
+        "origin": "coverage",
+        "name": "07_holdout_chirp",
+        "group": 7,
+        "role": "holdout",
+        "file": "R1/validation/07_holdout_chirp.pt",
+        "sha256": "1118a72c1b1f59ee33645d0fd68e56644d97d4d51670b0c56f40794e4e869627",
+        "raw_sha256": "9f347b8e3a76d9227b320d52b5cb9aaeba6b9c039889610a79061de1f1137db1",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/R1/20261109_152737_coverage_v8_table_L2plus90_restart/07_holdout_chirp",
+        "manifest_sha256": "b114fc1aabe8a57853295f796a556709541d7b75cbb7fa250e44006faa19b961",
+        "samples": 5600,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 5600,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "9f347b8e3a76d9227b320d52b5cb9aaeba6b9c039889610a79061de1f1137db1",
+          "joint_max_gap_s": 0.008209934999968027,
+          "command_max_gap_s": 0.00739210999995521,
+          "imu_max_gap_s": 0.013282264000054056,
+          "health_max_gap_s": 0.008158709999861458,
+          "max_base_rotation_rad": 0.04355171868781526,
+          "max_base_gyro_rad_s": 0.4817139428424731,
+          "fixed_base_accepted": false,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": true,
+          "admission": "exploratory_moving_base",
+          "warnings": [
+            "Base motion exceeds fixed-base screening thresholds; exploratory results may include support/body dynamics."
+          ],
+          "max_tracking_error_rad": 0.08167319966429482,
+          "active_joints": [
+            "R1"
+          ],
+          "active_joint": "R1",
+          "motor_max_mos_c": 45.0,
+          "motor_max_rotor_c": 41.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "R1",
+          "amplitude": 0.38949999999999996,
+          "f0": 0.35,
+          "f1": 1.2156250467224357,
+          "duration": 24.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 0.7,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_refresh_dataset_20261109/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.0035084737464785576,
+      "new_rmse_rad": 0.007654539775103331,
+      "curve_prediction_difference_rmse_rad": 0.006278522778302431,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": false,
+      "max_base_rotation_rad": 0.04355171868781526,
+      "max_base_gyro_rad_s": 0.4817139428424731
+    },
+    {
+      "entry": {
+        "joint": "R1",
+        "origin": "coverage",
+        "name": "07_holdout_fast",
+        "group": 7,
+        "role": "holdout",
+        "file": "R1/validation/07_holdout_fast.pt",
+        "sha256": "0ce9d7ef75fc36d3fa76d0e9f3c74c4de4bbc3b8657a512bd211deaee4241377",
+        "raw_sha256": "5b2744705537768f85c72412f591670bf47519ade85df45d1c451333daa8a20c",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/R1/20261109_152737_coverage_v8_table_L2plus90_restart/07_holdout_fast",
+        "manifest_sha256": "84b59f162069622ef5b8bf76394715cd24cf81d4611b4e7cd65d3e4f7822a443",
+        "samples": 4800,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 4800,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "5b2744705537768f85c72412f591670bf47519ade85df45d1c451333daa8a20c",
+          "joint_max_gap_s": 0.008153763000109393,
+          "command_max_gap_s": 0.006925885999862658,
+          "imu_max_gap_s": 0.013548149999905945,
+          "health_max_gap_s": 0.008216736000122182,
+          "max_base_rotation_rad": 0.39083312418246063,
+          "max_base_gyro_rad_s": 4.035727488498003,
+          "fixed_base_accepted": false,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": true,
+          "admission": "exploratory_moving_base",
+          "warnings": [
+            "Base motion exceeds fixed-base screening thresholds; exploratory results may include support/body dynamics."
+          ],
+          "max_tracking_error_rad": 0.1926971388536574,
+          "active_joints": [
+            "R1"
+          ],
+          "active_joint": "R1",
+          "motor_max_mos_c": 47.0,
+          "motor_max_rotor_c": 52.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "R1",
+          "amplitude": 0.23557736069989796,
+          "f0": 2.27,
+          "f1": 2.27,
+          "duration": 20.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 1.5707963267948966,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_refresh_dataset_20261109/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.026141095906496048,
+      "new_rmse_rad": 0.017361264675855637,
+      "curve_prediction_difference_rmse_rad": 0.016949592158198357,
+      "old_saturation_fraction": 0.05875,
+      "new_saturation_fraction": 0.179375,
+      "fixed_base_accepted": false,
+      "max_base_rotation_rad": 0.39083312418246063,
+      "max_base_gyro_rad_s": 4.035727488498003
+    },
+    {
+      "entry": {
+        "joint": "R1",
+        "origin": "coverage",
+        "name": "07_holdout_multisine",
+        "group": 7,
+        "role": "holdout",
+        "file": "R1/validation/07_holdout_multisine.pt",
+        "sha256": "30442645c86d3963b5e2bb61e3ff37324862b519752696bb87324c96e692e757",
+        "raw_sha256": "38c571e6a295c2604b124eec86923bbb04428dfd14cb4d95b13c04b14eb63cd5",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/R1/20261109_152737_coverage_v8_table_L2plus90_restart/07_holdout_multisine",
+        "manifest_sha256": "91e05532b65edc79540adce0f99f1b73dd9c7fdc7ed3c6d59e095a3e9e79bc8c",
+        "samples": 5600,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 5600,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "38c571e6a295c2604b124eec86923bbb04428dfd14cb4d95b13c04b14eb63cd5",
+          "joint_max_gap_s": 0.007929103000151372,
+          "command_max_gap_s": 0.007173201000114204,
+          "imu_max_gap_s": 0.014270910999812259,
+          "health_max_gap_s": 0.008315826999933051,
+          "max_base_rotation_rad": 0.19834024242045273,
+          "max_base_gyro_rad_s": 1.4810704554581198,
+          "fixed_base_accepted": false,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": true,
+          "admission": "exploratory_moving_base",
+          "warnings": [
+            "Base motion exceeds fixed-base screening thresholds; exploratory results may include support/body dynamics."
+          ],
+          "max_tracking_error_rad": 0.10647412840883189,
+          "active_joints": [
+            "R1"
+          ],
+          "active_joint": "R1",
+          "motor_max_mos_c": 46.0,
+          "motor_max_rotor_c": 46.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "R1",
+          "amplitude": 0.22718587955078398,
+          "f0": 1.5,
+          "f1": 1.5,
+          "duration": 24.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 1.1,
+          "harmonics": [
+            1.0,
+            0.2,
+            0.1
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_refresh_dataset_20261109/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.014940651133656502,
+      "new_rmse_rad": 0.012170189991593361,
+      "curve_prediction_difference_rmse_rad": 0.007532474584877491,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": false,
+      "max_base_rotation_rad": 0.19834024242045273,
+      "max_base_gyro_rad_s": 1.4810704554581198
+    },
+    {
+      "entry": {
+        "joint": "R2",
+        "origin": "coverage",
+        "name": "07_holdout_chirp",
+        "group": 7,
+        "role": "holdout",
+        "file": "R2/validation/07_holdout_chirp.pt",
+        "sha256": "991d42593501169804764ff69fae7ca874069dee9916d6509f0c89e0012cdf44",
+        "raw_sha256": "2178df9c9ab17d645fd0de71734dade39e1d43db9173cfbc71d68a267970b229",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/R2/20261109_153801_coverage_v8_table_L2plus90_auto/07_holdout_chirp",
+        "manifest_sha256": "3bc16874eb44484c5a1b96c44e4e0bac02a81cfb5ed2ab8ffc3eb4d958ba7ea1",
+        "samples": 5600,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 5600,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "2178df9c9ab17d645fd0de71734dade39e1d43db9173cfbc71d68a267970b229",
+          "joint_max_gap_s": 0.008001487000001362,
+          "command_max_gap_s": 0.007674422000036429,
+          "imu_max_gap_s": 0.016096774999823538,
+          "health_max_gap_s": 0.010380086999703053,
+          "max_base_rotation_rad": 0.02087333903040492,
+          "max_base_gyro_rad_s": 0.15724832327032182,
+          "fixed_base_accepted": true,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": false,
+          "admission": "fixed_base_screen",
+          "warnings": [],
+          "max_tracking_error_rad": 0.05056449259118913,
+          "active_joints": [
+            "R2"
+          ],
+          "active_joint": "R2",
+          "motor_max_mos_c": 45.0,
+          "motor_max_rotor_c": 35.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "R2",
+          "amplitude": 0.164,
+          "f0": 0.35,
+          "f1": 1.6497768491233056,
+          "duration": 24.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 0.7,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_refresh_dataset_20261109/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.002877470338717103,
+      "new_rmse_rad": 0.002871822565793991,
+      "curve_prediction_difference_rmse_rad": 0.00046255727647803724,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.02087333903040492,
+      "max_base_gyro_rad_s": 0.15724832327032182
+    },
+    {
+      "entry": {
+        "joint": "R2",
+        "origin": "coverage",
+        "name": "07_holdout_fast",
+        "group": 7,
+        "role": "holdout",
+        "file": "R2/validation/07_holdout_fast.pt",
+        "sha256": "bb051ce320e7f3848681deb2fb999531acd00379500e57f7d9df3d3c42bbaa02",
+        "raw_sha256": "e792038541c7c6257a4516932aa426e7b85a2bc1746fecd0a23daea0e431a057",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/R2/20261109_153801_coverage_v8_table_L2plus90_auto/07_holdout_fast",
+        "manifest_sha256": "02ae811f8dd34df0c461b669dcda189fd175a355bfef3859f0562436f7c8d8b8",
+        "samples": 4800,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 4800,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "e792038541c7c6257a4516932aa426e7b85a2bc1746fecd0a23daea0e431a057",
+          "joint_max_gap_s": 0.007759462999729294,
+          "command_max_gap_s": 0.007483523999781028,
+          "imu_max_gap_s": 0.013221886999872368,
+          "health_max_gap_s": 0.008249364000221249,
+          "max_base_rotation_rad": 0.04278121133842976,
+          "max_base_gyro_rad_s": 0.7716008190515077,
+          "fixed_base_accepted": false,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": true,
+          "admission": "exploratory_moving_base",
+          "warnings": [
+            "Base motion exceeds fixed-base screening thresholds; exploratory results may include support/body dynamics."
+          ],
+          "max_tracking_error_rad": 0.09215359128215417,
+          "active_joints": [
+            "R2"
+          ],
+          "active_joint": "R2",
+          "motor_max_mos_c": 45.0,
+          "motor_max_rotor_c": 39.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "R2",
+          "amplitude": 0.13461563468565596,
+          "f0": 2.27,
+          "f1": 2.27,
+          "duration": 20.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 1.5707963267948966,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_refresh_dataset_20261109/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.0068513317964971066,
+      "new_rmse_rad": 0.0064818961545825005,
+      "curve_prediction_difference_rmse_rad": 0.0012708832509815693,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": false,
+      "max_base_rotation_rad": 0.04278121133842976,
+      "max_base_gyro_rad_s": 0.7716008190515077
+    },
+    {
+      "entry": {
+        "joint": "R2",
+        "origin": "coverage",
+        "name": "07_holdout_multisine",
+        "group": 7,
+        "role": "holdout",
+        "file": "R2/validation/07_holdout_multisine.pt",
+        "sha256": "23fe2ebbd9f6781f751526af68d1461adbb6b0134fb068bbef6962249cc3ea53",
+        "raw_sha256": "392a82159fcb41593b61dcf02089c3820744336b14d15d5d9912aaa11a6b35e6",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/R2/20261109_153801_coverage_v8_table_L2plus90_auto/07_holdout_multisine",
+        "manifest_sha256": "354b508b3d4c4069e1a157dd9f6385e730d052ee1b00cf7a53fc3f2c4b765846",
+        "samples": 5600,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 5600,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "392a82159fcb41593b61dcf02089c3820744336b14d15d5d9912aaa11a6b35e6",
+          "joint_max_gap_s": 0.0078434870001729,
+          "command_max_gap_s": 0.0072053300000334275,
+          "imu_max_gap_s": 0.013385353999638028,
+          "health_max_gap_s": 0.011574538000331813,
+          "max_base_rotation_rad": 0.023476130959362507,
+          "max_base_gyro_rad_s": 0.24838028495599362,
+          "fixed_base_accepted": true,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": false,
+          "admission": "fixed_base_screen",
+          "warnings": [],
+          "max_tracking_error_rad": 0.06956999921996868,
+          "active_joints": [
+            "R2"
+          ],
+          "active_joint": "R2",
+          "motor_max_mos_c": 45.0,
+          "motor_max_rotor_c": 37.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "R2",
+          "amplitude": 0.12982050260044797,
+          "f0": 1.5,
+          "f1": 1.5,
+          "duration": 24.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 1.1,
+          "harmonics": [
+            1.0,
+            0.2,
+            0.1
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_refresh_dataset_20261109/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.005402204114943743,
+      "new_rmse_rad": 0.005656139925122261,
+      "curve_prediction_difference_rmse_rad": 0.0007189952302724123,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.023476130959362507,
+      "max_base_gyro_rad_s": 0.24838028495599362
+    },
+    {
+      "entry": {
+        "joint": "R3",
+        "origin": "coverage",
+        "name": "07_holdout_chirp",
+        "group": 7,
+        "role": "holdout",
+        "file": "R3/validation/07_holdout_chirp.pt",
+        "sha256": "2ef6151505e0833d14aabd296d6dd49899b661e27dcaa9f8575e8da8574417e9",
+        "raw_sha256": "317655f95f53f1c34f7153efb0da0d45c37411638f815cd2bf30a37f335589fb",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/R3/20261109_154929_coverage_v8_table_L2plus90_auto/07_holdout_chirp",
+        "manifest_sha256": "bf0edcd727ca792534afb0c8efe01ade1eb86e3233b218e25d6f64346145ea0b",
+        "samples": 5600,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 5600,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "317655f95f53f1c34f7153efb0da0d45c37411638f815cd2bf30a37f335589fb",
+          "joint_max_gap_s": 0.008063549999860697,
+          "command_max_gap_s": 0.007104009999693517,
+          "imu_max_gap_s": 0.013031303999923693,
+          "health_max_gap_s": 0.008599317000062001,
+          "max_base_rotation_rad": 0.0015190163382237554,
+          "max_base_gyro_rad_s": 0.009163751345708435,
+          "fixed_base_accepted": true,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": false,
+          "admission": "fixed_base_screen",
+          "warnings": [],
+          "max_tracking_error_rad": 0.0754164748824991,
+          "active_joints": [
+            "R3"
+          ],
+          "active_joint": "R3",
+          "motor_max_mos_c": 45.0,
+          "motor_max_rotor_c": 33.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "R3",
+          "amplitude": 0.36079999999999995,
+          "f0": 0.35,
+          "f1": 1.312322493620811,
+          "duration": 24.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 0.7,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_refresh_dataset_20261109/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.0013685952872037888,
+      "new_rmse_rad": 0.0013691644417122006,
+      "curve_prediction_difference_rmse_rad": 2.4954201762739103e-06,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.0015190163382237554,
+      "max_base_gyro_rad_s": 0.009163751345708435
+    },
+    {
+      "entry": {
+        "joint": "R3",
+        "origin": "coverage",
+        "name": "07_holdout_fast",
+        "group": 7,
+        "role": "holdout",
+        "file": "R3/validation/07_holdout_fast.pt",
+        "sha256": "22b986da6aac910aa029ecc04fc35edfa645806af7745e03f5dbc58c574a50cf",
+        "raw_sha256": "3e7d119d21b2da2609f3ed6eda91c8583947c9413debe7f74e5b9434130f3906",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/R3/20261109_154929_coverage_v8_table_L2plus90_auto/07_holdout_fast",
+        "manifest_sha256": "527ccd83727f25648dfdf88337a0adf995cdd4ecc943d72c6701f60f4dfaa4f8",
+        "samples": 4800,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 4800,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "3e7d119d21b2da2609f3ed6eda91c8583947c9413debe7f74e5b9434130f3906",
+          "joint_max_gap_s": 0.008167410999703861,
+          "command_max_gap_s": 0.007127809999929013,
+          "imu_max_gap_s": 0.014866605999941385,
+          "health_max_gap_s": 0.008145636999870476,
+          "max_base_rotation_rad": 0.005528916503995496,
+          "max_base_gyro_rad_s": 0.031203338865171855,
+          "fixed_base_accepted": true,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": false,
+          "admission": "fixed_base_screen",
+          "warnings": [],
+          "max_tracking_error_rad": 0.09805512325121724,
+          "active_joints": [
+            "R3"
+          ],
+          "active_joint": "R3",
+          "motor_max_mos_c": 45.0,
+          "motor_max_rotor_c": 33.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "R3",
+          "amplitude": 0.23557736069989796,
+          "f0": 2.27,
+          "f1": 2.27,
+          "duration": 20.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 1.5707963267948966,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_refresh_dataset_20261109/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.0020177634432911873,
+      "new_rmse_rad": 0.0020181082654744387,
+      "curve_prediction_difference_rmse_rad": 6.147050044091884e-06,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.005528916503995496,
+      "max_base_gyro_rad_s": 0.031203338865171855
+    },
+    {
+      "entry": {
+        "joint": "R3",
+        "origin": "coverage",
+        "name": "07_holdout_multisine",
+        "group": 7,
+        "role": "holdout",
+        "file": "R3/validation/07_holdout_multisine.pt",
+        "sha256": "2f368194dd662c3895fda5f536b5177a60fee4c56d00e363d4f0dfdb33699c78",
+        "raw_sha256": "996e1bfb739cd2205305c483c0cb2e7a608facd4ee87f2473b5c5673ff7783b6",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/R3/20261109_154929_coverage_v8_table_L2plus90_auto/07_holdout_multisine",
+        "manifest_sha256": "f0820bffc29390ee397547dea02e5a8a839b9ffdf200cc7c4b0184e615f2636c",
+        "samples": 5600,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 5600,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "996e1bfb739cd2205305c483c0cb2e7a608facd4ee87f2473b5c5673ff7783b6",
+          "joint_max_gap_s": 0.008078629999999976,
+          "command_max_gap_s": 0.007258965999881184,
+          "imu_max_gap_s": 0.013261456000236649,
+          "health_max_gap_s": 0.008223564999752853,
+          "max_base_rotation_rad": 0.0023110348646250465,
+          "max_base_gyro_rad_s": 0.017633264330756602,
+          "fixed_base_accepted": true,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": false,
+          "admission": "fixed_base_screen",
+          "warnings": [],
+          "max_tracking_error_rad": 0.08193675690452712,
+          "active_joints": [
+            "R3"
+          ],
+          "active_joint": "R3",
+          "motor_max_mos_c": 45.0,
+          "motor_max_rotor_c": 33.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "R3",
+          "amplitude": 0.22718587955078398,
+          "f0": 1.5,
+          "f1": 1.5,
+          "duration": 24.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 1.1,
+          "harmonics": [
+            1.0,
+            0.2,
+            0.1
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_refresh_dataset_20261109/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.001169024151749909,
+      "new_rmse_rad": 0.0011699561728164554,
+      "curve_prediction_difference_rmse_rad": 5.8960708884114865e-06,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.0023110348646250465,
+      "max_base_gyro_rad_s": 0.017633264330756602
+    },
+    {
+      "entry": {
+        "joint": "R4",
+        "origin": "coverage",
+        "name": "07_holdout_chirp",
+        "group": 7,
+        "role": "holdout",
+        "file": "R4/validation/07_holdout_chirp.pt",
+        "sha256": "4a0a1747ea76b7fc8af4dee5cc8b97d7395946dbc223d3efec1a529febc0662b",
+        "raw_sha256": "7cc09d17788240bc359e6c067042129cae9863baa4aec7c8f467c132a7841090",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/R4/20261109_160114_coverage_v8_table_L2plus90_auto/07_holdout_chirp",
+        "manifest_sha256": "0e8daf1d147bdcd6d6b2fbedb122c36af3aa4424b01069195c3ed837e1c76a8e",
+        "samples": 5600,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 5600,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "7cc09d17788240bc359e6c067042129cae9863baa4aec7c8f467c132a7841090",
+          "joint_max_gap_s": 0.008301051999751508,
+          "command_max_gap_s": 0.007301194000319811,
+          "imu_max_gap_s": 0.013724136999826442,
+          "health_max_gap_s": 0.008436315999915678,
+          "max_base_rotation_rad": 0.019858736567927568,
+          "max_base_gyro_rad_s": 0.23766858405899066,
+          "fixed_base_accepted": true,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": false,
+          "admission": "fixed_base_screen",
+          "warnings": [],
+          "max_tracking_error_rad": 0.12391477688425856,
+          "active_joints": [
+            "R4"
+          ],
+          "active_joint": "R4",
+          "motor_max_mos_c": 46.0,
+          "motor_max_rotor_c": 36.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "R4",
+          "amplitude": 0.5329999999999999,
+          "f0": 0.35,
+          "f1": 1.446727390769668,
+          "duration": 24.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 0.7,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_refresh_dataset_20261109/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.004517968278378248,
+      "new_rmse_rad": 0.0026116815861314535,
+      "curve_prediction_difference_rmse_rad": 0.0034742660354822874,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.019858736567927568,
+      "max_base_gyro_rad_s": 0.23766858405899066
+    },
+    {
+      "entry": {
+        "joint": "R4",
+        "origin": "coverage",
+        "name": "07_holdout_fast",
+        "group": 7,
+        "role": "holdout",
+        "file": "R4/validation/07_holdout_fast.pt",
+        "sha256": "f5c04303116bf4423a24b01509085d584d35b6839317d484288182b715c0256d",
+        "raw_sha256": "f43a0d76670ee3df680dab76fb945098b4889f193f32fe924f10c6490139fdde",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/R4/20261109_160114_coverage_v8_table_L2plus90_auto/07_holdout_fast",
+        "manifest_sha256": "5474c6fdc881a130c61ff1c6e23f091331055b33019ca0bc3ae63c12a8d254bd",
+        "samples": 4800,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 4800,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "f43a0d76670ee3df680dab76fb945098b4889f193f32fe924f10c6490139fdde",
+          "joint_max_gap_s": 0.008526800000254298,
+          "command_max_gap_s": 0.008153351000146358,
+          "imu_max_gap_s": 0.013720337999984622,
+          "health_max_gap_s": 0.009524234999844339,
+          "max_base_rotation_rad": 0.2531250847149411,
+          "max_base_gyro_rad_s": 1.5508911002822823,
+          "fixed_base_accepted": false,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": true,
+          "admission": "exploratory_moving_base",
+          "warnings": [
+            "Base motion exceeds fixed-base screening thresholds; exploratory results may include support/body dynamics."
+          ],
+          "max_tracking_error_rad": 0.19982587620496017,
+          "active_joints": [
+            "R4"
+          ],
+          "active_joint": "R4",
+          "motor_max_mos_c": 46.0,
+          "motor_max_rotor_c": 41.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "R4",
+          "amplitude": 0.38365455885411953,
+          "f0": 2.27,
+          "f1": 2.27,
+          "duration": 20.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 1.5707963267948966,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_refresh_dataset_20261109/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.00805029645562172,
+      "new_rmse_rad": 0.007724968250840902,
+      "curve_prediction_difference_rmse_rad": 0.005761595908552408,
+      "old_saturation_fraction": 0.049791666666666665,
+      "new_saturation_fraction": 0.19958333333333333,
+      "fixed_base_accepted": false,
+      "max_base_rotation_rad": 0.2531250847149411,
+      "max_base_gyro_rad_s": 1.5508911002822823
+    },
+    {
+      "entry": {
+        "joint": "R4",
+        "origin": "coverage",
+        "name": "07_holdout_multisine",
+        "group": 7,
+        "role": "holdout",
+        "file": "R4/validation/07_holdout_multisine.pt",
+        "sha256": "a6691bc8f557023a094dbfe9414acb2984707a9354accfcdd0ae1df55115e4dd",
+        "raw_sha256": "8355fde8eb3a1db6af4b36b2036c769e1cb56809dc4742643d79ce33698bf162",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/R4/20261109_160114_coverage_v8_table_L2plus90_auto/07_holdout_multisine",
+        "manifest_sha256": "0cc62ea526e3370004b7f4b36392106cf1ea5db57689913316f02c497c120d37",
+        "samples": 5600,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 5600,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "8355fde8eb3a1db6af4b36b2036c769e1cb56809dc4742643d79ce33698bf162",
+          "joint_max_gap_s": 0.00831239099989034,
+          "command_max_gap_s": 0.008154055999966658,
+          "imu_max_gap_s": 0.012777048000316427,
+          "health_max_gap_s": 0.010203825999724359,
+          "max_base_rotation_rad": 0.07254995534537291,
+          "max_base_gyro_rad_s": 0.9488379144589549,
+          "fixed_base_accepted": false,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": true,
+          "admission": "exploratory_moving_base",
+          "warnings": [
+            "Base motion exceeds fixed-base screening thresholds; exploratory results may include support/body dynamics."
+          ],
+          "max_tracking_error_rad": 0.14680013755899568,
+          "active_joints": [
+            "R4"
+          ],
+          "active_joint": "R4",
+          "motor_max_mos_c": 46.0,
+          "motor_max_rotor_c": 39.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "R4",
+          "amplitude": 0.36998843241127677,
+          "f0": 1.5,
+          "f1": 1.5,
+          "duration": 24.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 1.1,
+          "harmonics": [
+            1.0,
+            0.2,
+            0.1
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_refresh_dataset_20261109/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.005800236947834492,
+      "new_rmse_rad": 0.005210446193814278,
+      "curve_prediction_difference_rmse_rad": 0.003162101609632373,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.015535714285714286,
+      "fixed_base_accepted": false,
+      "max_base_rotation_rad": 0.07254995534537291,
+      "max_base_gyro_rad_s": 0.9488379144589549
+    },
+    {
+      "entry": {
+        "joint": "R5",
+        "origin": "coverage",
+        "name": "07_holdout_chirp",
+        "group": 7,
+        "role": "holdout",
+        "file": "R5/validation/07_holdout_chirp.pt",
+        "sha256": "831a9cfde04e57db522252e59c615b9d9ff162baff2ac1d0a14c96c470924fc7",
+        "raw_sha256": "9118db7ed07372c652ef890bb0107fdca00bda88b889b759849fdcf5f6bf501a",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/R5/20261109_161135_coverage_v8_table_L2plus90_auto/07_holdout_chirp",
+        "manifest_sha256": "214ce022a4d4456add551588f2b32b788063d2da127c93233ed1bfe20a72364c",
+        "samples": 5600,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 5600,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "9118db7ed07372c652ef890bb0107fdca00bda88b889b759849fdcf5f6bf501a",
+          "joint_max_gap_s": 0.007798029999321443,
+          "command_max_gap_s": 0.0076923159995203605,
+          "imu_max_gap_s": 0.013394271999459306,
+          "health_max_gap_s": 0.008456460000161314,
+          "max_base_rotation_rad": 0.00908079208912246,
+          "max_base_gyro_rad_s": 0.04155896784454689,
+          "fixed_base_accepted": true,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": false,
+          "admission": "fixed_base_screen",
+          "warnings": [],
+          "max_tracking_error_rad": 0.07342255409565435,
+          "active_joints": [
+            "R5"
+          ],
+          "active_joint": "R5",
+          "motor_max_mos_c": 45.0,
+          "motor_max_rotor_c": 34.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "R5",
+          "amplitude": 0.27879999999999994,
+          "f0": 0.35,
+          "f1": 1.6982996976269324,
+          "duration": 24.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 0.7,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_refresh_dataset_20261109/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.0015184305375441909,
+      "new_rmse_rad": 0.001518285134807229,
+      "curve_prediction_difference_rmse_rad": 1.3881009408578393e-06,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.00908079208912246,
+      "max_base_gyro_rad_s": 0.04155896784454689
+    },
+    {
+      "entry": {
+        "joint": "R5",
+        "origin": "coverage",
+        "name": "07_holdout_fast",
+        "group": 7,
+        "role": "holdout",
+        "file": "R5/validation/07_holdout_fast.pt",
+        "sha256": "53d70613e3361318b8820fe3448a47e86bdbfd2c02917207b257261f6bcf8c21",
+        "raw_sha256": "2d08d2d17461038ef6908c7206c6e648dbf317bdf7468aab45fa77a13cab74b8",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/R5/20261109_161135_coverage_v8_table_L2plus90_auto/07_holdout_fast",
+        "manifest_sha256": "4390b448929dcb612e16cce73f1e46af21e7f7f9966d96a4a03c9e88b2f834db",
+        "samples": 4800,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 4800,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "2d08d2d17461038ef6908c7206c6e648dbf317bdf7468aab45fa77a13cab74b8",
+          "joint_max_gap_s": 0.008181289000276593,
+          "command_max_gap_s": 0.007188110000242887,
+          "imu_max_gap_s": 0.01281633599955967,
+          "health_max_gap_s": 0.008675248999679752,
+          "max_base_rotation_rad": 0.035863927686108556,
+          "max_base_gyro_rad_s": 0.2769523786265599,
+          "fixed_base_accepted": false,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": true,
+          "admission": "exploratory_moving_base",
+          "warnings": [
+            "Base motion exceeds fixed-base screening thresholds; exploratory results may include support/body dynamics."
+          ],
+          "max_tracking_error_rad": 0.09616072428809597,
+          "active_joints": [
+            "R5"
+          ],
+          "active_joint": "R5",
+          "motor_max_mos_c": 45.0,
+          "motor_max_rotor_c": 34.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "R5",
+          "amplitude": 0.23557736069989796,
+          "f0": 2.27,
+          "f1": 2.27,
+          "duration": 20.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 1.5707963267948966,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_refresh_dataset_20261109/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.0019338654819875956,
+      "new_rmse_rad": 0.0019329310161992908,
+      "curve_prediction_difference_rmse_rad": 4.71454359285417e-06,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": false,
+      "max_base_rotation_rad": 0.035863927686108556,
+      "max_base_gyro_rad_s": 0.2769523786265599
+    },
+    {
+      "entry": {
+        "joint": "R5",
+        "origin": "coverage",
+        "name": "07_holdout_multisine",
+        "group": 7,
+        "role": "holdout",
+        "file": "R5/validation/07_holdout_multisine.pt",
+        "sha256": "4cef29d692f2ee0506f064f71f7fddd049ae306d94f8cfcf4dc7f92ff17376f9",
+        "raw_sha256": "b204052590be45470c7655d9a046184d9c664b7b93a9bfe424dd26f503e2b2d9",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/R5/20261109_161135_coverage_v8_table_L2plus90_auto/07_holdout_multisine",
+        "manifest_sha256": "b412d42d935bd491ca45d4a0980c0d5b01bfa81c13313f29fa42f6540a19ef07",
+        "samples": 5600,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 5600,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "b204052590be45470c7655d9a046184d9c664b7b93a9bfe424dd26f503e2b2d9",
+          "joint_max_gap_s": 0.008031243000004906,
+          "command_max_gap_s": 0.007029673999568331,
+          "imu_max_gap_s": 0.013199345999964862,
+          "health_max_gap_s": 0.008227427000747412,
+          "max_base_rotation_rad": 0.0324551357624442,
+          "max_base_gyro_rad_s": 0.07941759254094975,
+          "fixed_base_accepted": true,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": false,
+          "admission": "fixed_base_screen",
+          "warnings": [],
+          "max_tracking_error_rad": 0.07801000303287758,
+          "active_joints": [
+            "R5"
+          ],
+          "active_joint": "R5",
+          "motor_max_mos_c": 45.0,
+          "motor_max_rotor_c": 34.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "R5",
+          "amplitude": 0.22718587955078398,
+          "f0": 1.5,
+          "f1": 1.5,
+          "duration": 24.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 1.1,
+          "harmonics": [
+            1.0,
+            0.2,
+            0.1
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_refresh_dataset_20261109/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.0014636971754953265,
+      "new_rmse_rad": 0.0014622760936617851,
+      "curve_prediction_difference_rmse_rad": 3.189981953255483e-06,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.0324551357624442,
+      "max_base_gyro_rad_s": 0.07941759254094975
+    },
+    {
+      "entry": {
+        "joint": "R6",
+        "origin": "previous",
+        "name": "previous_previous_07",
+        "group": 7,
+        "contract_origin": "previous",
+        "original_origin": "previous",
+        "file": "R6/validation/previous_previous_07.pt",
+        "sha256": "6b9a158fbb0eb49753288597b69b8dd7a2da717776cb41dd2b2803b1144ae8bc",
+        "raw_sha256": "d84583b248a7b95aed67586779f6521022203465cb8ef99c6fd0ac9aac0f85df",
+        "raw_recording": null,
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.0012887020129710436,
+      "new_rmse_rad": 0.0012888372875750065,
+      "curve_prediction_difference_rmse_rad": 2.3401055671001814e-07,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.025859931984490395,
+      "max_base_gyro_rad_s": 0.015978965908288956
+    },
+    {
+      "entry": {
+        "joint": "R6",
+        "origin": "previous",
+        "name": "previous_07_holdout_chirp",
+        "group": 7,
+        "contract_origin": "previous_highspeed",
+        "original_origin": "highspeed",
+        "file": "R6/validation/previous_07_holdout_chirp.pt",
+        "sha256": "13042f91ac3d85c3333af6089b8dfc9fd4d5defc3703ff7bb161da8478b153fa",
+        "raw_sha256": "bec2fea405f0916ab279a9e089f9d8a10f5f8787b79ee8c0e2036ac743bfa28b",
+        "raw_recording": "data/w1196_pace/robot_snapshot_20261106/R6/20261106_163852_highspeed_retest/07_holdout_chirp",
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.0016391838435083628,
+      "new_rmse_rad": 0.0016394994454458356,
+      "curve_prediction_difference_rmse_rad": 8.645860134492978e-07,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.00013558631670112782,
+      "max_base_gyro_rad_s": 0.0
+    },
+    {
+      "entry": {
+        "joint": "R6",
+        "origin": "previous",
+        "name": "previous_07_holdout_speed_2.5",
+        "group": 7,
+        "contract_origin": "previous_highspeed",
+        "original_origin": "highspeed",
+        "file": "R6/validation/previous_07_holdout_speed_2.5.pt",
+        "sha256": "a17bccd0a58d892b80164738b1a2041fdb25c3544311c52b327da2a6b022a4bf",
+        "raw_sha256": "a677c4612c74759726cb00d0ab2f8d480348296372e9aeec0a4cb93f8b55f02b",
+        "raw_recording": "data/w1196_pace/robot_snapshot_20261106/R6/20261106_163852_highspeed_retest/07_holdout_speed_2.5",
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.0020699326414614916,
+      "new_rmse_rad": 0.002070110756903887,
+      "curve_prediction_difference_rmse_rad": 1.473706788601703e-06,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.00013558534720155456,
+      "max_base_gyro_rad_s": 0.0
+    },
+    {
+      "entry": {
+        "joint": "R6",
+        "origin": "coverage",
+        "name": "07_holdout_chirp",
+        "group": 7,
+        "role": "holdout",
+        "file": "R6/validation/coverage_07_holdout_chirp.pt",
+        "sha256": "7d616a32834f5aa661b7f73f688265279ef8d712a04f9311d90a55765b7a056f",
+        "raw_sha256": "0045b31e2be516d1a00d124dee258dd9a7a7e04a26cc7d9d6585f193d1bafad1",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/R6/20261107_192235_coverage_v8_table_L2plus90_resume_speed3/07_holdout_chirp",
+        "manifest_sha256": "8646917cdbf42cb8a4659bccbb6466a28ea729ab077470a13fcbfa5c04b5958e",
+        "samples": 5600,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 5600,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "0045b31e2be516d1a00d124dee258dd9a7a7e04a26cc7d9d6585f193d1bafad1",
+          "joint_max_gap_s": 0.007867456999520073,
+          "command_max_gap_s": 0.007213176999357529,
+          "imu_max_gap_s": 0.013277690999530023,
+          "health_max_gap_s": 0.00830574700012221,
+          "max_base_rotation_rad": 0.0003031796191738106,
+          "max_base_gyro_rad_s": 0.003195793367922306,
+          "fixed_base_accepted": true,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": false,
+          "admission": "fixed_base_screen",
+          "warnings": [],
+          "max_tracking_error_rad": 0.11547311844852032,
+          "active_joints": [
+            "R6"
+          ],
+          "active_joint": "R6",
+          "motor_max_mos_c": 44.0,
+          "motor_max_rotor_c": 34.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "R6",
+          "amplitude": 0.2296,
+          "f0": 0.35,
+          "f1": 2.7,
+          "duration": 24.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 0.7,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.00247441534884274,
+      "new_rmse_rad": 0.002474361564964056,
+      "curve_prediction_difference_rmse_rad": 1.4372311625265866e-06,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.0003031796191738106,
+      "max_base_gyro_rad_s": 0.003195793367922306
+    },
+    {
+      "entry": {
+        "joint": "R6",
+        "origin": "coverage",
+        "name": "07_holdout_fast",
+        "group": 7,
+        "role": "holdout",
+        "file": "R6/validation/coverage_07_holdout_fast.pt",
+        "sha256": "783cdf62c7bade077b4354d6cebaf3345553d001db7c0969868634e08139ddfa",
+        "raw_sha256": "ccb4376d4bee2983cfd54f9cf4273c7cc7e558a69f123478243155d9c5228471",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/R6/20261107_192235_coverage_v8_table_L2plus90_resume_speed3/07_holdout_fast",
+        "manifest_sha256": "63b84f38ca1bab59cebcb7ff88f3f397ac015935ac4c38e157b278952334cb03",
+        "samples": 4800,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 4800,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "ccb4376d4bee2983cfd54f9cf4273c7cc7e558a69f123478243155d9c5228471",
+          "joint_max_gap_s": 0.010393830998509657,
+          "command_max_gap_s": 0.0072229969991894905,
+          "imu_max_gap_s": 0.013411823001661105,
+          "health_max_gap_s": 0.011229633997572819,
+          "max_base_rotation_rad": 0.005689111698531559,
+          "max_base_gyro_rad_s": 0.02012757837404189,
+          "fixed_base_accepted": true,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": false,
+          "admission": "fixed_base_screen",
+          "warnings": [],
+          "max_tracking_error_rad": 0.18539198365916187,
+          "active_joints": [
+            "R6"
+          ],
+          "active_joint": "R6",
+          "motor_max_mos_c": 44.0,
+          "motor_max_rotor_c": 35.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "R6",
+          "amplitude": 0.22918311805232927,
+          "f0": 4.0,
+          "f1": 4.0,
+          "duration": 20.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 1.5707963267948966,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.004727215971797705,
+      "new_rmse_rad": 0.0047272853553295135,
+      "curve_prediction_difference_rmse_rad": 3.4654754017537925e-06,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.005689111698531559,
+      "max_base_gyro_rad_s": 0.02012757837404189
+    },
+    {
+      "entry": {
+        "joint": "R6",
+        "origin": "coverage",
+        "name": "07_holdout_multisine",
+        "group": 7,
+        "role": "holdout",
+        "file": "R6/validation/coverage_07_holdout_multisine.pt",
+        "sha256": "cfd31695c2b74292d8e683c4164179e3bdb27db6a2b0b831518434a1ad592685",
+        "raw_sha256": "d3dc20cb83a025b4e51d2865b90a110cdbf541c40d08239538222da8f9535327",
+        "raw_directory": "data/w1196_pace/coverage_v8_raw/R6/20261107_192235_coverage_v8_table_L2plus90_resume_speed3/07_holdout_multisine",
+        "manifest_sha256": "adf5b402cf4b4b8b65f1cbaf8bdf735c6ca7efa33931410ce19b2a0a143be341",
+        "samples": 5600,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 5600,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "d3dc20cb83a025b4e51d2865b90a110cdbf541c40d08239538222da8f9535327",
+          "joint_max_gap_s": 0.008245878001616802,
+          "command_max_gap_s": 0.007303100999706658,
+          "imu_max_gap_s": 0.015383187997940695,
+          "health_max_gap_s": 0.008064082998316735,
+          "max_base_rotation_rad": 0.00013558584832888871,
+          "max_base_gyro_rad_s": 0.0,
+          "fixed_base_accepted": true,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": false,
+          "admission": "fixed_base_screen",
+          "warnings": [],
+          "max_tracking_error_rad": 0.09772820139835767,
+          "active_joints": [
+            "R6"
+          ],
+          "active_joint": "R6",
+          "motor_max_mos_c": 44.0,
+          "motor_max_rotor_c": 35.0,
+          "accepted": true
+        },
+        "wave": {
+          "joint": "R6",
+          "amplitude": 0.22400000000000003,
+          "f0": 1.5,
+          "f1": 1.5,
+          "duration": 24.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 1.1,
+          "harmonics": [
+            1.0,
+            0.2,
+            0.1
+          ]
+        },
+        "source_manifest": "data/w1196_pace/coverage_subset_dataset_20261107/manifest.json",
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.002020797226577997,
+      "new_rmse_rad": 0.002020815620198846,
+      "curve_prediction_difference_rmse_rad": 1.0933567864412908e-06,
+      "old_saturation_fraction": 0.0,
+      "new_saturation_fraction": 0.0,
+      "fixed_base_accepted": true,
+      "max_base_rotation_rad": 0.00013558584832888871,
+      "max_base_gyro_rad_s": 0.0
+    },
+    {
+      "entry": {
+        "joint": "R1",
+        "origin": "supplement",
+        "name": "02_2.3Hz_independent_validation",
+        "group": 7,
+        "role": "holdout",
+        "file": "validation/02_2.3Hz_independent_validation.pt",
+        "sha256": "b3b68993f60925326259add928de7baec59dd55bc7f6f034124a9aba921f8cdb",
+        "raw_sha256": "bf7e2c0985bd8b81537f622c0e9a3046afc35c51115ab911f42900ab5ade184d",
+        "wave": {
+          "joint": "R1",
+          "amplitude": 0.23250461251685584,
+          "f0": 2.3,
+          "f1": 2.3,
+          "duration": 16.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 0.0,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "samples": 4000,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 4000,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "bf7e2c0985bd8b81537f622c0e9a3046afc35c51115ab911f42900ab5ade184d",
+          "joint_max_gap_s": 0.012256646998139331,
+          "command_max_gap_s": 0.008639224000944523,
+          "imu_max_gap_s": 0.018305125999177108,
+          "health_max_gap_s": 0.01440850099970703,
+          "max_base_rotation_rad": 0.251195410073199,
+          "max_base_gyro_rad_s": 3.6034960355252856,
+          "fixed_base_accepted": false,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": true,
+          "admission": "exploratory_moving_base",
+          "warnings": [
+            "Base motion exceeds fixed-base screening thresholds; exploratory results may include support/body dynamics."
+          ],
+          "max_tracking_error_rad": 0.16317062693407366,
+          "active_joints": [
+            "R1"
+          ],
+          "active_joint": "R1",
+          "motor_max_mos_c": 38.0,
+          "motor_max_rotor_c": 34.0,
+          "accepted": true
+        },
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.029389990493655205,
+      "new_rmse_rad": 0.015243950299918652,
+      "curve_prediction_difference_rmse_rad": 0.01636601984500885,
+      "old_saturation_fraction": 0.0585,
+      "new_saturation_fraction": 0.164,
+      "fixed_base_accepted": false,
+      "max_base_rotation_rad": 0.251195410073199,
+      "max_base_gyro_rad_s": 3.6034960355252856
+    },
+    {
+      "entry": {
+        "joint": "R1",
+        "origin": "supplement",
+        "name": "07_2.3Hz_independent_validation",
+        "group": 7,
+        "role": "holdout",
+        "file": "validation/07_2.3Hz_independent_validation.pt",
+        "sha256": "69912f0095a934ce0825a245f15351deacaed67d0465ee1935bf70648a9f01e2",
+        "raw_sha256": "02e05c391de311e2d4190a801732f0cb0a111706666da5e73220a1c918cc0b0f",
+        "wave": {
+          "joint": "R1",
+          "amplitude": 0.23250461251685584,
+          "f0": 2.3,
+          "f1": 2.3,
+          "duration": 16.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 0.0,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "samples": 4000,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 4000,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "02e05c391de311e2d4190a801732f0cb0a111706666da5e73220a1c918cc0b0f",
+          "joint_max_gap_s": 0.012745377996907337,
+          "command_max_gap_s": 0.009350867996545276,
+          "imu_max_gap_s": 0.014708052000059979,
+          "health_max_gap_s": 0.017146721998869907,
+          "max_base_rotation_rad": 0.4137722213857434,
+          "max_base_gyro_rad_s": 4.095074095897312,
+          "fixed_base_accepted": false,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": true,
+          "admission": "exploratory_moving_base",
+          "warnings": [
+            "Base motion exceeds fixed-base screening thresholds; exploratory results may include support/body dynamics."
+          ],
+          "max_tracking_error_rad": 0.17658761228319053,
+          "active_joints": [
+            "R1"
+          ],
+          "active_joint": "R1",
+          "motor_max_mos_c": 41.0,
+          "motor_max_rotor_c": 41.0,
+          "accepted": true
+        },
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.03251006081700325,
+      "new_rmse_rad": 0.018634140491485596,
+      "curve_prediction_difference_rmse_rad": 0.016311492770910263,
+      "old_saturation_fraction": 0.06175,
+      "new_saturation_fraction": 0.16675,
+      "fixed_base_accepted": false,
+      "max_base_rotation_rad": 0.4137722213857434,
+      "max_base_gyro_rad_s": 4.095074095897312
+    }
+  ],
+  "previous_rmse_deg": [
+    0.6798798441886902,
+    0.3807390630245209,
+    0.0960848480463028,
+    0.4576083719730377,
+    0.08551924675703049,
+    0.17425411939620972,
+    1.4418938159942627,
+    0.30390965938568115,
+    0.08944407850503922,
+    0.36064809560775757,
+    0.09465589374303818,
+    0.1501127928495407
+  ],
+  "final_rmse_deg": [
+    0.5444820523262024,
+    0.38115376234054565,
+    0.096077099442482,
+    0.37373340129852295,
+    0.08549883961677551,
+    0.1742609739303589,
+    0.8681564331054688,
+    0.30001378059387207,
+    0.08947545289993286,
+    0.32011333107948303,
+    0.09460840374231339,
+    0.15011750161647797
+  ],
+  "strict_no_regression": false,
+  "fixed_base": true,
+  "recorded_initial_orientation": true,
+  "simulation_dt": 0.005,
+  "hardware_or_training_modified": false,
+  "scope": "Recorded joint-identification holdouts; not walking/contact acceptance",
+  "supplement_2p3_hz": [
+    {
+      "entry": {
+        "joint": "R1",
+        "origin": "supplement",
+        "name": "02_2.3Hz_independent_validation",
+        "group": 7,
+        "role": "holdout",
+        "file": "validation/02_2.3Hz_independent_validation.pt",
+        "sha256": "b3b68993f60925326259add928de7baec59dd55bc7f6f034124a9aba921f8cdb",
+        "raw_sha256": "bf7e2c0985bd8b81537f622c0e9a3046afc35c51115ab911f42900ab5ade184d",
+        "wave": {
+          "joint": "R1",
+          "amplitude": 0.23250461251685584,
+          "f0": 2.3,
+          "f1": 2.3,
+          "duration": 16.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 0.0,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "samples": 4000,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 4000,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "bf7e2c0985bd8b81537f622c0e9a3046afc35c51115ab911f42900ab5ade184d",
+          "joint_max_gap_s": 0.012256646998139331,
+          "command_max_gap_s": 0.008639224000944523,
+          "imu_max_gap_s": 0.018305125999177108,
+          "health_max_gap_s": 0.01440850099970703,
+          "max_base_rotation_rad": 0.251195410073199,
+          "max_base_gyro_rad_s": 3.6034960355252856,
+          "fixed_base_accepted": false,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": true,
+          "admission": "exploratory_moving_base",
+          "warnings": [
+            "Base motion exceeds fixed-base screening thresholds; exploratory results may include support/body dynamics."
+          ],
+          "max_tracking_error_rad": 0.16317062693407366,
+          "active_joints": [
+            "R1"
+          ],
+          "active_joint": "R1",
+          "motor_max_mos_c": 38.0,
+          "motor_max_rotor_c": 34.0,
+          "accepted": true
+        },
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.029389990493655205,
+      "new_rmse_rad": 0.015243950299918652,
+      "curve_prediction_difference_rmse_rad": 0.01636601984500885,
+      "old_saturation_fraction": 0.0585,
+      "new_saturation_fraction": 0.164,
+      "fixed_base_accepted": false,
+      "max_base_rotation_rad": 0.251195410073199,
+      "max_base_gyro_rad_s": 3.6034960355252856
+    },
+    {
+      "entry": {
+        "joint": "R1",
+        "origin": "supplement",
+        "name": "07_2.3Hz_independent_validation",
+        "group": 7,
+        "role": "holdout",
+        "file": "validation/07_2.3Hz_independent_validation.pt",
+        "sha256": "69912f0095a934ce0825a245f15351deacaed67d0465ee1935bf70648a9f01e2",
+        "raw_sha256": "02e05c391de311e2d4190a801732f0cb0a111706666da5e73220a1c918cc0b0f",
+        "wave": {
+          "joint": "R1",
+          "amplitude": 0.23250461251685584,
+          "f0": 2.3,
+          "f1": 2.3,
+          "duration": 16.0,
+          "before": 2.0,
+          "after": 2.0,
+          "taper": 3.0,
+          "phase": 0.0,
+          "harmonics": [
+            1.0
+          ]
+        },
+        "samples": 4000,
+        "quality": {
+          "joint_names": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "dt": 0.005,
+          "samples": 4000,
+          "time_basis": "host monotonic receipt; no cross-correlation shift; command is zero-order held",
+          "raw_sha256": "02e05c391de311e2d4190a801732f0cb0a111706666da5e73220a1c918cc0b0f",
+          "joint_max_gap_s": 0.012745377996907337,
+          "command_max_gap_s": 0.009350867996545276,
+          "imu_max_gap_s": 0.014708052000059979,
+          "health_max_gap_s": 0.017146721998869907,
+          "max_base_rotation_rad": 0.4137722213857434,
+          "max_base_gyro_rad_s": 4.095074095897312,
+          "fixed_base_accepted": false,
+          "base_motion_thresholds": {
+            "rotation_rad": 0.12,
+            "gyro_rad_s": 0.25
+          },
+          "base_motion_override_requested": true,
+          "base_motion_override_applied": true,
+          "admission": "exploratory_moving_base",
+          "warnings": [
+            "Base motion exceeds fixed-base screening thresholds; exploratory results may include support/body dynamics."
+          ],
+          "max_tracking_error_rad": 0.17658761228319053,
+          "active_joints": [
+            "R1"
+          ],
+          "active_joint": "R1",
+          "motor_max_mos_c": 41.0,
+          "motor_max_rotor_c": 41.0,
+          "accepted": true
+        },
+        "dataset_role": "validation"
+      },
+      "old_rmse_rad": 0.03251006081700325,
+      "new_rmse_rad": 0.018634140491485596,
+      "curve_prediction_difference_rmse_rad": 0.016311492770910263,
+      "old_saturation_fraction": 0.06175,
+      "new_saturation_fraction": 0.16675,
+      "fixed_base_accepted": false,
+      "max_base_rotation_rad": 0.4137722213857434,
+      "max_base_gyro_rad_s": 4.095074095897312
+    }
+  ]
+}

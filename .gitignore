@@ -13,6 +13,7 @@
 **/*.usda
 **/*.usdc
 **/*.usdz
+!source/unitree_rl_lab/unitree_rl_lab/assets/robots/w1196/**/*.usd
 
 # Python
 .DS_Store
@@ -73,3 +74,10 @@ datasets
 
 # Mimic
 *.npz
+
+# ROS generated artifacts and isolated Python 3.10 runtime
+deploy/**/install/
+deploy/**/log/
+deploy/.venv/
+deploy/policies/**/exported/*.onnx
+deploy/runtime/

@@ -1,0 +1,23 @@
+{
+  "checkpoint": "logs/rsl_rl/w1196_v8_flat_stand_pose/2026-11-20_from75000_4096_seed42/model_76600.pt",
+  "checkpoint_sha256": "32be3fe803e03b3fcc122df5eaeafd57870c345afd84c61d5fd9fa7a71027588",
+  "iteration": 76600,
+  "observation_dim": 705,
+  "robot_model": "w1196",
+  "validation": "Derived deployment actor, ONNX checked against the two-pass source ONNX.",
+  "files": {
+    "params/agent.yaml": "ceefbb16387db23e4a57a71d8ea9d6a3d764139dbc65c198122a2f1a08ec11bb",
+    "params/deploy.yaml": "d31c5e9cf804c62acbf52f9b0082f20503f259fe7d65ccc46ed49264c417c054",
+    "params/env.yaml": "9fc8e0ff9cfbed71430835bded45c2f9602b49aca9aa1454982849945ea5c899",
+    "exported/policy.onnx": "6327db899935080edd228206b234edb6a701d5e9baf7b1d6db72328b0d2e8379",
+    "exported/policy.pt": "9273d91ce37b1dbd815b5c40782e482fed472473bbe9537a774271eb45ff4e9d",
+    "pace_parameters.json": "f11997013e1637b77ccf5d082be33fcea7ae5b92cf3004d08353c577ebe08419",
+    "pace_replay_validation.json": "4cadd8741e710c4fd72d4a5de35910cf480f1f38cc020ade272bba1b1412ba17",
+    "provenance.json": "62ccad56f0746704365b8bc906c3bcaffbf617184b87170ba6a3624591a1530f"
+  },
+  "deployment_transform": {
+    "formula": "0.5*(pi(x)+M_a*pi(M_o*x))",
+    "source_onnx_sha256": "d5b4eb0ba150d03894c6c46f4ae9f97cf8cac6e0bee29871228b397e295a1273",
+    "training_symmetry_sha256": "e093a9d1cb169b674e1b1964a7739dddd0d4ad6d5f0b8b44fff531db11effdbc"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "frames": 4200,
+  "iteration": 91600,
+  "checkpoint_sha256": "c60b5b05b6348fbb840c5d58fcb0a11734c17f3648f1363caf0b4567f2ddf3ad",
+  "real_joint_names": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+  ],
+  "source": "recorded real states and commands, replayed independently through both policy implementations",
+  "weights": "same original colleague ONNX bytes",
+  "max_observation_error": 0.0,
+  "max_action_error": 0.0,
+  "max_target_error_rad": 0.0,
+  "passed": true,
+  "input_shape": [
+    1,
+    705
+  ],
+  "output_shape": [
+    1,
+    12
+  ],
+  "motion_sent": false,
+  "runtime_difference": "Shared controller retains feedback timeout and stop latch; old colleague auto-exception behavior is not restored."
+}

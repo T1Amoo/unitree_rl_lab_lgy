@@ -1,0 +1,69 @@
+{
+  "schema": "w1196_humoslope_swing_v1",
+  "accepted": true,
+  "source": "stage1_simulation_calibration",
+  "checkpoint_sha256": "8585340d31919ffbb73fe634d2c30c6967b65f104650c583b213b9f454ae6599",
+  "pace_sha256": "f11997013e1637b77ccf5d082be33fcea7ae5b92cf3004d08353c577ebe08419",
+  "csv_sha256": "4e450552fd739f43a5b89240556d7ab61f25801ec2976a4b37b5351aa7903898",
+  "convention": "hip_flexion=-joint_1_rad",
+  "fit_grade_max_deg": 15,
+  "samples_per_bin": [
+    69220,
+    49835,
+    26475
+  ],
+  "bin_center_rad": [
+    0.04743458144366741,
+    0.12392694503068924,
+    0.21128106117248535
+  ],
+  "selected_percentile": 80,
+  "selected": {
+    "beta0": 0.6460423780872309,
+    "beta1": -0.08782749299983736,
+    "bin_upper_quantiles": [
+      0.6448972940444946,
+      0.6294918656349182,
+      0.6301314353942871
+    ]
+  },
+  "sensitivity": {
+    "75": {
+      "beta0": 0.6406263683736514,
+      "beta1": -0.08803084520301367,
+      "bin_upper_quantiles": [
+        0.6392553299665451,
+        0.624456375837326,
+        0.624483048915863
+      ]
+    },
+    "80": {
+      "beta0": 0.6460423780872309,
+      "beta1": -0.08782749299983736,
+      "bin_upper_quantiles": [
+        0.6448972940444946,
+        0.6294918656349182,
+        0.6301314353942871
+      ]
+    },
+    "85": {
+      "beta0": 0.6518768451560054,
+      "beta1": -0.0878279591873108,
+      "bin_upper_quantiles": [
+        0.6509146004915237,
+        0.6349832892417908,
+        0.6361259281635284
+      ]
+    },
+    "90": {
+      "beta0": 0.6591848280655962,
+      "beta1": -0.09197666822195776,
+      "bin_upper_quantiles": [
+        0.6581689834594726,
+        0.6415085554122925,
+        0.6426827549934387
+      ]
+    }
+  },
+  "limitation": "Correlated rollout samples; this is a soft gait prior, not an actuator refit."
+}

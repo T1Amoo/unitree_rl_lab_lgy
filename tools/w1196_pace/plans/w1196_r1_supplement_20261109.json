@@ -1,0 +1,213 @@
+{
+  "format": "w1196_r1_frequency_supplement_v1",
+  "record_profile": "w1196_coverage_v8_v1",
+  "joint_order": [
+    "R1"
+  ],
+  "fixture": "table_operator_fixed_same_support_throughout",
+  "support_degrees": {
+    "left_tests": -90,
+    "right_tests": 90
+  },
+  "subrecords": [
+    {
+      "name": "01_2Hz_fit",
+      "family": "1",
+      "group": 1,
+      "role": "fit",
+      "center_rad": -0.175,
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.2785211504108169,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "requires_completed": [],
+      "frequency_hz": 2.0,
+      "pair_id": "2Hz"
+    },
+    {
+      "name": "02_2.3Hz_independent_validation",
+      "family": "1",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": -0.175,
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.23250461251685584,
+        "f0": 2.3,
+        "f1": 2.3,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "requires_completed": [],
+      "frequency_hz": 2.3,
+      "pair_id": "2.3Hz"
+    },
+    {
+      "name": "03_3Hz_fit",
+      "family": "1",
+      "group": 2,
+      "role": "fit",
+      "center_rad": -0.175,
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.13369015219719207,
+        "f0": 3.0,
+        "f1": 3.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "requires_completed": [],
+      "frequency_hz": 3.0,
+      "pair_id": "3Hz"
+    },
+    {
+      "name": "04_4Hz_fit",
+      "family": "1",
+      "group": 3,
+      "role": "fit",
+      "center_rad": -0.175,
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.10026761414789406,
+        "f0": 4.0,
+        "f1": 4.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "requires_completed": [],
+      "frequency_hz": 4.0,
+      "pair_id": "4Hz"
+    },
+    {
+      "name": "05_4Hz_repeat",
+      "family": "1",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": -0.175,
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.10026761414789406,
+        "f0": 4.0,
+        "f1": 4.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "requires_completed": [],
+      "frequency_hz": 4.0,
+      "pair_id": "4Hz"
+    },
+    {
+      "name": "06_3Hz_repeat",
+      "family": "1",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": -0.175,
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.13369015219719207,
+        "f0": 3.0,
+        "f1": 3.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "requires_completed": [],
+      "frequency_hz": 3.0,
+      "pair_id": "3Hz"
+    },
+    {
+      "name": "07_2.3Hz_independent_validation",
+      "family": "1",
+      "group": 7,
+      "role": "holdout",
+      "center_rad": -0.175,
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.23250461251685584,
+        "f0": 2.3,
+        "f1": 2.3,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "requires_completed": [],
+      "frequency_hz": 2.3,
+      "pair_id": "2.3Hz"
+    },
+    {
+      "name": "08_2Hz_repeat",
+      "family": "1",
+      "group": 6,
+      "role": "repeatability",
+      "center_rad": -0.175,
+      "wave": {
+        "joint": "R1",
+        "amplitude": 0.2785211504108169,
+        "f0": 2.0,
+        "f1": 2.0,
+        "duration": 16.0,
+        "before": 2.0,
+        "after": 2.0,
+        "taper": 3.0,
+        "phase": 0.0,
+        "harmonics": [
+          1.0
+        ]
+      },
+      "requires_completed": [],
+      "frequency_hz": 2.0,
+      "pair_id": "2Hz"
+    }
+  ],
+  "original_group7_used": false,
+  "independent_validation_hz": 2.3,
+  "selection_rule": "Both 2.3 Hz clips are validation only; no fitting or parameter selection.",
+  "recording": "q_des, q, dq, effort, IMU orientation/angular velocity, motor temperatures/health",
+  "nominal_seconds": 260,
+  "return_seconds": 4.0,
+  "physical_pd_changed": false
+}

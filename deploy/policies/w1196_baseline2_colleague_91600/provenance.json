@@ -1,0 +1,23 @@
+{
+  "baseline_id": 2,
+  "source": "colleague robot deployment, selected by its common.yaml",
+  "source_run": "logs/rsl_rl/nlegs_body_rough/2026-11-03_11-24-26_w1196",
+  "source_checkpoint": "model_91600.pt",
+  "checkpoint_sha256": "c60b5b05b6348fbb840c5d58fcb0a11734c17f3648f1363caf0b4567f2ddf3ad",
+  "checkpoint_available": false,
+  "identity_basis": "exported model hashes verified against frozen policy_snapshot.json; checkpoint identity inherited from that receipt",
+  "original_files_unchanged": [
+    "exported/policy.pt",
+    "exported/policy.onnx",
+    "params/env.yaml",
+    "params/agent.yaml",
+    "params/body_env_cfg.py"
+  ],
+  "deploy_metadata_added": {
+    "robot_model": "w1196",
+    "actuator_profile": "colleague_nominal_dc_delay_v1"
+  },
+  "runtime": "Shared W1196 driver and guarded walk controller; 4200-frame policy pipeline parity with original colleague implementation passed.",
+  "hardware_artificial_delay_steps": 0,
+  "hardware_pd_unchanged": true
+}

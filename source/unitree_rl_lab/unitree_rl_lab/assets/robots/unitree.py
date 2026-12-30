@@ -17,8 +17,8 @@ from isaaclab.utils import configclass
 
 from unitree_rl_lab.assets.robots import unitree_actuators
 
-UNITREE_MODEL_DIR = "path/to/unitree_model"  # Replace with the actual path to your unitree_model directory
-UNITREE_ROS_DIR = "path/to/unitree_ros"  # Replace with the actual path to your unitree_ros package
+UNITREE_MODEL_DIR = os.environ.get("UNITREE_MODEL_DIR", "path/to/unitree_model")
+UNITREE_ROS_DIR = os.environ.get("UNITREE_ROS_DIR", "path/to/unitree_ros")
 
 
 @configclass
@@ -75,18 +75,14 @@ class UnitreeUrdfFileCfg(sim_utils.UrdfFileCfg):
 
         When need to change the collisions, place the modified URDF file separately in this repository,
         and let `meshes_dir` be provided by `unitree_ros`.
-        This function will auto construct a complete `robot_description` file structure in the `/tmp` directory.
+        This function will auto construct a complete `robot_description` file structure in a private temporary directory.
         Note: The mesh references inside the URDF should be in the same directory level as the URDF itself.
         """
-        tmp_meshes_dir = "/tmp/IsaacLab/unitree_rl_lab/meshes"
-        if os.path.exists(tmp_meshes_dir):
-            os.remove(tmp_meshes_dir)
-        os.makedirs("/tmp/IsaacLab/unitree_rl_lab", exist_ok=True)
+        import tempfile
+        private_dir = tempfile.mkdtemp(prefix="robot_description_")
+        tmp_meshes_dir = os.path.join(private_dir, "meshes")
         os.symlink(meshes_dir, tmp_meshes_dir)
-
-        self.asset_path = "/tmp/IsaacLab/unitree_rl_lab/robot.urdf"
-        if os.path.exists(self.asset_path):
-            os.remove(self.asset_path)
+        self.asset_path = os.path.join(private_dir, "robot.urdf")
         os.symlink(urdf_path, self.asset_path)
 
 
@@ -211,11 +207,10 @@ UNITREE_B2_CFG = UnitreeArticulationCfg(
 )
 
 UNITREE_H1_CFG = UnitreeArticulationCfg(
-    # spawn=UnitreeUrdfFileCfg(
-    #     asset_path=f"{UNITREE_ROS_DIR}/robots/h1_description/urdf/h1.urdf",
-    # ),
-    spawn=UnitreeUsdFileCfg(
-        usd_path=f"{UNITREE_MODEL_DIR}/H1/h1/usd/h1.usd",
+    spawn=(
+        UnitreeUrdfFileCfg(asset_path=f"{UNITREE_ROS_DIR}/robots/h1_description/urdf/h1.urdf")
+        if "UNITREE_ROS_DIR" in os.environ
+        else UnitreeUsdFileCfg(usd_path=f"{UNITREE_MODEL_DIR}/H1/h1/usd/h1.usd")
     ),
     init_state=ArticulationCfg.InitialStateCfg(
         pos=(0.0, 0.0, 1.1),
@@ -395,11 +390,12 @@ UNITREE_G1_23DOF_CFG = UnitreeArticulationCfg(
 )
 
 UNITREE_G1_29DOF_CFG = UnitreeArticulationCfg(
-    # spawn=UnitreeUrdfFileCfg(
-    #     asset_path=f"{UNITREE_ROS_DIR}/robots/g1_description/g1_29dof_rev_1_0.urdf",
-    # ),
-    spawn=UnitreeUsdFileCfg(
-        usd_path=f"{UNITREE_MODEL_DIR}/G1/29dof/usd/g1_29dof_rev_1_0/g1_29dof_rev_1_0.usd",
+    spawn=(
+        UnitreeUrdfFileCfg(asset_path=f"{UNITREE_ROS_DIR}/robots/g1_description/g1_29dof_rev_1_0.urdf")
+        if "UNITREE_ROS_DIR" in os.environ
+        else UnitreeUsdFileCfg(
+            usd_path=f"{UNITREE_MODEL_DIR}/G1/29dof/usd/g1_29dof_rev_1_0/g1_29dof_rev_1_0.usd"
+        )
     ),
     init_state=ArticulationCfg.InitialStateCfg(
         pos=(0.0, 0.0, 0.8),

@@ -1,0 +1,109 @@
+{
+  "model_type": "official_pace_dc_v0.2.0",
+  "dt": 0.005,
+  "delay_mode": "command",
+  "encoder_zero_bias": false,
+  "joints": {
+    "L1": {
+      "armature": 0.04853275418281555,
+      "viscous_friction": 2.999995708465576,
+      "static_dynamic_friction": 1.186019778251648,
+      "command_delay_steps": 0,
+      "command_delay_seconds": 0.0,
+      "encoder_bias": 0.0
+    },
+    "L2": {
+      "armature": 2.1161578843020834e-05,
+      "viscous_friction": 2.9995248317718506,
+      "static_dynamic_friction": 1.5318344831466675,
+      "command_delay_steps": 0,
+      "command_delay_seconds": 0.0,
+      "encoder_bias": 0.0
+    },
+    "L3": {
+      "armature": 0.07266797125339508,
+      "viscous_friction": 0.8207674026489258,
+      "static_dynamic_friction": 0.5449750423431396,
+      "command_delay_steps": 1,
+      "command_delay_seconds": 0.005,
+      "encoder_bias": 0.0
+    },
+    "L4": {
+      "armature": 0.10087084025144577,
+      "viscous_friction": 2.9999444484710693,
+      "static_dynamic_friction": 0.5589497089385986,
+      "command_delay_steps": 0,
+      "command_delay_seconds": 0.0,
+      "encoder_bias": 0.0
+    },
+    "L5": {
+      "armature": 0.08708976209163666,
+      "viscous_friction": 1.5025335550308228,
+      "static_dynamic_friction": 0.43765828013420105,
+      "command_delay_steps": 1,
+      "command_delay_seconds": 0.005,
+      "encoder_bias": 0.0
+    },
+    "L6": {
+      "armature": 0.0027355786878615618,
+      "viscous_friction": 0.0001444477093173191,
+      "static_dynamic_friction": 0.8355537056922913,
+      "command_delay_steps": 0,
+      "command_delay_seconds": 0.0,
+      "encoder_bias": 0.0
+    },
+    "R1": {
+      "armature": 0.19994691014289856,
+      "viscous_friction": 2.999951124191284,
+      "static_dynamic_friction": 1.2910916805267334,
+      "command_delay_steps": 0,
+      "command_delay_seconds": 0.0,
+      "encoder_bias": 0.0
+    },
+    "R2": {
+      "armature": 0.19999130070209503,
+      "viscous_friction": 2.9996421337127686,
+      "static_dynamic_friction": 0.7510659694671631,
+      "command_delay_steps": 0,
+      "command_delay_seconds": 0.0,
+      "encoder_bias": 0.0
+    },
+    "R3": {
+      "armature": 0.07065996527671814,
+      "viscous_friction": 0.6145879626274109,
+      "static_dynamic_friction": 0.44470956921577454,
+      "command_delay_steps": 1,
+      "command_delay_seconds": 0.005,
+      "encoder_bias": 0.0
+    },
+    "R4": {
+      "armature": 0.07844098657369614,
+      "viscous_friction": 2.5178167819976807,
+      "static_dynamic_friction": 0.5127792358398438,
+      "command_delay_steps": 0,
+      "command_delay_seconds": 0.0,
+      "encoder_bias": 0.0
+    },
+    "R5": {
+      "armature": 0.08102061599493027,
+      "viscous_friction": 1.1232492923736572,
+      "static_dynamic_friction": 0.4382190704345703,
+      "command_delay_steps": 1,
+      "command_delay_seconds": 0.005,
+      "encoder_bias": 0.0
+    },
+    "R6": {
+      "armature": 0.0095173055306077,
+      "viscous_friction": 0.25108903646469116,
+      "static_dynamic_friction": 0.122477225959301,
+      "command_delay_steps": 1,
+      "command_delay_seconds": 0.005,
+      "encoder_bias": 0.0
+    }
+  },
+  "official_actuator_sha256": "94fd3b6bc0f325c5c3ccb506a8803d6b1e739693225ea75f9d53543fdba29678",
+  "fixed_pd": true,
+  "effort_velocity_limits": "same numeric contract; DC envelope introduced",
+  "holdout_used_for_parameter_selection": false,
+  "manifest_sha256": "23b039912a06cc9ac6eb74130dcd0abc358c73402213e7406894047c08197c84"
+}

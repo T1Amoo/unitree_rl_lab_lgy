@@ -1,0 +1,22 @@
+{
+  "randomization_profile": "colleague",
+  "static_friction_range": [
+    0.1,
+    1.3
+  ],
+  "dynamic_friction_range": [
+    0.1,
+    1.3
+  ],
+  "rewards_equal_v2": true,
+  "other_ppo_options_equal_v2": true,
+  "symmetry": {
+    "mode": "full",
+    "data_augmentation": true,
+    "mirror_loss": true,
+    "mirror_loss_coeff": 1.0,
+    "environment_rewards_changed": false
+  },
+  "independent_delay_groups": true,
+  "runtime_symmetry_object_is_none": false
+}

@@ -1,0 +1,1 @@
+{"samples": 300, "iteration": 49500, "real_joint_names": ["L1", "L2", "L3", "L4", "L5", "L6", "R1", "R2", "R3", "R4", "R5", "R6"], "max_action_error": 9.5367431640625e-07, "checkpoint_sha256": "854a5a78b40612b45f91630849c2bec9fc077e5d2bcb0c69958d89e874434f28"}

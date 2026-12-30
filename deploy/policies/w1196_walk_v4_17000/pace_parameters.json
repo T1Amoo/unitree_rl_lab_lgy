@@ -1,0 +1,107 @@
+{
+  "joints": {
+    "L1": {
+      "armature": 2.947782377304975e-05,
+      "viscous_friction": 1.4993267059326172,
+      "static_dynamic_friction": 0.9998019933700562,
+      "command_delay_steps": 0,
+      "command_delay_seconds": 0.0,
+      "encoder_bias": 0.0
+    },
+    "L2": {
+      "armature": 1.8099864973919466e-05,
+      "viscous_friction": 1.4991322755813599,
+      "static_dynamic_friction": 0.9996559619903564,
+      "command_delay_steps": 0,
+      "command_delay_seconds": 0.0,
+      "encoder_bias": 0.0
+    },
+    "L3": {
+      "armature": 0.07301941514015198,
+      "viscous_friction": 1.2823748588562012,
+      "static_dynamic_friction": 0.5197345018386841,
+      "command_delay_steps": 0,
+      "command_delay_seconds": 0.0,
+      "encoder_bias": 0.0
+    },
+    "L4": {
+      "armature": 0.020905837416648865,
+      "viscous_friction": 1.4121692180633545,
+      "static_dynamic_friction": 0.3179512023925781,
+      "command_delay_steps": 1,
+      "command_delay_seconds": 0.005,
+      "encoder_bias": 0.0
+    },
+    "L5": {
+      "armature": 0.057152822613716125,
+      "viscous_friction": 0.9618065357208252,
+      "static_dynamic_friction": 0.2771987318992615,
+      "command_delay_steps": 1,
+      "command_delay_seconds": 0.005,
+      "encoder_bias": 0.0
+    },
+    "L6": {
+      "armature": 0.0005386772681958973,
+      "viscous_friction": 0.004635483026504517,
+      "static_dynamic_friction": 0.44626373052597046,
+      "command_delay_steps": 0,
+      "command_delay_seconds": 0.0,
+      "encoder_bias": 0.0
+    },
+    "R1": {
+      "armature": 0.19990678131580353,
+      "viscous_friction": 1.499781847000122,
+      "static_dynamic_friction": 0.9998378157615662,
+      "command_delay_steps": 0,
+      "command_delay_seconds": 0.0,
+      "encoder_bias": 0.0
+    },
+    "R2": {
+      "armature": 0.19866792857646942,
+      "viscous_friction": 1.4998680353164673,
+      "static_dynamic_friction": 0.9996882677078247,
+      "command_delay_steps": 0,
+      "command_delay_seconds": 0.0,
+      "encoder_bias": 0.0
+    },
+    "R3": {
+      "armature": 0.0707290843129158,
+      "viscous_friction": 1.0892598628997803,
+      "static_dynamic_friction": 0.4289168119430542,
+      "command_delay_steps": 0,
+      "command_delay_seconds": 0.0,
+      "encoder_bias": 0.0
+    },
+    "R4": {
+      "armature": 0.012195494957268238,
+      "viscous_friction": 1.2373661994934082,
+      "static_dynamic_friction": 0.27347803115844727,
+      "command_delay_steps": 1,
+      "command_delay_seconds": 0.005,
+      "encoder_bias": 0.0
+    },
+    "R5": {
+      "armature": 0.05293644592165947,
+      "viscous_friction": 0.2848818004131317,
+      "static_dynamic_friction": 0.41922861337661743,
+      "command_delay_steps": 1,
+      "command_delay_seconds": 0.005,
+      "encoder_bias": 0.0
+    },
+    "R6": {
+      "armature": 0.009802666492760181,
+      "viscous_friction": 0.3109872341156006,
+      "static_dynamic_friction": 0.11185398697853088,
+      "command_delay_steps": 0,
+      "command_delay_seconds": 0.0,
+      "encoder_bias": 0.0
+    }
+  },
+  "training_or_hardware_modified": false,
+  "combined_parameter_validation_required": true,
+  "contract_hashes": {
+    "deploy/policies/w1196_walk_v2_25600/params/deploy.yaml": "cdf9b1bb3026b2ae70c09e8e38286d13f01ad85631bf1a9b8e69ee7dc4a5e305",
+    "deploy/control_ws/src/armcontrol/config/motors.yaml": "4c8a513eea96e3a38ab75020bb523397347ef65d2dc310f200c6cab258d6ae69",
+    "source/unitree_rl_lab/unitree_rl_lab/assets/robots/w1196/w1196/w1196.usd": "9cfdc8afd4021a73bb1430642c72e6b7499bd8a68b964cf62c9b7958c073fa4e"
+  }
+}

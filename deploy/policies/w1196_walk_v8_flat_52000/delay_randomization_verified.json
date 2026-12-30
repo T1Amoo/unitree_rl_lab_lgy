@@ -1,0 +1,345 @@
+{
+  "contract": {
+    "mode": "fitted_plus_extra",
+    "extra_delay_steps": [
+      0,
+      4
+    ],
+    "distribution": "discrete_uniform",
+    "shared_across_joints": false,
+    "resample": "episode_reset",
+    "physics_dt": 0.005,
+    "hardware_adds_delay": false,
+    "independent_groups": true,
+    "groups": {
+      "legs": [
+        "joint_L1",
+        "joint_L2",
+        "joint_L3",
+        "joint_L4",
+        "joint_L5",
+        "joint_R1",
+        "joint_R2",
+        "joint_R3",
+        "joint_R4",
+        "joint_R5"
+      ],
+      "ankle_roll": [
+        "joint_L6",
+        "joint_R6"
+      ]
+    }
+  },
+  "extra_histogram": [
+    797,
+    815,
+    839,
+    832,
+    813
+  ],
+  "extra_group_samples": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      4,
+      0
+    ]
+  ],
+  "joints": {
+    "L1": {
+      "fitted_steps": 0,
+      "total_range_steps": [
+        0,
+        4
+      ],
+      "observed_steps": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "L2": {
+      "fitted_steps": 0,
+      "total_range_steps": [
+        0,
+        4
+      ],
+      "observed_steps": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "L3": {
+      "fitted_steps": 2,
+      "total_range_steps": [
+        2,
+        6
+      ],
+      "observed_steps": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "L4": {
+      "fitted_steps": 2,
+      "total_range_steps": [
+        2,
+        6
+      ],
+      "observed_steps": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "L5": {
+      "fitted_steps": 1,
+      "total_range_steps": [
+        1,
+        5
+      ],
+      "observed_steps": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "L6": {
+      "fitted_steps": 1,
+      "total_range_steps": [
+        1,
+        5
+      ],
+      "observed_steps": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "R1": {
+      "fitted_steps": 0,
+      "total_range_steps": [
+        0,
+        4
+      ],
+      "observed_steps": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "R2": {
+      "fitted_steps": 0,
+      "total_range_steps": [
+        0,
+        4
+      ],
+      "observed_steps": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "R3": {
+      "fitted_steps": 1,
+      "total_range_steps": [
+        1,
+        5
+      ],
+      "observed_steps": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "R4": {
+      "fitted_steps": 1,
+      "total_range_steps": [
+        1,
+        5
+      ],
+      "observed_steps": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "R5": {
+      "fitted_steps": 0,
+      "total_range_steps": [
+        0,
+        4
+      ],
+      "observed_steps": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "R6": {
+      "fitted_steps": 1,
+      "total_range_steps": [
+        1,
+        5
+      ],
+      "observed_steps": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "command_history_and_dc_envelope": true,
+  "constant_within_episode": true,
+  "partial_reset_isolation": true,
+  "resampled_on_reset": true,
+  "reset_pose_seeded": true
+}

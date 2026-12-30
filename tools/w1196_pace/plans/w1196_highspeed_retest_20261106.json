@@ -1,0 +1,629 @@
+{
+  "format": "w1196_highspeed_retest_plan_v1",
+  "plan_id": "w1196_highspeed_retest_20261106",
+  "execution_status": "plan_only_not_executable",
+  "joint_order": [
+    "L4",
+    "L6",
+    "R4",
+    "R6"
+  ],
+  "families": {
+    "knee": [
+      "L4",
+      "R4"
+    ],
+    "ankle": [
+      "L6",
+      "R6"
+    ]
+  },
+  "physical_contract": {
+    "joint_command_space": "model_joint",
+    "joint_mapping": "existing_1_to_1",
+    "encoder_bias_rad": 0.0,
+    "kp_kd": {
+      "knee": [
+        300.0,
+        5.0
+      ],
+      "ankle": [
+        50.0,
+        1.0
+      ]
+    },
+    "all_joints_enabled_and_holding": true,
+    "default_leg_pose_rad": [
+      -0.1,
+      0.0,
+      0.0,
+      0.2,
+      -0.1,
+      0.0
+    ]
+  },
+  "fixture": {
+    "setup": "Suspended, operator steadies waist; actual support and base motion recorded.",
+    "left_tests": {
+      "support_joint": "R2",
+      "support_angle_rad": -1.5707963267948966
+    },
+    "right_tests": {
+      "support_joint": "L2",
+      "support_angle_rad": 1.5707963267948966
+    },
+    "mirror_conditions_for_comparison": true,
+    "simulation_support_joint": "Preserve prior default-pose mapping; retain real support pose in raw data and flag the fixed-base assumption.",
+    "interface_gap": "Current R6 support-L2 option is not allowed by protocol.py; extend and verify before acquisition."
+  },
+  "waveform": {
+    "expression": "q=c+A*e(t)*sin(phase+2*pi*(f0*u+0.5*(f1-f0)*u*u/T)), u=clip(t-before,0,T)",
+    "envelope": "sin(min(u/taper,1)*pi/2)^2 * sin(min((T-u)/taper,1)*pi/2)^2",
+    "dt_seconds": 0.005,
+    "before_seconds": 2.0,
+    "after_seconds": 2.0,
+    "taper_seconds": 3.0,
+    "frequency_values_are_cycles_per_second": true,
+    "amplitude_is_half_range": true,
+    "use_full_precision_parameters": true
+  },
+  "operation": {
+    "preparation_seconds": 4.0,
+    "settling_seconds": 2.0,
+    "minimum_interrecord_hold_seconds": 5.0,
+    "LB_START": "Prepare held pose in 4 seconds, then settle.",
+    "START": "Start current joint sequence after ready; no automatic joint switching.",
+    "B": "Abort remaining subrecords and hold last target; not motor power-off.",
+    "abort_or_fault": "Stop sequence; preserve partial record and cause; no automatic rearm or continuation.",
+    "between_records": "Return to current center; interpolate changed center over 4 seconds and settle.",
+    "completion": "Return tested joint to 0.2 rad for knees or 0 for ankle roll over 4 seconds; retain fixture support pose."
+  },
+  "validation": {
+    "fit_groups": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "heldout_group": 7,
+    "old_data_preserved": true,
+    "v5_training_parameters_unchanged": true,
+    "first_analysis": "Replay new data with frozen V5 parameters before any refit.",
+    "high_speed_coverage": "Assess actual encoder speed, its time distribution and repeated passages in both directions; command peak alone is not coverage.",
+    "refit": "Only fit-group data select parameters. Freeze parameters before evaluating the new group 7.",
+    "no_gain_increase_to_force_speed": true,
+    "unknown_torque_units": "Log raw effort/current when available; do not treat uncalibrated telemetry as Nm.",
+    "log": [
+      "target position",
+      "encoder position and velocity",
+      "IMU quaternion and angular velocity",
+      "all-joint feedback",
+      "command/feedback timestamps",
+      "motor enabled/fault status",
+      "motor temperatures",
+      "battery voltage if available or noted before run",
+      "support posture and operator condition"
+    ]
+  },
+  "screening": {
+    "position_limit_source": "source/unitree_rl_lab/unitree_rl_lab/assets/robots/w1196/w1196.xml",
+    "model_ranges_rad": {
+      "knee": [
+        0.0,
+        1.92
+      ],
+      "ankle": [
+        -0.35,
+        0.35
+      ]
+    },
+    "model_speed_limits_rad_s": {
+      "knee": 6.0,
+      "ankle": 29.0
+    },
+    "static_check": "Run after plan generation; does not validate clearance, dynamics or motor firmware limits.",
+    "dynamic_screening": "pending",
+    "robot_execution": "not_started",
+    "requirements": [
+      "Verify exact sampled trajectories, transitions and real fixture geometry.",
+      "Use official PaceDCMotor and both fitted and nominal dynamics to expose uncertain predictions.",
+      "Report predicted torque clipping and following error; prediction mismatch is an experiment target, not proof of actual hardware incapability.",
+      "Adapt existing 0.8 rad/s target and 1.5 rad/s feedback guards per joint and trajectory; validate tracking-error thresholds before execution.",
+      "Retain communications, motor-state, thermal, position and measured-joint-speed checks; IMU magnitude remains record-only."
+    ]
+  },
+  "subrecords": [
+    {
+      "family": "knee",
+      "group": 1,
+      "name": "01_old_condition",
+      "role": "fit",
+      "purpose": "Old-condition reference",
+      "center_rad": 0.2,
+      "amplitude_rad": 0.05,
+      "f0_hz": 2.0,
+      "f1_hz": 2.0,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 0.6283185307179586,
+      "requires_completed": []
+    },
+    {
+      "family": "knee",
+      "group": 2,
+      "name": "02_flexed_center",
+      "role": "fit",
+      "purpose": "Changed knee working point",
+      "center_rad": 0.65,
+      "amplitude_rad": 0.05,
+      "f0_hz": 2.0,
+      "f1_hz": 2.0,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 0.6283185307179586,
+      "requires_completed": []
+    },
+    {
+      "family": "knee",
+      "group": 3,
+      "name": "03_speed_2",
+      "role": "fit",
+      "purpose": "Moderate-speed ladder",
+      "center_rad": 0.65,
+      "amplitude_rad": 0.15915494309189535,
+      "f0_hz": 2.0,
+      "f1_hz": 2.0,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 2.0,
+      "requires_completed": []
+    },
+    {
+      "family": "knee",
+      "group": 3,
+      "name": "03_speed_3",
+      "role": "fit",
+      "purpose": "Moderate-speed ladder",
+      "center_rad": 0.65,
+      "amplitude_rad": 0.238732414637843,
+      "f0_hz": 2.0,
+      "f1_hz": 2.0,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 3.0,
+      "requires_completed": []
+    },
+    {
+      "family": "knee",
+      "group": 4,
+      "name": "04_speed_4",
+      "role": "fit",
+      "purpose": "High-speed coverage",
+      "center_rad": 0.65,
+      "amplitude_rad": 0.3183098861837907,
+      "f0_hz": 2.0,
+      "f1_hz": 2.0,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 4.0,
+      "requires_completed": [
+        "03_speed_3"
+      ]
+    },
+    {
+      "family": "knee",
+      "group": 4,
+      "name": "04_speed_4.5",
+      "role": "fit",
+      "purpose": "High-speed coverage",
+      "center_rad": 0.65,
+      "amplitude_rad": 0.3580986219567645,
+      "f0_hz": 2.0,
+      "f1_hz": 2.0,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 4.5,
+      "requires_completed": [
+        "04_speed_4"
+      ]
+    },
+    {
+      "family": "knee",
+      "group": 4,
+      "name": "04_speed_5",
+      "role": "fit",
+      "purpose": "High-speed coverage",
+      "center_rad": 0.65,
+      "amplitude_rad": 0.3978873577297384,
+      "f0_hz": 2.0,
+      "f1_hz": 2.0,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 5.0,
+      "requires_completed": [
+        "04_speed_4.5"
+      ]
+    },
+    {
+      "family": "knee",
+      "group": 5,
+      "name": "05_frequency_3",
+      "role": "fit",
+      "purpose": "Frequency comparison at matched 4 rad/s target peak",
+      "center_rad": 0.65,
+      "amplitude_rad": 0.2122065907891938,
+      "f0_hz": 3.0,
+      "f1_hz": 3.0,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 4.0,
+      "requires_completed": [
+        "04_speed_4"
+      ]
+    },
+    {
+      "family": "knee",
+      "group": 5,
+      "name": "05_frequency_4",
+      "role": "fit",
+      "purpose": "Frequency comparison at matched 4 rad/s target peak",
+      "center_rad": 0.65,
+      "amplitude_rad": 0.15915494309189535,
+      "f0_hz": 4.0,
+      "f1_hz": 4.0,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 4.0,
+      "requires_completed": [
+        "04_speed_4"
+      ]
+    },
+    {
+      "family": "knee",
+      "group": 6,
+      "name": "06_repeat_old",
+      "role": "fit_repeatability",
+      "purpose": "Repeat initial reference",
+      "center_rad": 0.2,
+      "amplitude_rad": 0.05,
+      "f0_hz": 2.0,
+      "f1_hz": 2.0,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 0.6283185307179586,
+      "requires_completed": []
+    },
+    {
+      "family": "knee",
+      "group": 6,
+      "name": "06_repeat_highest",
+      "role": "fit_repeatability",
+      "purpose": "Repeat highest complete group-4 command, not necessarily highest measured speed",
+      "center_rad": 0.65,
+      "amplitude_rad": 0.3978873577297384,
+      "f0_hz": 2.0,
+      "f1_hz": 2.0,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 5.0,
+      "requires_completed": [],
+      "selection": {
+        "type": "highest_completed_reference",
+        "candidates": [
+          "04_speed_5",
+          "04_speed_4.5",
+          "04_speed_4"
+        ],
+        "copy_fields": [
+          "center_rad",
+          "amplitude_rad",
+          "f0_hz",
+          "f1_hz",
+          "motion_seconds",
+          "phase_rad"
+        ],
+        "skip_if_none": true,
+        "listed_values": "Maximum-duration planned case, using 5 rad/s; persist the actual chosen reference at acquisition."
+      }
+    },
+    {
+      "family": "knee",
+      "group": 7,
+      "name": "07_holdout_chirp",
+      "role": "holdout",
+      "purpose": "Unseen center, amplitude and frequency sweep",
+      "center_rad": 0.5,
+      "amplitude_rad": 0.22,
+      "f0_hz": 0.7,
+      "f1_hz": 2.7,
+      "motion_seconds": 30.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": null,
+      "requires_completed": []
+    },
+    {
+      "family": "knee",
+      "group": 7,
+      "name": "07_holdout_speed_4.5",
+      "role": "holdout",
+      "purpose": "Independent high-speed validation, phase shifted",
+      "center_rad": 0.55,
+      "amplitude_rad": 0.3113901060493605,
+      "f0_hz": 2.3,
+      "f1_hz": 2.3,
+      "motion_seconds": 20.0,
+      "phase_rad": 1.5707963267948966,
+      "constant_sine_peak_speed_rad_s": 4.5,
+      "requires_completed": [
+        "04_speed_4.5"
+      ]
+    },
+    {
+      "family": "knee",
+      "group": 7,
+      "name": "07_holdout_speed_5",
+      "role": "holdout",
+      "purpose": "Independent high-speed validation, phase shifted",
+      "center_rad": 0.55,
+      "amplitude_rad": 0.34598900672151167,
+      "f0_hz": 2.3,
+      "f1_hz": 2.3,
+      "motion_seconds": 20.0,
+      "phase_rad": 1.5707963267948966,
+      "constant_sine_peak_speed_rad_s": 5.0,
+      "requires_completed": [
+        "04_speed_5"
+      ]
+    },
+    {
+      "family": "ankle",
+      "group": 1,
+      "name": "01_old_condition",
+      "role": "fit",
+      "purpose": "Old-condition reference",
+      "center_rad": 0.0,
+      "amplitude_rad": 0.05,
+      "f0_hz": 2.0,
+      "f1_hz": 2.0,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 0.6283185307179586,
+      "requires_completed": []
+    },
+    {
+      "family": "ankle",
+      "group": 2,
+      "name": "02_reversal_A0.01",
+      "role": "fit",
+      "purpose": "Slow small-amplitude reversal",
+      "center_rad": 0.0,
+      "amplitude_rad": 0.01,
+      "f0_hz": 0.5,
+      "f1_hz": 0.5,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 0.031415926535897934,
+      "requires_completed": []
+    },
+    {
+      "family": "ankle",
+      "group": 2,
+      "name": "02_reversal_A0.025",
+      "role": "fit",
+      "purpose": "Slow small-amplitude reversal",
+      "center_rad": 0.0,
+      "amplitude_rad": 0.025,
+      "f0_hz": 0.5,
+      "f1_hz": 0.5,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 0.07853981633974483,
+      "requires_completed": []
+    },
+    {
+      "family": "ankle",
+      "group": 3,
+      "name": "03_amplitude_A0.05",
+      "role": "fit",
+      "purpose": "Amplitude dependence at 1 Hz",
+      "center_rad": 0.0,
+      "amplitude_rad": 0.05,
+      "f0_hz": 1.0,
+      "f1_hz": 1.0,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 0.3141592653589793,
+      "requires_completed": []
+    },
+    {
+      "family": "ankle",
+      "group": 3,
+      "name": "03_amplitude_A0.1",
+      "role": "fit",
+      "purpose": "Amplitude dependence at 1 Hz",
+      "center_rad": 0.0,
+      "amplitude_rad": 0.1,
+      "f0_hz": 1.0,
+      "f1_hz": 1.0,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 0.6283185307179586,
+      "requires_completed": []
+    },
+    {
+      "family": "ankle",
+      "group": 3,
+      "name": "03_amplitude_A0.15",
+      "role": "fit",
+      "purpose": "Amplitude dependence at 1 Hz",
+      "center_rad": 0.0,
+      "amplitude_rad": 0.15,
+      "f0_hz": 1.0,
+      "f1_hz": 1.0,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 0.9424777960769379,
+      "requires_completed": []
+    },
+    {
+      "family": "ankle",
+      "group": 4,
+      "name": "04_frequency_2",
+      "role": "fit",
+      "purpose": "Walking-speed and frequency coverage",
+      "center_rad": 0.0,
+      "amplitude_rad": 0.1,
+      "f0_hz": 2.0,
+      "f1_hz": 2.0,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 1.2566370614359172,
+      "requires_completed": []
+    },
+    {
+      "family": "ankle",
+      "group": 4,
+      "name": "04_frequency_3",
+      "role": "fit",
+      "purpose": "Walking-speed and frequency coverage",
+      "center_rad": 0.0,
+      "amplitude_rad": 0.1,
+      "f0_hz": 3.0,
+      "f1_hz": 3.0,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 1.8849555921538759,
+      "requires_completed": []
+    },
+    {
+      "family": "ankle",
+      "group": 4,
+      "name": "04_frequency_4",
+      "role": "fit",
+      "purpose": "Walking-speed and frequency coverage",
+      "center_rad": 0.0,
+      "amplitude_rad": 0.1,
+      "f0_hz": 4.0,
+      "f1_hz": 4.0,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 2.5132741228718345,
+      "requires_completed": []
+    },
+    {
+      "family": "ankle",
+      "group": 5,
+      "name": "05_center_-0.08",
+      "role": "fit",
+      "purpose": "Center and direction dependence",
+      "center_rad": -0.08,
+      "amplitude_rad": 0.04,
+      "f0_hz": 2.0,
+      "f1_hz": 2.0,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 0.5026548245743669,
+      "requires_completed": []
+    },
+    {
+      "family": "ankle",
+      "group": 5,
+      "name": "05_center_0",
+      "role": "fit",
+      "purpose": "Center and direction dependence",
+      "center_rad": 0.0,
+      "amplitude_rad": 0.04,
+      "f0_hz": 2.0,
+      "f1_hz": 2.0,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 0.5026548245743669,
+      "requires_completed": []
+    },
+    {
+      "family": "ankle",
+      "group": 5,
+      "name": "05_center_0.08",
+      "role": "fit",
+      "purpose": "Center and direction dependence",
+      "center_rad": 0.08,
+      "amplitude_rad": 0.04,
+      "f0_hz": 2.0,
+      "f1_hz": 2.0,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 0.5026548245743669,
+      "requires_completed": []
+    },
+    {
+      "family": "ankle",
+      "group": 6,
+      "name": "06_repeat_old",
+      "role": "fit_repeatability",
+      "purpose": "Repeat initial reference",
+      "center_rad": 0.0,
+      "amplitude_rad": 0.05,
+      "f0_hz": 2.0,
+      "f1_hz": 2.0,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 0.6283185307179586,
+      "requires_completed": []
+    },
+    {
+      "family": "ankle",
+      "group": 6,
+      "name": "06_repeat_fast",
+      "role": "fit_repeatability",
+      "purpose": "Repeat fastest fixed-frequency condition",
+      "center_rad": 0.0,
+      "amplitude_rad": 0.1,
+      "f0_hz": 4.0,
+      "f1_hz": 4.0,
+      "motion_seconds": 20.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": 2.5132741228718345,
+      "requires_completed": [
+        "04_frequency_4"
+      ]
+    },
+    {
+      "family": "ankle",
+      "group": 7,
+      "name": "07_holdout_chirp",
+      "role": "holdout",
+      "purpose": "Unseen amplitude, center and frequency sweep",
+      "center_rad": 0.04,
+      "amplitude_rad": 0.12,
+      "f0_hz": 0.4,
+      "f1_hz": 3.1,
+      "motion_seconds": 30.0,
+      "phase_rad": 0.0,
+      "constant_sine_peak_speed_rad_s": null,
+      "requires_completed": []
+    },
+    {
+      "family": "ankle",
+      "group": 7,
+      "name": "07_holdout_speed_2.5",
+      "role": "holdout",
+      "purpose": "Independent walking-speed validation",
+      "center_rad": 0.04,
+      "amplitude_rad": 0.17299450336075584,
+      "f0_hz": 2.3,
+      "f1_hz": 2.3,
+      "motion_seconds": 20.0,
+      "phase_rad": 1.5707963267948966,
+      "constant_sine_peak_speed_rad_s": 2.5,
+      "requires_completed": [
+        "04_frequency_4"
+      ]
+    }
+  ],
+  "references": [
+    "https://example.invalid/technical-reference/",
+    "reports/w1196_v5_20261106/official_fit/pace_parameters.json"
+  ]
+}
